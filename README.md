@@ -144,7 +144,8 @@ cp -r 03_derived published_derived
 .venv/Scripts/python tools/verify_derived.py published_derived 03_derived
 ```
 
-Check the checksums first: `50_collect.py` writes a new time stamp into `metrics.json`. GitHub Actions runs the same steps.
+Check the checksums first: `50_collect.py` writes a new time stamp into `metrics.json`. The workflow in
+`.github/workflows/checks.yml` is set up to run the same steps on Ubuntu 24.04.
 
 ## Run everything again (20 to 27 minutes on a 6-core laptop)
 
