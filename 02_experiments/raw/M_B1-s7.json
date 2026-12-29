@@ -1,0 +1,305 @@
+{
+ "run_id": "M-B1-s7",
+ "block": "M",
+ "positive_class": "build_passed",
+ "config": {
+  "split": "build",
+  "seed": 7,
+  "features": [
+   "git_diff_src_churn",
+   "gh_diff_files_added",
+   "gh_diff_files_deleted",
+   "gh_diff_files_modified",
+   "gh_diff_src_files",
+   "gh_diff_doc_files",
+   "gh_diff_other_files",
+   "gh_sloc",
+   "gh_num_commits_on_files_touched",
+   "code_churn_rate",
+   "files_changed_total",
+   "tr_build_number",
+   "gh_diff_tests_added",
+   "gh_diff_tests_deleted",
+   "gh_test_lines_per_kloc",
+   "gh_test_cases_per_kloc",
+   "gh_asserts_cases_per_kloc",
+   "gh_team_size",
+   "gh_num_commit_comments",
+   "core_team_contribution",
+   "gh_project_name",
+   "gh_lang",
+   "git_branch",
+   "gh_repo_age",
+   "gh_repo_num_commits",
+   "project_maturity_days",
+   "commit_volume",
+   "build_hour",
+   "build_day_of_week",
+   "build_month",
+   "build_is_weekend"
+  ],
+  "preprocessing_fit": "all",
+  "rf_from_paper_page_8": false,
+  "constant_columns_removed": [
+   "commit_frequency",
+   "total_comments",
+   "comment_density"
+  ]
+ },
+ "models": {
+  "RF": {
+   "test": {
+    "n": 19720,
+    "n_class1": 11884,
+    "n_class0": 7836,
+    "minority_class": 0,
+    "threshold": 0.5,
+    "threshold_rule": "p > 0.5",
+    "confusion": {
+     "tp": 10936,
+     "fp": 3315,
+     "fn": 948,
+     "tn": 4521
+    },
+    "majority_class": 1,
+    "majority_baseline_accuracy": 0.6026369168356998,
+    "accuracy": 0.7838235294117647,
+    "balanced_accuracy": 0.7485907029823258,
+    "mcc": 0.5434589953919109,
+    "class1": {
+     "precision": 0.7673847449301804,
+     "recall": 0.9202288791652642,
+     "f1": 0.8368854027166635
+    },
+    "class0": {
+     "precision": 0.8266593527153044,
+     "recall": 0.5769525267993875,
+     "f1": 0.6795941375422774
+    },
+    "minority": {
+     "precision": 0.8266593527153044,
+     "recall": 0.5769525267993875,
+     "f1": 0.6795941375422774
+    },
+    "auc_hard": 0.7485907029823258,
+    "auc_prob": 0.8523090057728365,
+    "pr_auc_class1": 0.875687894239208,
+    "pr_auc_minority": 0.8164599047663935,
+    "prevalence_minority": 0.3973630831643002,
+    "prevalence_class1": 0.6026369168356998
+   },
+   "train": {
+    "n": 80280,
+    "n_class1": 48577,
+    "n_class0": 31703,
+    "minority_class": 0,
+    "threshold": 0.5,
+    "threshold_rule": "p > 0.5",
+    "confusion": {
+     "tp": 45850,
+     "fp": 10091,
+     "fn": 2727,
+     "tn": 21612
+    },
+    "majority_class": 1,
+    "majority_baseline_accuracy": 0.6050946686596911,
+    "accuracy": 0.840333831589437,
+    "balanced_accuracy": 0.8127821843998723,
+    "mcc": 0.6653054044977044,
+    "class1": {
+     "precision": 0.8196135213886059,
+     "recall": 0.9438623216748667,
+     "f1": 0.8773608373677262
+    },
+    "class0": {
+     "precision": 0.8879575989153211,
+     "recall": 0.6817020471248778,
+     "f1": 0.7712786838442597
+    },
+    "minority": {
+     "precision": 0.8879575989153211,
+     "recall": 0.6817020471248778,
+     "f1": 0.7712786838442597
+    },
+    "auc_hard": 0.8127821843998723,
+    "auc_prob": 0.9300441688649678,
+    "pr_auc_class1": 0.9524177876499929,
+    "pr_auc_minority": 0.907019163139511,
+    "prevalence_minority": 0.3949053313403089,
+    "prevalence_class1": 0.6050946686596911
+   },
+   "calibration_before": {
+    "brier": 0.15755845989087616,
+    "ece": 0.08329055789318325,
+    "slope": 1.760077800099497,
+    "intercept": -0.39508420976022707
+   },
+   "seconds": 2.67,
+   "train_minus_test": {
+    "pr_auc_minority": 0.09055925837311751,
+    "balanced_accuracy": 0.06419148141754649
+   }
+  }
+ },
+ "counts": {
+  "train": {
+   "n": 80280,
+   "passed_share": 0.6050946686596911,
+   "builds": 14476
+  },
+  "test": {
+   "n": 19720,
+   "passed_share": 0.6026369168356998,
+   "builds": 3619
+  }
+ },
+ "checks": [
+  {
+   "run_id": "M-B1-s7/RF",
+   "check_id": "L14",
+   "value": 0.09055925837311751,
+   "threshold": "<= 0.10",
+   "status": "PASS",
+   "detail": "train minus test PR-AUC (minority class)"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L1",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "incidents present on both sides"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L2",
+   "value": 5.070993914807302e-05,
+   "threshold": "<= 0.01",
+   "status": "PASS",
+   "detail": "share of test rows identical to a train row on all features; identical including label: 0.000051"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L3",
+   "value": 0.5728194726166329,
+   "threshold": "no same-incident pair",
+   "status": "WARN",
+   "detail": "after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.572819"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L4",
+   "value": 1580825,
+   "threshold": "<= 0",
+   "status": "FAIL",
+   "detail": "build id used as the order of time (the file has no full timestamp): latest training build 1584070, earliest test build 3245"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L5",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "no per-row prediction time in this file"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L6",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "features only available after prediction time: none"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L7",
+   "value": 0,
+   "threshold": "1",
+   "status": "FAIL",
+   "detail": "encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L8",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "no resampling"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L9",
+   "value": 0.6217807102140498,
+   "threshold": "<= 0.90 (WARN from 0.80)",
+   "status": "PASS",
+   "detail": "max single-feature AUC on test: gh_repo_age; all: gh_repo_age=0.6218; project_maturity_days=0.6218; gh_test_lines_per_kloc=0.6124; gh_project_name=0.6085; gh_repo_num_commits=0.6009; commit_volume=0.6009; gh_sloc=0.5971; gh_test_cases_per_kloc=0.5874; gh_asserts_cases_per_kloc=0.5825; build_month=0.5824; gh_team_size=0.5571; tr_build_number=0.5524; git_branch=0.5327; build_hour=0.5312; gh_diff_files_modified=0.5232; gh_diff_src_files=0.5175; code_churn_rate=0.5169; files_changed_total=0.5161; core_team_contribution=0.5085; gh_lang=0.5073; gh_num_commits_on_files_touched=0.5066; build_is_weekend=0.5058; gh_num_commit_comments=0.5050; git_diff_src_churn=0.5041; gh_diff_files_deleted=0.5025; gh_diff_other_files=0.5025; build_day_of_week=0.5019; gh_diff_doc_files=0.5005; gh_diff_tests_added=0.5001; gh_diff_tests_deleted=0.5000; gh_diff_files_added=0.4965"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L10a",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "not run for block M by the protocol"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L10b",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "protocol runs it for M-A1 and M-B1 only"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L11",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "missing values / '?' left after preprocessing; missing per column before preprocessing: none"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L12",
+   "value": 0.015212981744421906,
+   "threshold": "<= 0.05 per column",
+   "status": "PASS",
+   "detail": "share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0152"
+  },
+  {
+   "run_id": "M-B1-s7",
+   "check_id": "L13",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "single scoring of the test set applies to block R"
+  }
+ ],
+ "env": {
+  "hostname": "Lenovo Legion Y545",
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "logical_cpus": 12,
+  "ram_gb": 31.9,
+  "os": "Windows 10 10.0.26300",
+  "python": "3.11.9",
+  "n_jobs": 6,
+  "libraries": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scipy": "1.16.3",
+   "scikit-learn": "1.8.0",
+   "imbalanced-learn": "0.14.2",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.7.0",
+   "optuna": "5.1.0",
+   "matplotlib": "3.10.8",
+   "joblib": "1.5.3",
+   "threadpoolctl": "3.6.0"
+  },
+  "mains_power": true,
+  "command": "python scripts/40_mishra.py"
+ },
+ "start_utc": "2026-12-28T17:55:33Z",
+ "end_utc": "2026-12-28T17:55:41Z",
+ "seconds": 7.48
+}

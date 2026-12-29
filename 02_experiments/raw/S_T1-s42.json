@@ -1,0 +1,340 @@
+{
+ "run_id": "S-T1-s42",
+ "block": "S",
+ "config": {
+  "features": [
+   "reassignment_count",
+   "reopen_count",
+   "made_sla",
+   "caller_id",
+   "opened_by",
+   "sys_created_by",
+   "sys_updated_by",
+   "contact_type",
+   "location",
+   "category",
+   "subcategory",
+   "u_symptom",
+   "impact",
+   "urgency",
+   "priority",
+   "assignment_group",
+   "assigned_to",
+   "knowledge",
+   "u_priority_confirmation",
+   "notify",
+   "closed_code",
+   "resolved_by",
+   "opened_at__year",
+   "opened_at__month",
+   "opened_at__day",
+   "opened_at__weekday",
+   "opened_at__hour",
+   "sys_created_at__year",
+   "sys_created_at__month",
+   "sys_created_at__day",
+   "sys_created_at__weekday",
+   "sys_created_at__hour",
+   "resolved_at__year",
+   "resolved_at__month",
+   "resolved_at__day",
+   "resolved_at__weekday",
+   "resolved_at__hour"
+  ],
+  "target": "closed_at - opened_at (hours)",
+  "split": "random",
+  "imputation_encoder_fit": "all",
+  "seed": 42,
+  "rf_args": {},
+  "imputation_modes": {
+   "caller_id": "Caller 1904",
+   "opened_by": "Opened by  17",
+   "sys_created_by": "Created by 10",
+   "location": "Location 204",
+   "category": "Category 42",
+   "subcategory": "Subcategory 174",
+   "closed_code": "code 6"
+  }
+ },
+ "test": {
+  "n": 4982,
+  "mae": 21.68633177952152,
+  "rmse": 121.24706009385339,
+  "r2": 0.9567910652561259,
+  "median_ae": 1.3243333333333709
+ },
+ "train": {
+  "n": 19927,
+  "mae": 7.85370788591687,
+  "rmse": 49.911499943015976,
+  "r2": 0.990784000568884,
+  "median_ae": 0.4878888888886763
+ },
+ "baseline_train_median": {
+  "median_h": 145.75,
+  "n": 4982,
+  "mae": 204.6329954502877,
+  "rmse": 611.0648820910508,
+  "r2": -0.09750315313500102,
+  "median_ae": 25.433333333333337
+ },
+ "mae_ratio_to_median_baseline": 0.10597671080268121,
+ "target": {
+  "train": {
+   "n": 19927,
+   "mean": 312.3317651093157,
+   "median": 145.75,
+   "sd_ddof0": 519.9114737862642,
+   "skew": 6.738861124836849,
+   "max": 8190.616666666667
+  },
+  "test": {
+   "n": 4982,
+   "mean": 327.8851498728757,
+   "median": 146.20833333333331,
+   "sd_ddof0": 583.289874166983,
+   "skew": 6.736975798618268,
+   "max": 7436.833333333333
+  }
+ },
+ "mae_by_target_quintile": [
+  {
+   "quintile": 1,
+   "n": 997,
+   "min_h": 0.15,
+   "max_h": 120.81666666666666,
+   "mae": 3.5244063334087676,
+   "mae_median_baseline": 26.675459712470747
+  },
+  {
+   "quintile": 2,
+   "n": 997,
+   "min_h": 120.81666666666666,
+   "max_h": 124.6,
+   "mae": 3.7818343193008124,
+   "mae_median_baseline": 24.086091608157805
+  },
+  {
+   "quintile": 3,
+   "n": 996,
+   "min_h": 124.6,
+   "max_h": 196.58333333333334,
+   "mae": 6.7711804882182545,
+   "mae_median_baseline": 17.632647255689427
+  },
+  {
+   "quintile": 4,
+   "n": 996,
+   "min_h": 196.8,
+   "max_h": 389.8666666666667,
+   "mae": 25.754024652958876,
+   "mae_median_baseline": 136.33678045515396
+  },
+  {
+   "quintile": 5,
+   "n": 996,
+   "min_h": 389.9,
+   "max_h": 7436.833333333333,
+   "mae": 68.63642437169915,
+   "mae_median_baseline": 818.7939424364123
+  }
+ ],
+ "feature_importance_top10": [
+  [
+   "resolved_at__month",
+   0.5479912528649188
+  ],
+  [
+   "made_sla",
+   0.1095715976714335
+  ],
+  [
+   "sys_created_at__month",
+   0.09793889643427839
+  ],
+  [
+   "opened_at__month",
+   0.09783254077174224
+  ],
+  [
+   "resolved_at__day",
+   0.020135988610717435
+  ],
+  [
+   "knowledge",
+   0.013511628415009963
+  ],
+  [
+   "assigned_to",
+   0.011301986576783761
+  ],
+  [
+   "assignment_group",
+   0.010541098667758193
+  ],
+  [
+   "opened_at__day",
+   0.010228231121197005
+  ],
+  [
+   "sys_created_at__day",
+   0.01000074488819393
+  ]
+ ],
+ "counts": {
+  "train": 19927,
+  "test": 4982,
+  "features": 37
+ },
+ "checks": [
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L1",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "incidents present on both sides"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L2",
+   "value": 0.0381372942593336,
+   "threshold": "<= 0.01",
+   "status": "FAIL",
+   "detail": "share of test rows identical to a train row on all features; identical including label: 0.002609"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L3",
+   "value": 0.06864712966680048,
+   "threshold": "no same-incident pair",
+   "status": "WARN",
+   "detail": "after dropping count/time columns ['opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.068647"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L4",
+   "value": 8526.45,
+   "threshold": "<= 0 h",
+   "status": "FAIL",
+   "detail": "latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:33:00; test rows earlier than the former: 4982"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L5",
+   "value": 4982,
+   "threshold": "0",
+   "status": "FAIL",
+   "detail": "test rows whose answer is already known at the row time, of 4982"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L6",
+   "value": 9,
+   "threshold": "0",
+   "status": "FAIL",
+   "detail": "features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L7",
+   "value": 0,
+   "threshold": "1",
+   "status": "FAIL",
+   "detail": "imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L8",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "regression, no resampling"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L9",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "AUC scan defined for classification"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L10a",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "not run for block S by the protocol"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L10b",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "not run for block S by the protocol"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L11",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L12",
+   "value": 0.07527097551184263,
+   "threshold": "<= 0.05 per column",
+   "status": "WARN",
+   "detail": "share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0753; opened_by=0.0026; sys_created_by=0.0024; sys_updated_by=0.0018; contact_type=0.0000; location=0.0022; category=0.0000; subcategory=0.0022; u_symptom=0.0044; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0010; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0006"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L13",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "single scoring of the test set applies to block R"
+  },
+  {
+   "run_id": "S-T1-s42",
+   "check_id": "L14",
+   "value": null,
+   "threshold": "<= 0.10",
+   "status": "NA",
+   "detail": "PR-AUC undefined for regression; MAE train 7.8537 h, test 21.6863 h"
+  }
+ ],
+ "seed": 42,
+ "fit_seconds": 6.89,
+ "env": {
+  "hostname": "Lenovo Legion Y545",
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "logical_cpus": 12,
+  "ram_gb": 31.9,
+  "os": "Windows 10 10.0.26300",
+  "python": "3.11.9",
+  "n_jobs": 6,
+  "libraries": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scipy": "1.16.3",
+   "scikit-learn": "1.8.0",
+   "imbalanced-learn": "0.14.2",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.7.0",
+   "optuna": "5.1.0",
+   "matplotlib": "3.10.8",
+   "joblib": "1.5.3",
+   "threadpoolctl": "3.6.0"
+  },
+  "mains_power": true,
+  "command": "python scripts/20_sinkron.py"
+ },
+ "start_utc": "2026-12-28T17:45:38Z",
+ "end_utc": "2026-12-28T17:45:45Z",
+ "seconds": 7.48
+}

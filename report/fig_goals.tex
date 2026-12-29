@@ -1,0 +1,36 @@
+% Goal hierarchy: model -> system/user -> leading indicator -> business
+\begin{tikzpicture}[
+  font=\footnotesize,
+  g/.style={draw=#1!65!black, fill=#1!7, rounded corners=2pt, align=center, inner sep=4pt, minimum height=1.1cm},
+  up/.style={-{Stealth[length=2mm]}, semithick, draw=black!65},
+  lv/.style={font=\footnotesize\bfseries, align=left, anchor=west}
+]
+\node[lv] at (-0.2,6.6) {Kinh doanh};
+\node[lv] at (-0.2,4.4) {Chỉ báo sớm};
+\node[lv] at (-0.2,2.2) {Hệ thống\\(kết quả\\người dùng)};
+\node[lv] at (-0.2,0) {Mô hình};
+
+\node[g=red, text width=7.2cm] (B1) at (6.6,6.6) {\textbf{BG1} Tỉ lệ phiếu P3--P4 trễ quá 72 giờ:\\24,5\% $\rightarrow$ $\le$ 22\% sau 6 tháng};
+\node[g=red, text width=4.2cm] (B2) at (13.9,6.6) {\textbf{BG2} (chặn) Phiếu không được ưu tiên không trễ thêm};
+
+\node[g=orange, text width=5.0cm] (L1) at (5.0,4.4) {\textbf{LI1} $\ge$ 80\% phiếu trong danh sách được xem ngay trong ngày};
+\node[g=orange, text width=5.6cm] (L2) at (11.9,4.4) {\textbf{LI2} Tỉ lệ cứu được: $\ge$ 22\% phiếu đoán đúng được xử lý kịp};
+
+\node[g=violet, text width=3.9cm] (S1) at (4.0,2.2) {\textbf{SG1} Điểm có trong $\le$ 10 phút sau mốc 4 giờ};
+\node[g=violet, text width=3.9cm] (S2) at (9.0,2.2) {\textbf{SG2} Sẵn sàng 99,5\% giờ làm việc; hỏng thì về thứ tự cũ};
+\node[g=violet, text width=3.9cm] (S3) at (14.0,2.2) {\textbf{SG3} Phản hồi ``gợi ý vô ích'' $\le$ 25\%};
+
+\node[g=blue, text width=4.4cm] (M1) at (4.2,0) {\textbf{MG1} Precision@50 mỗi ngày $\ge$ 75\% (sàn chấp nhận 65\%)};
+\node[g=blue, text width=3.9cm] (M2) at (9.4,0) {\textbf{MG2} Recall@50, PR-AUC (theo dõi)};
+\node[g=blue, text width=3.9cm] (M3) at (14.0,0) {\textbf{MG3} Sai số hiệu chỉnh ECE $\le$ 0,05};
+
+\draw[up] (M1.north) -- (S3.south west);
+\draw[up] (M2.east) -| (11.7,3.0) -- ([xshift=-2mm]L2.south);
+\draw[up] (M3.north) -- (S3.south);
+\draw[up] (S1.north) -- (L1.south);
+\draw[up] (S2.north) -- (L1.south east);
+\draw[up] (S3.north) -- (L2.south);
+\draw[up] (L1.north) -- (B1.south);
+\draw[up] (L2.north) -- (B1.south east);
+\draw[up, dashed] (L2.north) -- (B2.south);
+\end{tikzpicture}

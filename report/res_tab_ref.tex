@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\caption{Năm cách xếp hạng trên tập kiểm tháng 5/2016 (22 danh sách ngày, 1.078 lượt chọn). KTC: khoảng tin cậy 95\%, lấy mẫu lại theo sự cố trong ngày. ECE: sai số hiệu chỉnh xác suất (luật SQL chưa hiệu chỉnh). Accuracy chỉ mô tả; dòng cuối là mốc đoán tất cả là trễ. R1 chỉ áp trên phiếu mới tới mốc 4 giờ, \emph{không} đo quy trình hiện tại.}\label{tab:ref}
+\scriptsize\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{l L{5.3cm} l L{1.0cm} L{1.1cm} L{1.1cm} l L{1.0cm} L{1.3cm}}
+\toprule
+\hdr{Mã} & \hdr{Cách xếp} & \hdr{P@50 [KTC]} & \hdr{Recall gộp} & \hdr{Recall TB ngày} & \hdr{PR-AUC trễ} & \hdr{ECE} & \hdr{P@50 không tính ngày 2/5} & \hdr{Accuracy}\\
+\midrule
+R0 & chọn ngẫu nhiên & 0,569 [0,552; 0,587] & 0,350 & 0,390 & -- & -- & 0,577 & --\\
+R1 & thứ tự luật hiện tại trên phiếu mới, mốc 4 giờ & 0,548 [0,521; 0,578] & 0,337 & 0,374 & -- & -- & 0,561 & --\\
+R2 & luật SQL & 0,702 [0,675; 0,732] & 0,432 & 0,469 & 0,662 & 0,075 & 0,708 & 0,596\\
+R3 & hồi quy logistic & 0,707 [0,679; 0,732] & 0,435 & 0,472 & 0,672 & 0,055 & 0,713 & 0,601\\
+R4 & LightGBM & 0,706 [0,683; 0,738] & 0,434 & 0,471 & 0,703 & 0,061 & 0,712 & 0,587\\
+mốc & đoán tất cả là trễ (phân loại, không xếp hạng) & -- & -- & -- & 0,545 & -- & -- & 0,545\\
+\bottomrule
+\end{tabular}
+\end{table}

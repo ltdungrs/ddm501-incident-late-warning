@@ -1,0 +1,36 @@
+# sha256  bytes  local-name  url   (downloaded 2026-12-28; copies kept outside the repo)
+5fb7856ff44bfd79165fb09f1cfb15adfc6e930b3ff1503e740040ac04119a2b 83612 uci498.html https://archive.ics.uci.edu/dataset/498/incident+management+process+enriched+event+log
+6294e29a311647306bfdfc85783f7df66517c197b9cd49aa5ee36ba9c525d1d6 2400214 uci/d.zip https://archive.ics.uci.edu/static/public/498/incident+management+process+enriched+event+log.zip
+fd184bbfd62329cfe093e99da2ea7071905f2ead91900b448eb2635870821bef 46212397 uci/incident_event_log.csv (extracted from d.zip)
+226dd6da66a6eea348e04db0f8c496d884021b730298991c6f6683720a0dfa2e 357221 law91.pdf https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf
+f24747bf3c374b04901e66704423ea1e1a60460376c4d052d649ecc8a2a2f1eb 2035364 nd356.pdf https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/17/356signed-1768638052103952849513.pdf
+4793985dec2cfb27a8d95cff9bef26f71b168c1552f51698b80dc58c22715267 1843834 prior/mishra.pdf https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0340167&type=printable
+945eee1ddeff13e6bb04b33b4b6f339be33025ee91b449e7f6bd737ced2e8468 402933 prior/joisie.pdf https://www.ejournal.pelitaindonesia.ac.id/index.php/JOISIE/article/download/4943/1886/17742
+d26b1820c9321c119e5268270b0746ff46a940c02bc1a0135d300ea90cf93c23 451447 prior/sinkron.pdf https://jurnal.polgan.ac.id/index.php/sinkron/article/download/14310/2970
+1a67da09a8bd5ba9a3577176e30aa2fbd88534e6baf0bc31522b4999f643d2a1 165614 docs/sculley.pdf https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf
+c433bceda841ca09fe2fd7ddf857fc0818fdf98553e62e54a37cc394c6f70c42 652122 docs/kapoor.pdf https://arxiv.org/pdf/2207.07048
+af963c3c2aeafd7d50f6a6309f14d3450ffc22d335f5f4535ba0e14b9c694f17 539830 docs/perdomo.pdf https://arxiv.org/pdf/2002.06673
+16f61a135fc97f493f60a7ae034b29402b11443f38d43b39cb879d359f9512e1 249955 docs/saito.html https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432
+9470cac40b52838302ebade8db572f9ab8347ef484d3d7956bc1f30afab1ad0a 28287 docs/lgbm_feat.html https://lightgbm.readthedocs.io/en/stable/Features.html
+16eb54cb4d392254383545d7c50434fe10354981721032027bdd248bf68c4444 95437 docs/lgbm_pred.html https://lightgbm.readthedocs.io/en/stable/pythonapi/lightgbm.Booster.html
+17d0338dcada4ec8d96189166f3b43cf9cf1c05e234773a4a41cf17a3e6a7ab4 75796 docs/skl_cal.html https://scikit-learn.org/stable/modules/calibration.html
+7203414d247b72c73bb930a87346a8fc77c159bc8b4ae6734d8e7a751623fc22 45843 docs/mlflow_reg.html https://mlflow.org/docs/latest/ml/model-registry/
+6e3aca5630b8718c41fae7f91502bf846918fc1ae607039eba3254f745b06200 116318 docs/fastapi.html https://fastapi.tiangolo.com/features/
+3da059f26d654f6c52f798181193d240778ecef6cf61fd05660d33ebe760deb6 43366 docs/pg_priv.html https://www.postgresql.org/docs/current/ddl-priv.html
+92b7629d6aa68f5305a5f320b4cbfc4922d6ae0867f22bce0b4f358442fc5a90 71631 docs/pg_part.html https://www.postgresql.org/docs/current/ddl-partitioning.html
+0eda25a6053b4c794bcd7bce94b195a89980f2e16317bdb2164089a3531439ab 824733 docs/feast.html https://docs.feast.dev/getting-started/concepts/point-in-time-joins
+f1b85b6057c3807b106dc607702c7c28f6ab66ec70b9c3f71c874a9c07ca12aa 129218 docs/airflow.html https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html
+e04757bcfd17ddd83acf5a6e2aaf4488e8ed26cdadc8b42856290abd49681ea4 31396 docs/kafkaintro.html https://kafka.apache.org/intro
+1164e61a3d519e680141d29884220da0b1899f97260c076c55ee58273af3a3c4 53344 docs/debezium.html https://debezium.io/documentation/reference/stable/features.html
+bea7d2c975394abecb212821fc58cd399ebd2a58a9a101ad3e1ffbc830fc9ab0 172819 docs/prom.html https://prometheus.io/docs/introduction/overview/
+c2ec4ae32fa8ecae891a6f26a31927196bbdf66150cf64aad03b67894f9ef9f8 348849 docs/grafana.html https://grafana.com/docs/grafana/latest/alerting/
+9a0fc2e72cb6536ba3969fe5495d3920f0ce0dab1bdf2e4ec7e5c98719bf6b24 87866 docs/compose.html https://docs.docker.com/compose/
+e4727964079676ea03de111c0d22c12eb37ed57ef7acabfb1945ea19bd36f922 62983 docs/bsv2.html https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bsv2-series
+9e52c26a1a5d9714f02a6ecf4bd140fa5d5f258242ce151c3ce452b7eed11355 5116 az_Standard_B2s_v2.json https://prices.azure.com/api/retail/prices (southeastasia, Standard_B2s_v2)
+16bbad86221a5d8c49192eec9398911ac019d032b81648566c26f36346f14098 5110 az_Standard_B4s_v2.json https://prices.azure.com/api/retail/prices (southeastasia, Standard_B4s_v2)
+274454f0589429ffde3d90e9ec583f9f06b80012227c52502341538f1de8bb4c 37609 r1src/joisie.txt https://doi.org/10.35145/joisie.v9i1.4943 (text extract)
+2f1ad96904dba41f9b30889763554ffe24eb8a19c2ddec1e3ac2eb312638b5f9 91340 r1src/mishra.txt https://doi.org/10.1371/journal.pone.0340167 (text extract)
+ba79307e5de11a40773e38a4bd81b03d21db57b7d27ce082e9878cd63990fbf9 243254 r1src/swain.xml PMC8942060 full-text XML
+e1d938864457571a2137c7acaf0205e1f0c58bb55fa91f76188a8d90bb935a3a 2842 r1src/saputra.json Semantic Scholar record, doi 10.1109/icacsis71522.2026.11816954 (abstract only)
+5e34aac869b35ad2531f66262a3eaf37e0b2ab89693652706654e87cd3fcf48c 4206 r1src/cr_14310.json https://api.crossref.org/works/10.33395/sinkron.v9i1.14310
+6bb93d63bf07fcb361b2a7aa7c428e2b960a83245767e4a2a28d74287d332956 75352 r1src/pg_archive.html https://www.postgresql.org/docs/current/continuous-archiving.html

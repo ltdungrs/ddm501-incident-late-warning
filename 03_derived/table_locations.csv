@@ -1,0 +1,7 @@
+location,test_tickets,may_list_tickets,late,selected_late,recall_at_50,threshold_half_overall,pass,metrics_id
+Location 204,766,762,477,219,0.4591194968553459,0.21705647461494582,True,R.R4.recall_at_50.Location_204
+Location 161,594,585,268,83,0.30970149253731344,0.21705647461494582,True,R.R4.recall_at_50.Location_161
+Location 143,463,458,254,109,0.42913385826771655,0.21705647461494582,True,R.R4.recall_at_50.Location_143
+Location 108,252,249,132,59,0.44696969696969696,0.21705647461494582,True,R.R4.recall_at_50.Location_108
+Location 93,212,208,117,48,0.41025641025641024,0.21705647461494582,True,R.R4.recall_at_50.Location_93
+Location 51,177,175,98,45,0.45918367346938777,0.21705647461494582,True,R.R4.recall_at_50.Location_51

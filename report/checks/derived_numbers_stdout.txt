@@ -1,0 +1,52 @@
+baseline late share 24.52% (1792/7308); target 22%
+relative reduction 10.3%; late incidents to avoid per month 184.2; per May weekday 8.4
+  precision@50 54.8% (current order on new tickets): correct flags per day 27.4; rescue rate needed 30.6%
+  precision@50 56.9% (random May): correct flags per day 28.4; rescue rate needed 29.4%
+  precision@50 65.0% (gate 65%): correct flags per day 32.5; rescue rate needed 25.8%
+  precision@50 70.2% (SQL rule, offline): correct flags per day 35.1; rescue rate needed 23.9%
+  precision@50 75.0% (target 75%): correct flags per day 37.5; rescue rate needed 22.3%
+
+capacity: review hours per day 4.17 per month 91.7
+
+infra per month: micro-batch 1xB4s_v2+1xB2s_v2 = 231.4 USD; streaming adds 3xB2s_v2 brokers = 463.6 USD; extra 232.1 USD/month, 2786 USD/year
+monthly cost: infra 231.4 + (review 91.7 h + ops 42.0 h) x 8.0 USD = 1300.7 USD
+break-even cost of one late incident = 1300.7 / 184.2 = 7.06 USD
+  net value per month if one late incident costs 5 USD: -380 USD
+  net value per month if one late incident costs 20 USD: 2384 USD
+threshold p* = C_view/(r*C_late): C_view 0.667 USD, C_late 20 USD, ratio 30, r 0.3 -> p* = 0.11
+
+A/B sample size, two-sided alpha 0.05, power 0.80, p control 0.2452 vs treated 0.22
+  holdout 10%: control 2418, treated 21759, total 24177, months at 7308/month = 3.3
+  holdout 20%: control 2729, treated 10916, total 13645, months at 7308/month = 1.9
+
+availability 99.5% of 264 working hours/month allows 1.32 h = 79 min down
+decision window after +4h: 68 h; 5 min schedule = 0.12% of it; 24 h batch = 35%
+busiest minute 420 events = 7.0/s; design 10/s = 1.4x; drain time at 10/s = 42 s
+busiest 5-minute scoring batch 12 tickets; at 10/s = 1.2 s
+events/year 533988; raw CSV-equivalent 174 MB/year; x5 database overhead (assumption) 0.87 GB/year; 24 months 1.7 GB
+predictions/month 4305; at 2 KB each (assumption) 101 MB/year
+
+FMEA RPN = severity x likelihood x detection (1-10, assumed scores)
+  feedback loop: 7x7x7 = 343
+  leakage of future fields: 8x4x7 = 224
+  drift/policy change: 6x6x5 = 180
+  focused mistakes on one site: 6x4x6 = 144
+  alert fatigue: 7x5x4 = 140
+  lost webhook: 5x5x4 = 100
+  missing assignment group spike: 5x5x3 = 75
+  scoring service down: 4x3x2 = 24
+
+group late-share spread at t: 97.4 - 29.8 = 67.6 points
+current order on new tickets minus random, May: -2.1 points
+
+mistakes per day at K=50 (median list with 84 late tickets)
+  precision 65%: false alarms 17.5; late not in the list 51.5
+  precision 75%: false alarms 12.5; late not in the list 46.5
+false alarm review time at 75%: 62 minutes per day
+illustrative damage: 1792 late tickets (May) x 20 USD (assumed) = 35,840 USD/month
+
+control group: list share of a median day 50/160 = 31%
+  20% control: 861 tickets per 4 weeks, top share 269 tickets, std. error at 0.65 = 2.9 points
+  10% control: 430 tickets per 4 weeks, top share 135 tickets, std. error at 0.65 = 4.1 points
+treated list: model 75% right, needed rescue rate 22.3% -> observed late share in list 58.3%
+std. error of precision 0.65 with 1078 picks = 1.5 points

@@ -1,0 +1,23 @@
+% One incident on the clock. Horizontal positions are not to scale.
+\begin{tikzpicture}[
+  x=0.97cm,
+  font=\scriptsize,
+  m/.style={circle, fill=#1, inner sep=2.2pt},
+  lab/.style={align=center, text width=2.55cm}
+]
+\draw[-{Stealth[length=2.5mm]}, thick] (0,0) -- (16.0,0);
+\fill[orange!25] (3.6,-0.09) rectangle (12.4,0.09);
+\node[m=black] at (0.6,0) {};
+\node[m=orange!85!black] at (3.6,0) {};
+\node[m=orange!85!black] at (6.4,0) {};
+\node[m=black!60] at (9.4,0) {};
+\node[m=red!75!black] at (12.4,0) {};
+\node[m=violet] at (14.9,0) {};
+\node[lab, anchor=south] at (0.6,0.18) {\textbf{T2 09:00}\\phiếu mở};
+\node[lab, anchor=north] at (3.6,-0.18) {\textbf{T2 13:00 = $t_0$}\\chấm điểm (trong 5 phút)};
+\node[lab, anchor=south] at (6.4,0.18) {\textbf{$\le$ 13:10}\\điểm hiện trên phiếu; S1 xem, can thiệp};
+\node[lab, anchor=north] at (9.4,-0.18) {\textbf{lúc giải quyết}\\``đúng hạn'' (tạm) nếu trước mốc};
+\node[lab, anchor=south] at (12.4,0.18) {\textbf{T5 09:00}\\mốc 72 giờ: nhãn ``trễ'' nếu còn mở};
+\node[lab, anchor=north] at (14.9,-0.18) {\textbf{kỳ huấn luyện kế}\\vào tập dữ liệu};
+\node[anchor=north, font=\scriptsize\itshape, text=orange!70!black] at (6.6,-0.12) {cửa sổ hành động 68 giờ};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\caption{Ba cách xử lý lệch lớp, tập kiểm tháng 5}\label{tab:imb}
+\small\centering
+\begin{tabularx}{\linewidth}{L{3.2cm} Y r r r r}
+\toprule
+\hdr{Mô hình} & \hdr{Xử lý lệch lớp} & \hdr{AUC} & \hdr{PR-AUC lớp trễ} & \hdr{ECE} & \hdr{Precision@50}\\
+\midrule
+Hồi quy logistic & không xử lý (được chọn) & 0,678 & 0,672 & 0,055 & 70,7\%\\
+Hồi quy logistic & trọng số lớp & 0,677 & 0,673 & 0,054 & 70,6\%\\
+Hồi quy logistic & RandomOverSampler & 0,675 & 0,671 & 0,058 & 70,0\%\\
+LightGBM & không xử lý (được chọn) & 0,695 & 0,703 & 0,061 & 70,6\%\\
+LightGBM & trọng số lớp & 0,695 & 0,704 & 0,064 & 70,3\%\\
+LightGBM & RandomOverSampler & 0,694 & 0,699 & 0,067 & 71,3\%\\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize\raggedright Lấy mẫu lại chỉ trong phần học; validation và kiểm giữ tỉ lệ gốc. ECE đo sau hiệu chỉnh Platt. Bốn cấu hình không được validation chọn chỉ để mô tả.\par}
+\end{table}

@@ -1,0 +1,259 @@
+{
+ "run_id": "S-A3-s42",
+ "block": "S",
+ "descriptive_only": true,
+ "config": {
+  "cv": "5 folds, no shuffling",
+  "train_sizes": [
+   0.1,
+   0.325,
+   0.55,
+   0.775,
+   1.0
+  ]
+ },
+ "train_sizes": [
+  1992,
+  6476,
+  10959,
+  15443,
+  19927
+ ],
+ "train_rmse_folds": [
+  [
+   13.022599236037095,
+   41.46486295679952,
+   41.464862956799514,
+   41.46486295679952,
+   41.464862956799514
+  ],
+  [
+   29.38328919778554,
+   23.191447460522895,
+   19.53233365473207,
+   19.53233365473207,
+   19.53233365473207
+  ],
+  [
+   39.073982920319395,
+   16.317698611201347,
+   17.968696608469493,
+   19.14544012881767,
+   19.14544012881767
+  ],
+  [
+   19.024178007714823,
+   14.678181462740863,
+   15.813600791986099,
+   18.643154722855513,
+   17.390970517054225
+  ],
+  [
+   28.557809914672454,
+   21.054949353103293,
+   23.81764047868299,
+   26.203291876398737,
+   15.102027187309515
+  ]
+ ],
+ "validation_rmse_folds": [
+  [
+   319.5252703631288,
+   337.3829369175687,
+   531.8149246862803,
+   1400.921267581873,
+   2327.2882764500805
+  ],
+  [
+   341.32072408268635,
+   198.30838494453926,
+   387.11807694073946,
+   1209.0917109479878,
+   2149.3108295829447
+  ],
+  [
+   225.70772263259127,
+   156.7701165481539,
+   134.03827837206154,
+   698.6387247433086,
+   1859.2040003545076
+  ],
+  [
+   205.0243356445805,
+   160.4213572887344,
+   130.09195577686637,
+   212.84445939583333,
+   1220.9450955180603
+  ],
+  [
+   268.128124864487,
+   176.36460880275297,
+   98.9095822264984,
+   235.14959882896252,
+   993.9299357905014
+  ]
+ ],
+ "train_rmse_mean": [
+  35.776410212647036,
+  22.23434752450093,
+  22.330251679525116,
+  17.110017100470305,
+  22.9471437620334
+ ],
+ "validation_rmse_mean": [
+  983.3865351997862,
+  857.0299452997795,
+  614.8717685301247,
+  385.86544072481496,
+  354.4963701026405
+ ],
+ "checks": [
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L1",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L2",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L3",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L4",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L5",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L6",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L7",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L8",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L9",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L10a",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L10b",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L11",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L12",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L13",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  },
+  {
+   "run_id": "S-A3-s42",
+   "check_id": "L14",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "descriptive learning curve, not scored"
+  }
+ ],
+ "env": {
+  "hostname": "Lenovo Legion Y545",
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "logical_cpus": 12,
+  "ram_gb": 31.9,
+  "os": "Windows 10 10.0.26300",
+  "python": "3.11.9",
+  "n_jobs": 6,
+  "libraries": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scipy": "1.16.3",
+   "scikit-learn": "1.8.0",
+   "imbalanced-learn": "0.14.2",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.7.0",
+   "optuna": "5.1.0",
+   "matplotlib": "3.10.8",
+   "joblib": "1.5.3",
+   "threadpoolctl": "3.6.0"
+  },
+  "mains_power": true,
+  "command": "python scripts/20_sinkron.py"
+ },
+ "start_utc": "2026-12-28T17:44:04Z",
+ "end_utc": "2026-12-28T17:45:38Z",
+ "seconds": 93.25
+}

@@ -1,0 +1,1184 @@
+run_id,check_id,value,threshold,status,detail
+F-A1-s42/XGB,L14,0.02872593069442786,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A1-s42/DT,L14,0.3053934606626242,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A1-s42/RF,L14,0.1482604412309978,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A1-s42/LR,L14,-0.00017782393303911702,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A1-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-A1-s42,L2,0.0027061158217571712,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002706
+F-A1-s42,L3,0.8858379938661375,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22812; share of test rows with any near twin: 0.885838"
+F-A1-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-A1-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-A1-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-A1-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-A1-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-A1-s42,L9,0.8533684669637979,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8534; assignment_group=0.7581; location=0.6569; closed_code=0.6550; subcategory=0.6312; u_symptom=0.6106; opened_at=0.6004; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-A1-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-A1-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-A1-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-A1-s42,L12,0.006097780985026159,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0061; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-A1-s42,L13,,,NA,single scoring of the test set applies to block R
+F-A2-s13/XGB,L14,0.034472346498673256,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s13/DT,L14,0.4888649246172755,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A2-s13/RF,L14,0.07345625825537394,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s13/LR,L14,0.001164436371446983,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s13,L1,15663.0,0,FAIL,incidents present on both sides
+F-A2-s13,L2,0.0026700342774670757,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002670
+F-A2-s13,L3,0.8817968609056468,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22669; share of test rows with any near twin: 0.881797"
+F-A2-s13,L4,8533.616666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 01:23:00; test rows earlier than the former: 27715
+F-A2-s13,L5,4695.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-A2-s13,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-A2-s13,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-A2-s13,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-A2-s13,L9,0.8228957303884411,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8229; assignment_group=0.8049; subcategory=0.6424; closed_code=0.6349; opened_at=0.6266; category=0.6106; u_symptom=0.5797; location=0.5783; reassignment_count=0.5599; sys_mod_count=0.5177
+F-A2-s13,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-A2-s13,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-A2-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-A2-s13,L12,0.005736965542125203,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0057; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0003; assignment_group=0.0000; assigned_to=0.0002; closed_code=0.0000
+F-A2-s13,L13,,,NA,single scoring of the test set applies to block R
+F-A2-s21/XGB,L14,0.01831660350498343,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s21/DT,L14,0.36065307595165075,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A2-s21/RF,L14,0.0459636163394157,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s21/LR,L14,0.00019355322296748037,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s21,L1,15588.0,0,FAIL,incidents present on both sides
+F-A2-s21,L2,0.002814360454627458,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002814
+F-A2-s21,L3,0.8885801912321848,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22877; share of test rows with any near twin: 0.888580"
+F-A2-s21,L4,8528.3,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 06:42:00; test rows earlier than the former: 27714
+F-A2-s21,L5,4744.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-A2-s21,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-A2-s21,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-A2-s21,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-A2-s21,L9,0.8883183561948318,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8883; assignment_group=0.7894; location=0.6727; closed_code=0.6627; subcategory=0.6300; opened_at=0.6279; reassignment_count=0.6186; category=0.5701; u_symptom=0.5650; sys_mod_count=0.4822
+F-A2-s21,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-A2-s21,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-A2-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-A2-s21,L12,0.004582356124842144,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0046; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0001; assigned_to=0.0001; closed_code=0.0000
+F-A2-s21,L13,,,NA,single scoring of the test set applies to block R
+F-A2-s42/XGB,L14,0.046539286700750915,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s42/DT,L14,0.43909168053133407,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A2-s42/RF,L14,0.09936248211378651,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s42/LR,L14,-0.0001777709954567091,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-A2-s42,L2,0.0027061158217571712,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002706
+F-A2-s42,L3,0.8858379938661375,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22812; share of test rows with any near twin: 0.885838"
+F-A2-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-A2-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-A2-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-A2-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-A2-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-A2-s42,L9,0.8533684669637979,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8534; assignment_group=0.7581; location=0.6569; closed_code=0.6550; subcategory=0.6312; u_symptom=0.6106; opened_at=0.6004; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-A2-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-A2-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-A2-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-A2-s42,L12,0.006097780985026159,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0061; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-A2-s42,L13,,,NA,single scoring of the test set applies to block R
+F-A2-s7/XGB,L14,0.026069308422676407,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s7/DT,L14,0.47071951441426463,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A2-s7/RF,L14,0.06925641511493386,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s7/LR,L14,0.0009166305928561529,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s7,L1,15647.0,0,FAIL,incidents present on both sides
+F-A2-s7,L2,0.0027061158217571712,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002706
+F-A2-s7,L3,0.8876059895363522,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22769; share of test rows with any near twin: 0.887606"
+F-A2-s7,L4,8533.616666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 01:23:00; test rows earlier than the former: 27715
+F-A2-s7,L5,4766.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-A2-s7,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-A2-s7,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-A2-s7,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-A2-s7,L9,0.7779373172416904,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: assigned_to; all: assigned_to=0.7779; assignment_group=0.7666; category=0.6596; subcategory=0.6578; closed_code=0.6516; location=0.6495; opened_at=0.6394; reassignment_count=0.5591; u_symptom=0.5534; sys_mod_count=0.5312
+F-A2-s7,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-A2-s7,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-A2-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-A2-s7,L12,0.0052318239220638645,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0052; location=0.0001; category=0.0000; subcategory=0.0000; u_symptom=0.0005; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-A2-s7,L13,,,NA,single scoring of the test set applies to block R
+F-A2-s99/XGB,L14,0.041878259675131035,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s99/DT,L14,0.4645110608202385,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A2-s99/RF,L14,0.08062005193855937,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s99/LR,L14,0.0022370398619517493,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A2-s99,L1,15679.0,0,FAIL,incidents present on both sides
+F-A2-s99,L2,0.002561789644596789,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002562
+F-A2-s99,L3,0.8877503157135125,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22879; share of test rows with any near twin: 0.887750"
+F-A2-s99,L4,8527.616666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:23:00; test rows earlier than the former: 27715
+F-A2-s99,L5,4647.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-A2-s99,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-A2-s99,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-A2-s99,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-A2-s99,L9,0.8477608208121938,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8478; assignment_group=0.7355; category=0.6710; closed_code=0.6627; opened_at=0.6430; subcategory=0.6296; location=0.6145; u_symptom=0.5772; reassignment_count=0.5602; sys_mod_count=0.4840
+F-A2-s99,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-A2-s99,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-A2-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-A2-s99,L12,0.005917373263575681,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0059; location=0.0001; category=0.0000; subcategory=0.0000; u_symptom=0.0005; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-A2-s99,L13,,,NA,single scoring of the test set applies to block R
+F-A3-s42/XGB,L14,0.3067054594536122,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A3-s42/DT,L14,0.5312114266891315,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A3-s42/RF,L14,0.37820942003145075,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-A3-s42/LR,L14,0.0011675195887670686,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-A3-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-A3-s42,L2,0.47032292982139634,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.469240
+F-A3-s42,L3,0.9640627818870647,no same-incident pair,FAIL,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 24876; share of test rows with any near twin: 0.964063"
+F-A3-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-A3-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-A3-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-A3-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced; feature selector (fitted on the whole data) unchanged: False
+F-A3-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-A3-s42,L9,0.7580560439595003,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: assignment_group; all: assignment_group=0.7581; location=0.6569; closed_code=0.6550; subcategory=0.6312; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-A3-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-A3-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-A3-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; assignment_group=14204; closed_code=703
+F-A3-s42,L12,3.6081544290095615e-05,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0000; category=0.0000; subcategory=0.0000; assignment_group=0.0000; closed_code=0.0000
+F-A3-s42,L13,,,NA,single scoring of the test set applies to block R
+F-B1-s13/XGB,L14,0.9067380255678853,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-B1-s13/LR,L14,-0.0055066756905803515,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B1-s13,L1,0.0,0,PASS,incidents present on both sides
+F-B1-s13,L2,0.0018278914734238916,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.001828
+F-B1-s13,L3,0.37561377728396833,no same-incident pair,WARN,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.375614"
+F-B1-s13,L4,8533.616666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 01:23:00; test rows earlier than the former: 27901
+F-B1-s13,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27901"
+F-B1-s13,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B1-s13,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B1-s13,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B1-s13,L9,0.6978604695712559,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: closed_code; all: closed_code=0.6979; assigned_to=0.6903; assignment_group=0.6622; subcategory=0.5701; category=0.5658; sys_mod_count=0.5293; u_symptom=0.5222; reassignment_count=0.5165; location=0.4881; opened_at=0.4608
+F-B1-s13,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B1-s13,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B1-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B1-s13,L12,0.6944553958639476,<= 0.05 per column,WARN,share of test rows with a category unseen in train: opened_at=0.6945; location=0.0027; category=0.0000; subcategory=0.0014; u_symptom=0.0079; assignment_group=0.0000; assigned_to=0.0006; closed_code=0.0000
+F-B1-s13,L13,,,NA,single scoring of the test set applies to block R
+F-B1-s21/XGB,L14,0.6122940960952613,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-B1-s21/LR,L14,0.004293753363414464,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B1-s21,L1,0.0,0,PASS,incidents present on both sides
+F-B1-s21,L2,0.002984859927356421,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002985
+F-B1-s21,L3,0.3844715359441867,no same-incident pair,WARN,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.384472"
+F-B1-s21,L4,8527.766666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27807
+F-B1-s21,L5,4684.0,0,FAIL,"test rows whose answer is already known at the row time, of 27807"
+F-B1-s21,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B1-s21,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B1-s21,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B1-s21,L9,0.7948613063274107,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: assigned_to; all: assigned_to=0.7949; assignment_group=0.7443; closed_code=0.7343; reassignment_count=0.6910; location=0.6655; u_symptom=0.5945; opened_at=0.5322; sys_mod_count=0.5080; subcategory=0.5039; category=0.4834
+F-B1-s21,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B1-s21,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B1-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B1-s21,L12,0.690545546085518,<= 0.05 per column,WARN,share of test rows with a category unseen in train: opened_at=0.6905; location=0.0022; category=0.0003; subcategory=0.0014; u_symptom=0.0066; assignment_group=0.0001; assigned_to=0.0012; closed_code=0.0005
+F-B1-s21,L13,,,NA,single scoring of the test set applies to block R
+F-B1-s42/XGB,L14,0.6621540107822139,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-B1-s42/LR,L14,0.004464507431426404,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B1-s42,L1,0.0,0,PASS,incidents present on both sides
+F-B1-s42,L2,0.002571921960539369,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002572
+F-B1-s42,L3,0.379101296983503,no same-incident pair,WARN,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.379101"
+F-B1-s42,L4,8526.916666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:05:00; test rows earlier than the former: 27217
+F-B1-s42,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27217"
+F-B1-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B1-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B1-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B1-s42,L9,0.7849444255292433,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: assignment_group; all: assignment_group=0.7849; assigned_to=0.7836; location=0.6393; subcategory=0.6040; closed_code=0.6021; opened_at=0.5529; reassignment_count=0.5503; category=0.5364; u_symptom=0.5138; sys_mod_count=0.5017
+F-B1-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B1-s42/XGB,L10b,0.6059616893227734,<= 0.60,FAIL,"labels permuted between incidents before the split, seeds [42, 7, 13, 21, 99], AUC: [0.6266787839802135, 0.6377441266544449, 0.5467124269546648, 0.5538994756865808, 0.664773633337963]"
+F-B1-s42/LR,L10b,0.606264463840296,<= 0.60,FAIL,"labels permuted between incidents before the split, seeds [42, 7, 13, 21, 99], AUC: [0.6308727208355461, 0.5729135538200147, 0.6056041660184631, 0.5949697569126389, 0.6269621216148168]"
+F-B1-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B1-s42,L12,0.6874012565675864,<= 0.05 per column,WARN,share of test rows with a category unseen in train: opened_at=0.6874; location=0.0026; category=0.0004; subcategory=0.0009; u_symptom=0.0076; assignment_group=0.0001; assigned_to=0.0008; closed_code=0.0000
+F-B1-s42,L13,,,NA,single scoring of the test set applies to block R
+F-B1-s7/XGB,L14,0.8051980802023596,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-B1-s7/LR,L14,0.003377747109276911,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B1-s7,L1,0.0,0,PASS,incidents present on both sides
+F-B1-s7,L2,0.002536323779847096,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002536
+F-B1-s7,L3,0.38490525019022426,no same-incident pair,WARN,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.384905"
+F-B1-s7,L4,8481.4,<= 0 h,FAIL,latest label-known time of train 2017-02-16 16:38:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27596
+F-B1-s7,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27599"
+F-B1-s7,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B1-s7,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B1-s7,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B1-s7,L9,0.9245005570895702,<= 0.90 (WARN from 0.80),FAIL,max single-feature AUC on test: assigned_to; all: assigned_to=0.9245; assignment_group=0.7768; location=0.6618; subcategory=0.6227; u_symptom=0.5718; closed_code=0.5568; category=0.5244; reassignment_count=0.4676; sys_mod_count=0.4601; opened_at=0.3485
+F-B1-s7,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B1-s7,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B1-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B1-s7,L12,0.6839740570310519,<= 0.05 per column,WARN,share of test rows with a category unseen in train: opened_at=0.6840; location=0.0019; category=0.0003; subcategory=0.0029; u_symptom=0.0064; assignment_group=0.0000; assigned_to=0.0004; closed_code=0.0000
+F-B1-s7,L13,,,NA,single scoring of the test set applies to block R
+F-B1-s99/XGB,L14,0.9810442584341926,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-B1-s99/LR,L14,-0.0033173256683659263,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B1-s99,L1,0.0,0,PASS,incidents present on both sides
+F-B1-s99,L2,0.0027234286533362,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002723
+F-B1-s99,L3,0.38464846269619435,no same-incident pair,WARN,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.384648"
+F-B1-s99,L4,8527.566666666668,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:26:00; test rows earlier than the former: 27906
+F-B1-s99,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27906"
+F-B1-s99,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B1-s99,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B1-s99,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B1-s99,L9,0.9003420104940966,<= 0.90 (WARN from 0.80),FAIL,max single-feature AUC on test: assigned_to; all: assigned_to=0.9003; assignment_group=0.7463; location=0.6285; subcategory=0.5455; category=0.5184; sys_mod_count=0.5035; closed_code=0.5028; u_symptom=0.4915; reassignment_count=0.4299; opened_at=0.3906
+F-B1-s99,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B1-s99,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B1-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B1-s99,L12,0.6879524116677417,<= 0.05 per column,WARN,share of test rows with a category unseen in train: opened_at=0.6880; location=0.0032; category=0.0001; subcategory=0.0015; u_symptom=0.0084; assignment_group=0.0004; assigned_to=0.0011; closed_code=0.0000
+F-B1-s99,L13,,,NA,single scoring of the test set applies to block R
+F-B2-s42/XGB,L14,0.9504743323293934,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-B2-s42/LR,L14,0.004399628686835464,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B2-s42,L1,0.0,0,PASS,incidents present on both sides
+F-B2-s42,L2,0.0,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000000
+F-B2-s42,L3,0.293660925979,no same-incident pair,WARN,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.293661"
+F-B2-s42,L4,-0.8333333333333334,<= 0 h,PASS,latest label-known time of train 2016-04-30 23:10:00; earliest prediction time of test 2016-05-01 00:00:00; test rows earlier than the former: 0
+F-B2-s42,L5,7210.0,0,FAIL,"test rows whose answer is already known at the row time, of 38381"
+F-B2-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B2-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B2-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B2-s42,L9,0.778103281964346,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: assigned_to; all: assigned_to=0.7781; assignment_group=0.7516; closed_code=0.6829; subcategory=0.5930; opened_at=0.5476; location=0.5471; sys_mod_count=0.4972; category=0.4964; reassignment_count=0.4199; u_symptom=0.3780
+F-B2-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B2-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B2-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B2-s42,L12,1.0,<= 0.05 per column,WARN,share of test rows with a category unseen in train: opened_at=1.0000; location=0.0046; category=0.0004; subcategory=0.0030; u_symptom=0.0053; assignment_group=0.0003; assigned_to=0.0302; closed_code=0.0000
+F-B2-s42,L13,,,NA,single scoring of the test set applies to block R
+F-B3-s42/XGB,L14,0.053147574066335634,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B3-s42/LR,L14,-6.6338009866795736e-06,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B3-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-B3-s42,L2,0.002994768176077936,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002995
+F-B3-s42,L3,0.902615911961032,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22812; share of test rows with any near twin: 0.902616"
+F-B3-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-B3-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-B3-s42,L6,0.0,0,PASS,features only available after prediction time: none
+F-B3-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B3-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B3-s42,L9,0.8533684669637979,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8534; assignment_group=0.7581; location=0.6569; subcategory=0.6312; u_symptom=0.6106; opened_at=0.6004; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-B3-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B3-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B3-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-B3-s42,L12,0.006097780985026159,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0061; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0000; assigned_to=0.0000
+F-B3-s42,L13,,,NA,single scoring of the test set applies to block R
+F-B4-s42/XGB,L14,0.20294541453526427,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-B4-s42/LR,L14,-0.0017088734396876835,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B4-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-B4-s42,L2,0.23438571170846112,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.234097
+F-B4-s42,L3,0.8858379938661375,no same-incident pair,FAIL,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22812; share of test rows with any near twin: 0.885838"
+F-B4-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-B4-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-B4-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B4-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B4-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B4-s42,L9,0.8533684669637979,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8534; assignment_group=0.7581; location=0.6569; closed_code=0.6550; subcategory=0.6312; u_symptom=0.6106; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-B4-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B4-s42/XGB,L10b,0.9732630073185765,<= 0.60,FAIL,"labels permuted between incidents before the split, seeds [42, 7, 13, 21, 99], AUC: [0.9704810927387352, 0.966075184557629, 0.9719861509443712, 0.9816843782597393, 0.9760882300924084]"
+F-B4-s42/LR,L10b,0.6321280690343392,<= 0.60,FAIL,"labels permuted between incidents before the split, seeds [42, 7, 13, 21, 99], AUC: [0.6256158345626435, 0.646148072508924, 0.5693098726196936, 0.7053051691856123, 0.6142613962948225]"
+F-B4-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B4-s42,L12,0.0002164892657405737,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-B4-s42,L13,,,NA,single scoring of the test set applies to block R
+F-B5-s42/XGB,L14,0.017242466357772268,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B5-s42/LR,L14,-0.0013167294462003154,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B5-s42,L1,15633.0,0,FAIL,incidents present on both sides
+F-B5-s42,L2,0.0025978711888868843,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002598
+F-B5-s42,L3,0.8891214143965361,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22887; share of test rows with any near twin: 0.889121"
+F-B5-s42,L4,8551.05,<= 0 h,FAIL,latest label-known time of train 2017-02-19 14:17:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27715
+F-B5-s42,L5,14693.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-B5-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B5-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B5-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B5-s42,L9,0.7453165223073426,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: sys_mod_count; all: sys_mod_count=0.7453; reassignment_count=0.6852; assignment_group=0.6576; subcategory=0.5930; u_symptom=0.5817; assigned_to=0.5732; category=0.5724; closed_code=0.5681; opened_at=0.5534; location=0.5520
+F-B5-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B5-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B5-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B5-s42,L12,0.004041132960490709,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0040; location=0.0000; category=0.0000; subcategory=0.0001; u_symptom=0.0002; assignment_group=0.0001; assigned_to=0.0001; closed_code=0.0000
+F-B5-s42,L13,,,NA,single scoring of the test set applies to block R
+F-B6-s42/XGB,L14,0.0446708209250426,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B6-s42/LR,L14,-0.00016773911539900467,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B6-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-B6-s42,L2,0.0027061158217571712,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002706
+F-B6-s42,L3,0.8858379938661375,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22812; share of test rows with any near twin: 0.885838"
+F-B6-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-B6-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-B6-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B6-s42,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B6-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-B6-s42,L9,0.8533737092243866,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8534; assignment_group=0.7581; location=0.6569; closed_code=0.6550; subcategory=0.6312; u_symptom=0.6106; opened_at=0.6003; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-B6-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B6-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B6-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B6-s42,L12,0.006097780985026159,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0061; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-B6-s42,L13,,,NA,single scoring of the test set applies to block R
+F-B7-s42/XGB,L14,0.020767865895352955,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B7-s42/LR,L14,0.00019841986135996862,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B7-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-B7-s42,L2,0.0027061158217571712,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002706
+F-B7-s42,L3,0.8858379938661375,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22812; share of test rows with any near twin: 0.885838"
+F-B7-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-B7-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-B7-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B7-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B7-s42,L8,,,NA,no resampling in this run
+F-B7-s42,L9,0.8533684669637979,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8534; assignment_group=0.7581; location=0.6569; closed_code=0.6550; subcategory=0.6312; u_symptom=0.6106; opened_at=0.6004; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-B7-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B7-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B7-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B7-s42,L12,0.006097780985026159,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0061; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-B7-s42,L13,,,NA,single scoring of the test set applies to block R
+F-B8-s42/XGB,L14,0.013232691124416829,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B8-s42/LR,L14,0.00031084991795879424,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-B8-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-B8-s42,L2,0.0027061158217571712,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002706
+F-B8-s42,L3,0.8858379938661375,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22812; share of test rows with any near twin: 0.885838"
+F-B8-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-B8-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-B8-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-B8-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-B8-s42,L8,,,NA,no resampling in this run
+F-B8-s42,L9,0.8533684669637979,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8534; assignment_group=0.7581; location=0.6569; closed_code=0.6550; subcategory=0.6312; u_symptom=0.6106; opened_at=0.6004; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-B8-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-B8-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-B8-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-B8-s42,L12,0.006097780985026159,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0061; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-B8-s42,L13,,,NA,single scoring of the test set applies to block R
+F-C0-s42/XGB,L14,0.046539286700750915,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-C0-s42/LR,L14,-0.0001777709954567091,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-C0-s42,L1,15612.0,0,FAIL,incidents present on both sides
+F-C0-s42,L2,0.0027061158217571712,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.002706
+F-C0-s42,L3,0.8858379938661375,no same-incident pair,FAIL,"after dropping count/time columns ['opened_at', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 22812; share of test rows with any near twin: 0.885838"
+F-C0-s42,L4,8529.5,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 05:30:00; test rows earlier than the former: 27715
+F-C0-s42,L5,4627.0,0,FAIL,"test rows whose answer is already known at the row time, of 27715"
+F-C0-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-C0-s42,L7,0.0,1,FAIL,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-C0-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-C0-s42,L9,0.8533684669637979,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on test: assigned_to; all: assigned_to=0.8534; assignment_group=0.7581; location=0.6569; closed_code=0.6550; subcategory=0.6312; u_symptom=0.6106; opened_at=0.6004; category=0.5918; reassignment_count=0.5909; sys_mod_count=0.4704
+F-C0-s42/XGB,L10a,0.5273583969306914,0.40-0.60,PASS,"training labels shuffled by row, seeds 1-3, test AUC: [0.5495506334223469, 0.533337631987016, 0.49918692538271126]"
+F-C0-s42/LR,L10a,0.5401179718322854,0.40-0.60,PASS,"training labels shuffled by row, seeds 1-3, test AUC: [0.5310771692212202, 0.5751656292232962, 0.5141111170523398]"
+F-C0-s42/XGB,L10b,0.9946021363798361,<= 0.60,FAIL,"labels permuted between incidents before the split, seeds [42, 7, 13, 21, 99], AUC: [0.9970462482713646, 0.9922249527150949, 0.9941017492184069, 0.9993455841946449, 0.9902921474996683]"
+F-C0-s42/LR,L10b,0.6330173614092485,<= 0.60,FAIL,"labels permuted between incidents before the split, seeds [42, 7, 13, 21, 99], AUC: [0.620107529249193, 0.6628707828535023, 0.5688706301837066, 0.7063417045907001, 0.6068961601691406]"
+F-C0-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-C0-s42,L12,0.006097780985026159,<= 0.05 per column,PASS,share of test rows with a category unseen in train: opened_at=0.0061; location=0.0000; category=0.0000; subcategory=0.0000; u_symptom=0.0002; assignment_group=0.0000; assigned_to=0.0000; closed_code=0.0000
+F-C0-s42,L13,,,NA,single scoring of the test set applies to block R
+F-G1-s13/XGB,L14,0.8283946899455907,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G1-s13/LR,L14,-0.0023788219982186706,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G1-s13,L1,0.0,0,PASS,incidents present on both sides
+F-G1-s13,L2,0.22963334647503675,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.229275
+F-G1-s13,L3,0.37561377728396833,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.375614"
+F-G1-s13,L4,8533.616666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 01:23:00; test rows earlier than the former: 27901
+F-G1-s13,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27901"
+F-G1-s13,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-G1-s13,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G1-s13,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G1-s13,L9,0.862791280711477,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8628; assignment_group=0.7570; location=0.6492; subcategory=0.5845; closed_code=0.5838; category=0.5337; sys_mod_count=0.5086; reassignment_count=0.4873; u_symptom=0.3669
+F-G1-s13,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G1-s13,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G1-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-G1-s13,L12,0.009246980394967923,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0038; category=0.0000; subcategory=0.0025; u_symptom=0.0092; assignment_group=0.0000; assigned_to=0.0008; closed_code=0.0000
+F-G1-s13,L13,,,NA,single scoring of the test set applies to block R
+F-G1-s21/XGB,L14,0.5908686033768578,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G1-s21/LR,L14,0.004284354862218096,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G1-s21,L1,0.0,0,PASS,incidents present on both sides
+F-G1-s21,L2,0.23350235552199086,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.233179
+F-G1-s21,L3,0.3844715359441867,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.384472"
+F-G1-s21,L4,8527.766666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27807
+F-G1-s21,L5,4684.0,0,FAIL,"test rows whose answer is already known at the row time, of 27807"
+F-G1-s21,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-G1-s21,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G1-s21,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G1-s21,L9,0.7867790252242282,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: assigned_to; all: assigned_to=0.7868; assignment_group=0.7617; closed_code=0.6794; subcategory=0.6723; location=0.6332; category=0.6164; reassignment_count=0.5701; u_symptom=0.5100; sys_mod_count=0.5088
+F-G1-s21,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G1-s21,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G1-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-G1-s21,L12,0.00719243355989499,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0030; category=0.0003; subcategory=0.0014; u_symptom=0.0072; assignment_group=0.0001; assigned_to=0.0018; closed_code=0.0005
+F-G1-s21,L13,,,NA,single scoring of the test set applies to block R
+F-G1-s42/XGB,L14,0.7597249666513712,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G1-s42/LR,L14,0.008097335506459084,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G1-s42,L1,0.0,0,PASS,incidents present on both sides
+F-G1-s42,L2,0.22974611456075247,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.229599
+F-G1-s42,L3,0.379101296983503,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.379101"
+F-G1-s42,L4,8526.916666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:05:00; test rows earlier than the former: 27217
+F-G1-s42,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27217"
+F-G1-s42,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-G1-s42,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G1-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G1-s42,L9,0.8359862441660526,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8360; assignment_group=0.7352; u_symptom=0.5897; reassignment_count=0.5688; subcategory=0.5324; sys_mod_count=0.5171; category=0.4957; location=0.4552; closed_code=0.4330
+F-G1-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G1-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G1-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-G1-s42,L12,0.008450600727486497,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0004; subcategory=0.0015; u_symptom=0.0085; assignment_group=0.0006; assigned_to=0.0010; closed_code=0.0002
+F-G1-s42,L13,,,NA,single scoring of the test set applies to block R
+F-G1-s7/XGB,L14,0.8241685056909779,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G1-s7/LR,L14,0.007483133828769712,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G1-s7,L1,0.0,0,PASS,incidents present on both sides
+F-G1-s7,L2,0.23739990579368817,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.237146
+F-G1-s7,L3,0.38490525019022426,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.384905"
+F-G1-s7,L4,8481.4,<= 0 h,FAIL,latest label-known time of train 2017-02-16 16:38:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27596
+F-G1-s7,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27599"
+F-G1-s7,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-G1-s7,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G1-s7,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G1-s7,L9,0.8780735994780287,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8781; assignment_group=0.8294; location=0.6479; reassignment_count=0.5973; sys_mod_count=0.5819; closed_code=0.5700; subcategory=0.5589; category=0.5360; u_symptom=0.4030
+F-G1-s7,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G1-s7,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G1-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-G1-s7,L12,0.007826370520671038,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0021; category=0.0003; subcategory=0.0037; u_symptom=0.0078; assignment_group=0.0000; assigned_to=0.0018; closed_code=0.0000
+F-G1-s7,L13,,,NA,single scoring of the test set applies to block R
+F-G1-s99/XGB,L14,0.907738315422175,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G1-s99/LR,L14,-0.023491486842915858,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G1-s99,L1,0.0,0,PASS,incidents present on both sides
+F-G1-s99,L2,0.2261520819895363,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.225901
+F-G1-s99,L3,0.38464846269619435,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.384648"
+F-G1-s99,L4,8527.566666666668,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:26:00; test rows earlier than the former: 27906
+F-G1-s99,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27906"
+F-G1-s99,L6,1.0,0,FAIL,features only available after prediction time: closed_code
+F-G1-s99,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G1-s99,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G1-s99,L9,0.8212061760296041,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8212; assignment_group=0.7977; location=0.6759; subcategory=0.6231; u_symptom=0.5448; sys_mod_count=0.5336; category=0.5261; reassignment_count=0.5231; closed_code=0.4884
+F-G1-s99,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G1-s99,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G1-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346; closed_code=703
+F-G1-s99,L12,0.009854511574571777,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0001; subcategory=0.0030; u_symptom=0.0099; assignment_group=0.0006; assigned_to=0.0016; closed_code=0.0000
+F-G1-s99,L13,,,NA,single scoring of the test set applies to block R
+F-G2-s13/XGB,L14,0.8137978062226032,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2-s13/LR,L14,0.0033580911852260044,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2-s13,L1,0.0,0,PASS,incidents present on both sides
+F-G2-s13,L2,0.2824988351671983,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.281997
+F-G2-s13,L3,0.46743844306655674,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.467438"
+F-G2-s13,L4,8533.616666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 01:23:00; test rows earlier than the former: 27901
+F-G2-s13,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27901"
+F-G2-s13,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2-s13,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2-s13,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G2-s13,L9,0.862791280711477,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8628; assignment_group=0.7570; location=0.6492; subcategory=0.5845; category=0.5337; sys_mod_count=0.5086; reassignment_count=0.4873; u_symptom=0.3669
+F-G2-s13,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2-s13,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2-s13,L12,0.009246980394967923,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0038; category=0.0000; subcategory=0.0025; u_symptom=0.0092; assignment_group=0.0000; assigned_to=0.0008
+F-G2-s13,L13,,,NA,single scoring of the test set applies to block R
+F-G2-s21/XGB,L14,0.6421183894835629,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2-s21/LR,L14,0.0036748005986063327,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2-s21,L1,0.0,0,PASS,incidents present on both sides
+F-G2-s21,L2,0.2865465530262164,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.286187
+F-G2-s21,L3,0.47390944726148093,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.473909"
+F-G2-s21,L4,8527.766666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27807
+F-G2-s21,L5,4684.0,0,FAIL,"test rows whose answer is already known at the row time, of 27807"
+F-G2-s21,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2-s21,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2-s21,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G2-s21,L9,0.7867790252242282,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: assigned_to; all: assigned_to=0.7868; assignment_group=0.7617; subcategory=0.6723; location=0.6332; category=0.6164; reassignment_count=0.5701; u_symptom=0.5100; sys_mod_count=0.5088
+F-G2-s21,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2-s21,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2-s21,L12,0.00719243355989499,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0030; category=0.0003; subcategory=0.0014; u_symptom=0.0072; assignment_group=0.0001; assigned_to=0.0018
+F-G2-s21,L13,,,NA,single scoring of the test set applies to block R
+F-G2-s42/XGB,L14,0.7617484355839321,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2-s42/LR,L14,0.005204869125999985,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2-s42,L1,0.0,0,PASS,incidents present on both sides
+F-G2-s42,L2,0.2848954697431752,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.284638
+F-G2-s42,L3,0.4694859830253151,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.469486"
+F-G2-s42,L4,8526.916666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:05:00; test rows earlier than the former: 27217
+F-G2-s42,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27217"
+F-G2-s42,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2-s42,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G2-s42,L9,0.8359862441660526,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8360; assignment_group=0.7352; u_symptom=0.5897; reassignment_count=0.5688; subcategory=0.5324; sys_mod_count=0.5171; category=0.4957; location=0.4552
+F-G2-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2-s42,L12,0.008450600727486497,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0004; subcategory=0.0015; u_symptom=0.0085; assignment_group=0.0006; assigned_to=0.0010
+F-G2-s42,L13,,,NA,single scoring of the test set applies to block R
+F-G2-s7/XGB,L14,0.7096469072502231,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2-s7/LR,L14,-0.0007799166625097964,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2-s7,L1,0.0,0,PASS,incidents present on both sides
+F-G2-s7,L2,0.2897931084459582,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.289539
+F-G2-s7,L3,0.47570564150875033,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.475706"
+F-G2-s7,L4,8481.4,<= 0 h,FAIL,latest label-known time of train 2017-02-16 16:38:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27596
+F-G2-s7,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27599"
+F-G2-s7,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2-s7,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2-s7,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G2-s7,L9,0.8780735994780287,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8781; assignment_group=0.8294; location=0.6479; reassignment_count=0.5973; sys_mod_count=0.5819; subcategory=0.5589; category=0.5360; u_symptom=0.4030
+F-G2-s7,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2-s7,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2-s7,L12,0.007826370520671038,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0021; category=0.0003; subcategory=0.0037; u_symptom=0.0078; assignment_group=0.0000; assigned_to=0.0018
+F-G2-s7,L13,,,NA,single scoring of the test set applies to block R
+F-G2-s99/XGB,L14,0.8768126537868312,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2-s99/LR,L14,-0.005394508239342726,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2-s99,L1,0.0,0,PASS,incidents present on both sides
+F-G2-s99,L2,0.2792231061420483,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.278686
+F-G2-s99,L3,0.4753458037697986,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.475346"
+F-G2-s99,L4,8527.566666666668,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:26:00; test rows earlier than the former: 27906
+F-G2-s99,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27906"
+F-G2-s99,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2-s99,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2-s99,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G2-s99,L9,0.8212061760296041,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8212; assignment_group=0.7977; location=0.6759; subcategory=0.6231; u_symptom=0.5448; sys_mod_count=0.5336; category=0.5261; reassignment_count=0.5231
+F-G2-s99,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2-s99,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2-s99,L12,0.009854511574571777,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0001; subcategory=0.0030; u_symptom=0.0099; assignment_group=0.0006; assigned_to=0.0016
+F-G2-s99,L13,,,NA,single scoring of the test set applies to block R
+F-G2none-s13/XGB,L14,0.8672653567328259,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2none-s13/LR,L14,0.00546559325142478,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2none-s13,L1,0.0,0,PASS,incidents present on both sides
+F-G2none-s13,L2,0.2824988351671983,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.281997
+F-G2none-s13,L3,0.46743844306655674,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.467438"
+F-G2none-s13,L4,8533.616666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 01:23:00; test rows earlier than the former: 27901
+F-G2none-s13,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27901"
+F-G2none-s13,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2none-s13,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2none-s13,L8,,,NA,no resampling in this run
+F-G2none-s13,L9,0.862791280711477,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8628; assignment_group=0.7570; location=0.6492; subcategory=0.5845; category=0.5337; sys_mod_count=0.5086; reassignment_count=0.4873; u_symptom=0.3669
+F-G2none-s13,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2none-s13,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2none-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2none-s13,L12,0.009246980394967923,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0038; category=0.0000; subcategory=0.0025; u_symptom=0.0092; assignment_group=0.0000; assigned_to=0.0008
+F-G2none-s13,L13,,,NA,single scoring of the test set applies to block R
+F-G2none-s21/XGB,L14,0.6805873898154733,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2none-s21/LR,L14,0.00384456061207625,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2none-s21,L1,0.0,0,PASS,incidents present on both sides
+F-G2none-s21,L2,0.2865465530262164,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.286187
+F-G2none-s21,L3,0.47390944726148093,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.473909"
+F-G2none-s21,L4,8527.766666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27807
+F-G2none-s21,L5,4684.0,0,FAIL,"test rows whose answer is already known at the row time, of 27807"
+F-G2none-s21,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2none-s21,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2none-s21,L8,,,NA,no resampling in this run
+F-G2none-s21,L9,0.7867790252242282,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: assigned_to; all: assigned_to=0.7868; assignment_group=0.7617; subcategory=0.6723; location=0.6332; category=0.6164; reassignment_count=0.5701; u_symptom=0.5100; sys_mod_count=0.5088
+F-G2none-s21,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2none-s21,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2none-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2none-s21,L12,0.00719243355989499,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0030; category=0.0003; subcategory=0.0014; u_symptom=0.0072; assignment_group=0.0001; assigned_to=0.0018
+F-G2none-s21,L13,,,NA,single scoring of the test set applies to block R
+F-G2none-s42/XGB,L14,0.7715405722411786,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2none-s42/LR,L14,0.006294589989375404,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2none-s42,L1,0.0,0,PASS,incidents present on both sides
+F-G2none-s42,L2,0.2848954697431752,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.284638
+F-G2none-s42,L3,0.4694859830253151,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.469486"
+F-G2none-s42,L4,8526.916666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:05:00; test rows earlier than the former: 27217
+F-G2none-s42,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27217"
+F-G2none-s42,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2none-s42,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2none-s42,L8,,,NA,no resampling in this run
+F-G2none-s42,L9,0.8359862441660526,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8360; assignment_group=0.7352; u_symptom=0.5897; reassignment_count=0.5688; subcategory=0.5324; sys_mod_count=0.5171; category=0.4957; location=0.4552
+F-G2none-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2none-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2none-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2none-s42,L12,0.008450600727486497,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0004; subcategory=0.0015; u_symptom=0.0085; assignment_group=0.0006; assigned_to=0.0010
+F-G2none-s42,L13,,,NA,single scoring of the test set applies to block R
+F-G2none-s7/XGB,L14,0.744673193618795,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2none-s7/LR,L14,-0.00029423913050019915,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2none-s7,L1,0.0,0,PASS,incidents present on both sides
+F-G2none-s7,L2,0.2897931084459582,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.289539
+F-G2none-s7,L3,0.47570564150875033,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.475706"
+F-G2none-s7,L4,8481.4,<= 0 h,FAIL,latest label-known time of train 2017-02-16 16:38:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27596
+F-G2none-s7,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27599"
+F-G2none-s7,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2none-s7,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2none-s7,L8,,,NA,no resampling in this run
+F-G2none-s7,L9,0.8780735994780287,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8781; assignment_group=0.8294; location=0.6479; reassignment_count=0.5973; sys_mod_count=0.5819; subcategory=0.5589; category=0.5360; u_symptom=0.4030
+F-G2none-s7,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2none-s7,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2none-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2none-s7,L12,0.007826370520671038,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0021; category=0.0003; subcategory=0.0037; u_symptom=0.0078; assignment_group=0.0000; assigned_to=0.0018
+F-G2none-s7,L13,,,NA,single scoring of the test set applies to block R
+F-G2none-s99/XGB,L14,0.9199575133839905,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2none-s99/LR,L14,-0.0059260144933728776,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2none-s99,L1,0.0,0,PASS,incidents present on both sides
+F-G2none-s99,L2,0.2792231061420483,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.278686
+F-G2none-s99,L3,0.4753458037697986,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.475346"
+F-G2none-s99,L4,8527.566666666668,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:26:00; test rows earlier than the former: 27906
+F-G2none-s99,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27906"
+F-G2none-s99,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2none-s99,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2none-s99,L8,,,NA,no resampling in this run
+F-G2none-s99,L9,0.8212061760296041,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8212; assignment_group=0.7977; location=0.6759; subcategory=0.6231; u_symptom=0.5448; sys_mod_count=0.5336; category=0.5261; reassignment_count=0.5231
+F-G2none-s99,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2none-s99,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2none-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2none-s99,L12,0.009854511574571777,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0001; subcategory=0.0030; u_symptom=0.0099; assignment_group=0.0006; assigned_to=0.0016
+F-G2none-s99,L13,,,NA,single scoring of the test set applies to block R
+F-G2weight-s13/XGB,L14,0.8653830199970011,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2weight-s13/LR,L14,0.003425424963390553,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2weight-s13,L1,0.0,0,PASS,incidents present on both sides
+F-G2weight-s13,L2,0.2824988351671983,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.281997
+F-G2weight-s13,L3,0.46743844306655674,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.467438"
+F-G2weight-s13,L4,8533.616666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 01:23:00; test rows earlier than the former: 27901
+F-G2weight-s13,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27901"
+F-G2weight-s13,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2weight-s13,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2weight-s13,L8,,,NA,no resampling in this run
+F-G2weight-s13,L9,0.862791280711477,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8628; assignment_group=0.7570; location=0.6492; subcategory=0.5845; category=0.5337; sys_mod_count=0.5086; reassignment_count=0.4873; u_symptom=0.3669
+F-G2weight-s13,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2weight-s13,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2weight-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2weight-s13,L12,0.009246980394967923,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0038; category=0.0000; subcategory=0.0025; u_symptom=0.0092; assignment_group=0.0000; assigned_to=0.0008
+F-G2weight-s13,L13,,,NA,single scoring of the test set applies to block R
+F-G2weight-s21/XGB,L14,0.6662082192904404,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2weight-s21/LR,L14,0.0035498697696221635,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2weight-s21,L1,0.0,0,PASS,incidents present on both sides
+F-G2weight-s21,L2,0.2865465530262164,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.286187
+F-G2weight-s21,L3,0.47390944726148093,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.473909"
+F-G2weight-s21,L4,8527.766666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27807
+F-G2weight-s21,L5,4684.0,0,FAIL,"test rows whose answer is already known at the row time, of 27807"
+F-G2weight-s21,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2weight-s21,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2weight-s21,L8,,,NA,no resampling in this run
+F-G2weight-s21,L9,0.7867790252242282,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: assigned_to; all: assigned_to=0.7868; assignment_group=0.7617; subcategory=0.6723; location=0.6332; category=0.6164; reassignment_count=0.5701; u_symptom=0.5100; sys_mod_count=0.5088
+F-G2weight-s21,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2weight-s21,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2weight-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2weight-s21,L12,0.00719243355989499,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0030; category=0.0003; subcategory=0.0014; u_symptom=0.0072; assignment_group=0.0001; assigned_to=0.0018
+F-G2weight-s21,L13,,,NA,single scoring of the test set applies to block R
+F-G2weight-s42/XGB,L14,0.7966500795034371,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2weight-s42/LR,L14,0.005233583973169479,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2weight-s42,L1,0.0,0,PASS,incidents present on both sides
+F-G2weight-s42,L2,0.2848954697431752,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.284638
+F-G2weight-s42,L3,0.4694859830253151,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.469486"
+F-G2weight-s42,L4,8526.916666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:05:00; test rows earlier than the former: 27217
+F-G2weight-s42,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27217"
+F-G2weight-s42,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2weight-s42,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2weight-s42,L8,,,NA,no resampling in this run
+F-G2weight-s42,L9,0.8359862441660526,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8360; assignment_group=0.7352; u_symptom=0.5897; reassignment_count=0.5688; subcategory=0.5324; sys_mod_count=0.5171; category=0.4957; location=0.4552
+F-G2weight-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2weight-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2weight-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2weight-s42,L12,0.008450600727486497,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0004; subcategory=0.0015; u_symptom=0.0085; assignment_group=0.0006; assigned_to=0.0010
+F-G2weight-s42,L13,,,NA,single scoring of the test set applies to block R
+F-G2weight-s7/XGB,L14,0.7308001724590988,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2weight-s7/LR,L14,-0.0005782830645034527,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2weight-s7,L1,0.0,0,PASS,incidents present on both sides
+F-G2weight-s7,L2,0.2897931084459582,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.289539
+F-G2weight-s7,L3,0.47570564150875033,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.475706"
+F-G2weight-s7,L4,8481.4,<= 0 h,FAIL,latest label-known time of train 2017-02-16 16:38:00; earliest prediction time of test 2016-02-29 07:14:00; test rows earlier than the former: 27596
+F-G2weight-s7,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27599"
+F-G2weight-s7,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2weight-s7,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2weight-s7,L8,,,NA,no resampling in this run
+F-G2weight-s7,L9,0.8780735994780287,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8781; assignment_group=0.8294; location=0.6479; reassignment_count=0.5973; sys_mod_count=0.5819; subcategory=0.5589; category=0.5360; u_symptom=0.4030
+F-G2weight-s7,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2weight-s7,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2weight-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2weight-s7,L12,0.007826370520671038,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0021; category=0.0003; subcategory=0.0037; u_symptom=0.0078; assignment_group=0.0000; assigned_to=0.0018
+F-G2weight-s7,L13,,,NA,single scoring of the test set applies to block R
+F-G2weight-s99/XGB,L14,0.9269187438520581,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G2weight-s99/LR,L14,-0.005849850279435064,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G2weight-s99,L1,0.0,0,PASS,incidents present on both sides
+F-G2weight-s99,L2,0.2792231061420483,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.278686
+F-G2weight-s99,L3,0.4753458037697986,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.475346"
+F-G2weight-s99,L4,8527.566666666668,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 07:26:00; test rows earlier than the former: 27906
+F-G2weight-s99,L5,4685.0,0,FAIL,"test rows whose answer is already known at the row time, of 27906"
+F-G2weight-s99,L6,0.0,0,PASS,features only available after prediction time: none
+F-G2weight-s99,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G2weight-s99,L8,,,NA,no resampling in this run
+F-G2weight-s99,L9,0.8212061760296041,<= 0.90 (WARN from 0.80),WARN,max single-feature AUC on validation: assigned_to; all: assigned_to=0.8212; assignment_group=0.7977; location=0.6759; subcategory=0.6231; u_symptom=0.5448; sys_mod_count=0.5336; category=0.5261; reassignment_count=0.5231
+F-G2weight-s99,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G2weight-s99,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G2weight-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G2weight-s99,L12,0.009854511574571777,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0001; subcategory=0.0030; u_symptom=0.0099; assignment_group=0.0006; assigned_to=0.0016
+F-G2weight-s99,L13,,,NA,single scoring of the test set applies to block R
+F-G3-s13/XGB,L14,0.07915344869306551,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s13/LR,L14,-0.003377888528382611,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s13,L1,0.0,0,PASS,incidents present on both sides
+F-G3-s13,L2,0.2902512417068484,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.251314
+F-G3-s13,L3,0.47902693688141246,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.479027"
+F-G3-s13,L4,8546.716666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-19 09:09:00; earliest prediction time of test 2016-02-29 06:26:00; test rows earlier than the former: 27583
+F-G3-s13,L5,14844.0,0,FAIL,"test rows whose answer is already known at the row time, of 27583"
+F-G3-s13,L6,0.0,0,PASS,features only available after prediction time: none
+F-G3-s13,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G3-s13,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G3-s13,L9,0.7454793179129676,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: sys_mod_count; all: sys_mod_count=0.7455; reassignment_count=0.6921; assignment_group=0.6431; subcategory=0.5839; u_symptom=0.5799; assigned_to=0.5662; category=0.5641; location=0.5499
+F-G3-s13,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G3-s13,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G3-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G3-s13,L12,0.007504622412355436,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0038; category=0.0003; subcategory=0.0023; u_symptom=0.0075; assignment_group=0.0000; assigned_to=0.0009
+F-G3-s13,L13,,,NA,single scoring of the test set applies to block R
+F-G3-s21/XGB,L14,0.08235920583961809,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s21/LR,L14,0.005339660207034025,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s21,L1,0.0,0,PASS,incidents present on both sides
+F-G3-s21,L2,0.28408805257298814,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.247962
+F-G3-s21,L3,0.47843573814055373,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.478436"
+F-G3-s21,L4,8550.2,<= 0 h,FAIL,latest label-known time of train 2017-02-19 14:17:00; earliest prediction time of test 2016-02-29 08:05:00; test rows earlier than the former: 27847
+F-G3-s21,L5,14778.0,0,FAIL,"test rows whose answer is already known at the row time, of 27847"
+F-G3-s21,L6,0.0,0,PASS,features only available after prediction time: none
+F-G3-s21,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G3-s21,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G3-s21,L9,0.7419175241265623,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: sys_mod_count; all: sys_mod_count=0.7419; reassignment_count=0.6865; assignment_group=0.6445; subcategory=0.5876; assigned_to=0.5768; u_symptom=0.5713; category=0.5554; location=0.5430
+F-G3-s21,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G3-s21,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G3-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G3-s21,L12,0.007002549646281467,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0040; category=0.0003; subcategory=0.0031; u_symptom=0.0070; assignment_group=0.0000; assigned_to=0.0007
+F-G3-s21,L13,,,NA,single scoring of the test set applies to block R
+F-G3-s42/XGB,L14,0.07366811455830968,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s42/LR,L14,-0.0053710318894910625,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s42,L1,0.0,0,PASS,incidents present on both sides
+F-G3-s42,L2,0.2873109796186719,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.251698
+F-G3-s42,L3,0.4774636569508364,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.477464"
+F-G3-s42,L4,8553.333333333334,<= 0 h,FAIL,latest label-known time of train 2017-02-19 14:17:00; earliest prediction time of test 2016-02-29 04:57:00; test rows earlier than the former: 27378
+F-G3-s42,L5,14564.0,0,FAIL,"test rows whose answer is already known at the row time, of 27378"
+F-G3-s42,L6,0.0,0,PASS,features only available after prediction time: none
+F-G3-s42,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G3-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G3-s42,L9,0.7384201020487872,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: sys_mod_count; all: sys_mod_count=0.7384; reassignment_count=0.6754; assignment_group=0.6395; category=0.5812; u_symptom=0.5768; subcategory=0.5746; assigned_to=0.5680; location=0.5443
+F-G3-s42,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G3-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G3-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G3-s42,L12,0.0062824165388267956,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0044; category=0.0003; subcategory=0.0027; u_symptom=0.0063; assignment_group=0.0007; assigned_to=0.0004
+F-G3-s42,L13,,,NA,single scoring of the test set applies to block R
+F-G3-s7/XGB,L14,0.07994864739135132,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s7/LR,L14,-0.0018437434425000454,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s7,L1,0.0,0,PASS,incidents present on both sides
+F-G3-s7,L2,0.2965749213353105,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.258961
+F-G3-s7,L3,0.49119317154327463,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.491193"
+F-G3-s7,L4,8549.983333333334,<= 0 h,FAIL,latest label-known time of train 2017-02-19 14:17:00; earliest prediction time of test 2016-02-29 08:18:00; test rows earlier than the former: 27649
+F-G3-s7,L5,14734.0,0,FAIL,"test rows whose answer is already known at the row time, of 27649"
+F-G3-s7,L6,0.0,0,PASS,features only available after prediction time: none
+F-G3-s7,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G3-s7,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G3-s7,L9,0.7378382244310718,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: sys_mod_count; all: sys_mod_count=0.7378; reassignment_count=0.6845; assignment_group=0.6464; assigned_to=0.5732; u_symptom=0.5721; subcategory=0.5664; category=0.5516; location=0.5353
+F-G3-s7,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G3-s7,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G3-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G3-s7,L12,0.004123114760027488,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0033; category=0.0004; subcategory=0.0020; u_symptom=0.0041; assignment_group=0.0001; assigned_to=0.0006
+F-G3-s7,L13,,,NA,single scoring of the test set applies to block R
+F-G3-s99/XGB,L14,0.07748002131340648,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s99/LR,L14,-0.002325348084017187,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G3-s99,L1,0.0,0,PASS,incidents present on both sides
+F-G3-s99,L2,0.289016305321627,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.253216
+F-G3-s99,L3,0.4783730514244759,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.478373"
+F-G3-s99,L4,8550.2,<= 0 h,FAIL,latest label-known time of train 2017-02-19 14:17:00; earliest prediction time of test 2016-02-29 08:05:00; test rows earlier than the former: 27905
+F-G3-s99,L5,15013.0,0,FAIL,"test rows whose answer is already known at the row time, of 27905"
+F-G3-s99,L6,0.0,0,PASS,features only available after prediction time: none
+F-G3-s99,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G3-s99,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G3-s99,L9,0.7444525141946083,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: sys_mod_count; all: sys_mod_count=0.7445; reassignment_count=0.6946; assignment_group=0.6368; subcategory=0.5878; u_symptom=0.5791; assigned_to=0.5750; location=0.5684; category=0.5639
+F-G3-s99,L10a,,,NA,protocol runs it for F-C0 and F-G4 only
+F-G3-s99,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G3-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G3-s99,L12,0.007848055903959863,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0037; category=0.0001; subcategory=0.0020; u_symptom=0.0078; assignment_group=0.0000; assigned_to=0.0011
+F-G3-s99,L13,,,NA,single scoring of the test set applies to block R
+F-G4-s42/XGB,L14,0.12412736424061355,<= 0.10,WARN,train minus test PR-AUC (minority class)
+F-G4-s42/LR,L14,-0.12384455910588232,<= 0.10,PASS,train minus test PR-AUC (minority class)
+F-G4-s42,L1,0.0,0,PASS,incidents present on both sides
+F-G4-s42,L2,0.24645006643912354,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.205883
+F-G4-s42,L3,0.4194783877439358,no same-incident pair,WARN,"after dropping count/time columns ['reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.419478"
+F-G4-s42,L4,-0.4,<= 0 h,PASS,latest label-known time of train 2016-04-30 23:36:00; earliest prediction time of test 2016-05-01 00:00:00; test rows earlier than the former: 0
+F-G4-s42,L5,19963.0,0,FAIL,"test rows whose answer is already known at the row time, of 38381"
+F-G4-s42,L6,0.0,0,PASS,features only available after prediction time: none
+F-G4-s42,L7,1.0,1,PASS,encoder classes and encoded training matrix (hence the scaler) unchanged when all non-training rows are replaced
+F-G4-s42,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+F-G4-s42,L9,0.6803932509514633,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: sys_mod_count; all: sys_mod_count=0.6804; reassignment_count=0.6720; assignment_group=0.6477; u_symptom=0.5695; subcategory=0.5292; location=0.5217; assigned_to=0.5017; category=0.4929
+F-G4-s42/XGB,L10a,0.5254466172617849,0.40-0.60,PASS,"training labels shuffled by row, seeds 1-3, test AUC: [0.4998484764231421, 0.5392018857853719, 0.5372894895768406]"
+F-G4-s42/LR,L10a,0.5997005999432082,0.40-0.60,PASS,"training labels shuffled by row, seeds 1-3, test AUC: [0.6303081469145898, 0.5406020214115181, 0.6281916315035166]"
+F-G4-s42,L10b,,,NA,"protocol runs it for F-C0, F-B1 and F-B4 only"
+F-G4-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: location=73; category=78; subcategory=108; u_symptom=32155; assignment_group=14204; assigned_to=27346
+F-G4-s42,L12,0.019593027800213648,<= 0.05 per column,PASS,share of test rows with a category unseen in train: location=0.0093; category=0.0004; subcategory=0.0032; u_symptom=0.0078; assignment_group=0.0003; assigned_to=0.0196
+F-G4-s42,L13,,,NA,single scoring of the test set applies to block R
+S-A1-s13,L1,0.0,0,PASS,incidents present on both sides
+S-A1-s13,L2,0.03331995182657567,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.003212
+S-A1-s13,L3,0.06362906463267765,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.063629"
+S-A1-s13,L4,8528.366666666667,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 06:38:00; test rows earlier than the former: 4982
+S-A1-s13,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-A1-s13,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-A1-s13,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-A1-s13,L8,,,NA,"regression, no resampling"
+S-A1-s13,L9,,,NA,AUC scan defined for classification
+S-A1-s13,L10a,,,NA,not run for block S by the protocol
+S-A1-s13,L10b,,,NA,not run for block S by the protocol
+S-A1-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-A1-s13,L12,0.08089120835006022,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0809; opened_by=0.0028; sys_created_by=0.0024; sys_updated_by=0.0024; contact_type=0.0000; location=0.0022; category=0.0000; subcategory=0.0008; u_symptom=0.0056; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0008; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0010
+S-A1-s13,L13,,,NA,single scoring of the test set applies to block R
+S-A1-s13,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 4.4861 h, test 12.1597 h"
+S-A1-s21,L1,0.0,0,PASS,incidents present on both sides
+S-A1-s21,L2,0.03432356483340024,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.003011
+S-A1-s21,L3,0.06142111601766359,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.061421"
+S-A1-s21,L4,8533.733333333334,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 01:16:00; test rows earlier than the former: 4982
+S-A1-s21,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-A1-s21,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-A1-s21,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-A1-s21,L8,,,NA,"regression, no resampling"
+S-A1-s21,L9,,,NA,AUC scan defined for classification
+S-A1-s21,L10a,,,NA,not run for block S by the protocol
+S-A1-s21,L10b,,,NA,not run for block S by the protocol
+S-A1-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-A1-s21,L12,0.07527097551184263,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0753; opened_by=0.0034; sys_created_by=0.0028; sys_updated_by=0.0020; contact_type=0.0000; location=0.0040; category=0.0002; subcategory=0.0028; u_symptom=0.0056; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0008; assigned_to=0.0016; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0016
+S-A1-s21,L13,,,NA,single scoring of the test set applies to block R
+S-A1-s21,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 4.5429 h, test 12.0722 h"
+S-A1-s42,L1,0.0,0,PASS,incidents present on both sides
+S-A1-s42,L2,0.03753512645523886,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.002609
+S-A1-s42,L3,0.06864712966680048,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.068647"
+S-A1-s42,L4,8526.45,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:33:00; test rows earlier than the former: 4982
+S-A1-s42,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-A1-s42,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-A1-s42,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-A1-s42,L8,,,NA,"regression, no resampling"
+S-A1-s42,L9,,,NA,AUC scan defined for classification
+S-A1-s42,L10a,,,NA,not run for block S by the protocol
+S-A1-s42,L10b,,,NA,not run for block S by the protocol
+S-A1-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-A1-s42,L12,0.07527097551184263,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0753; opened_by=0.0026; sys_created_by=0.0024; sys_updated_by=0.0018; contact_type=0.0000; location=0.0022; category=0.0000; subcategory=0.0022; u_symptom=0.0044; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0010; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0006
+S-A1-s42,L13,,,NA,single scoring of the test set applies to block R
+S-A1-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 4.7733 h, test 13.6008 h"
+S-A1-s7,L1,0.0,0,PASS,incidents present on both sides
+S-A1-s7,L2,0.03291850662384584,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.002409
+S-A1-s7,L3,0.06262545162585308,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.062625"
+S-A1-s7,L4,8490.666666666666,<= 0 h,FAIL,latest label-known time of train 2017-02-17 00:50:00; earliest prediction time of test 2016-02-29 06:10:00; test rows earlier than the former: 4982
+S-A1-s7,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-A1-s7,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-A1-s7,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-A1-s7,L8,,,NA,"regression, no resampling"
+S-A1-s7,L9,,,NA,AUC scan defined for classification
+S-A1-s7,L10a,,,NA,not run for block S by the protocol
+S-A1-s7,L10b,,,NA,not run for block S by the protocol
+S-A1-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-A1-s7,L12,0.07988759534323565,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0799; opened_by=0.0024; sys_created_by=0.0024; sys_updated_by=0.0014; contact_type=0.0000; location=0.0030; category=0.0002; subcategory=0.0020; u_symptom=0.0044; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0000; assigned_to=0.0010; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0006
+S-A1-s7,L13,,,NA,single scoring of the test set applies to block R
+S-A1-s7,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 4.3598 h, test 12.0446 h"
+S-A1-s99,L1,0.0,0,PASS,incidents present on both sides
+S-A1-s99,L2,0.03492573263749498,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.003814
+S-A1-s99,L3,0.06543556804496187,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.065436"
+S-A1-s99,L4,8528.833333333334,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 06:10:00; test rows earlier than the former: 4982
+S-A1-s99,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-A1-s99,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-A1-s99,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-A1-s99,L8,,,NA,"regression, no resampling"
+S-A1-s99,L9,,,NA,AUC scan defined for classification
+S-A1-s99,L10a,,,NA,not run for block S by the protocol
+S-A1-s99,L10b,,,NA,not run for block S by the protocol
+S-A1-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-A1-s99,L12,0.07306302689682859,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0731; opened_by=0.0016; sys_created_by=0.0012; sys_updated_by=0.0034; contact_type=0.0000; location=0.0030; category=0.0002; subcategory=0.0024; u_symptom=0.0064; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0000; assigned_to=0.0008; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0006
+S-A1-s99,L13,,,NA,single scoring of the test set applies to block R
+S-A1-s99,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 4.6991 h, test 12.4745 h"
+S-A2-s42,L1,0.0,0,PASS,incidents present on both sides
+S-A2-s42,L2,0.03753512645523886,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.002609
+S-A2-s42,L3,0.06864712966680048,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.068647"
+S-A2-s42,L4,8526.45,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:33:00; test rows earlier than the former: 4982
+S-A2-s42,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-A2-s42,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-A2-s42,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-A2-s42,L8,,,NA,"regression, no resampling"
+S-A2-s42,L9,,,NA,AUC scan defined for classification
+S-A2-s42,L10a,,,NA,not run for block S by the protocol
+S-A2-s42,L10b,,,NA,not run for block S by the protocol
+S-A2-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-A2-s42,L12,0.07527097551184263,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0753; opened_by=0.0026; sys_created_by=0.0024; sys_updated_by=0.0018; contact_type=0.0000; location=0.0022; category=0.0000; subcategory=0.0022; u_symptom=0.0044; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0010; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0006
+S-A2-s42,L13,,,NA,single scoring of the test set applies to block R
+S-A2-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 5.9437 h, test 15.9065 h"
+S-A3-s42,L1,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L2,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L3,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L4,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L5,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L6,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L7,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L8,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L9,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L10a,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L10b,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L11,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L12,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L13,,,NA,"descriptive learning curve, not scored"
+S-A3-s42,L14,,,NA,"descriptive learning curve, not scored"
+S-T1-s42,L1,0.0,0,PASS,incidents present on both sides
+S-T1-s42,L2,0.0381372942593336,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.002609
+S-T1-s42,L3,0.06864712966680048,no same-incident pair,WARN,"after dropping count/time columns ['opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.068647"
+S-T1-s42,L4,8526.45,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:33:00; test rows earlier than the former: 4982
+S-T1-s42,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-T1-s42,L6,9.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour"
+S-T1-s42,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-T1-s42,L8,,,NA,"regression, no resampling"
+S-T1-s42,L9,,,NA,AUC scan defined for classification
+S-T1-s42,L10a,,,NA,not run for block S by the protocol
+S-T1-s42,L10b,,,NA,not run for block S by the protocol
+S-T1-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-T1-s42,L12,0.07527097551184263,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0753; opened_by=0.0026; sys_created_by=0.0024; sys_updated_by=0.0018; contact_type=0.0000; location=0.0022; category=0.0000; subcategory=0.0022; u_symptom=0.0044; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0010; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0006
+S-T1-s42,L13,,,NA,single scoring of the test set applies to block R
+S-T1-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 7.8537 h, test 21.6863 h"
+S-T2-s42,L1,0.0,0,PASS,incidents present on both sides
+S-T2-s42,L2,0.045965475712565235,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.003212
+S-T2-s42,L3,0.08109193095142513,no same-incident pair,WARN,"after dropping count/time columns ['opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.081092"
+S-T2-s42,L4,8526.45,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:33:00; test rows earlier than the former: 4982
+S-T2-s42,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-T2-s42,L6,0.0,0,PASS,features only available after prediction time: none
+S-T2-s42,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-T2-s42,L8,,,NA,"regression, no resampling"
+S-T2-s42,L9,,,NA,AUC scan defined for classification
+S-T2-s42,L10a,,,NA,not run for block S by the protocol
+S-T2-s42,L10b,,,NA,not run for block S by the protocol
+S-T2-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716
+S-T2-s42,L12,0.07527097551184263,<= 0.05 per column,WARN,share of test rows with a category unseen in train: caller_id=0.0753; opened_by=0.0026; sys_created_by=0.0024; contact_type=0.0000; location=0.0022; category=0.0000; subcategory=0.0022; u_symptom=0.0044; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0010; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000
+S-T2-s42,L13,,,NA,single scoring of the test set applies to block R
+S-T2-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 54.3901 h, test 148.6070 h"
+S-T3-s42,L1,0.0,0,PASS,incidents present on both sides
+S-T3-s42,L2,0.030815322062914617,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.013910
+S-T3-s42,L3,0.06034667237320779,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.060347"
+S-T3-s42,L4,8490.15,<= 0 h,FAIL,latest label-known time of train 2017-02-17 00:47:00; earliest prediction time of test 2016-02-29 06:38:00; test rows earlier than the former: 4673
+S-T3-s42,L5,4673.0,0,FAIL,"test rows whose answer is already known at the row time, of 4673"
+S-T3-s42,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-T3-s42,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-T3-s42,L8,,,NA,"regression, no resampling"
+S-T3-s42,L9,,,NA,AUC scan defined for classification
+S-T3-s42,L10a,,,NA,not run for block S by the protocol
+S-T3-s42,L10b,,,NA,not run for block S by the protocol
+S-T3-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=654; sys_created_by=9941; location=5; category=7; subcategory=7; u_symptom=5438; assignment_group=2156; assigned_to=652; closed_code=105; resolved_by=26
+S-T3-s42,L12,0.08345816392039375,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0835; opened_by=0.0021; sys_created_by=0.0024; sys_updated_by=0.0019; contact_type=0.0000; location=0.0024; category=0.0002; subcategory=0.0028; u_symptom=0.0053; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0011; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0009
+S-T3-s42,L13,,,NA,single scoring of the test set applies to block R
+S-T3-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 5.9360 h, test 15.0961 h"
+S-T4-s42,L1,0.0,0,PASS,incidents present on both sides
+S-T4-s42,L2,0.0,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000000
+S-T4-s42,L3,0.012120404901438465,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.012120"
+S-T4-s42,L4,-0.8333333333333334,<= 0 h,PASS,latest label-known time of train 2016-04-30 23:10:00; earliest prediction time of test 2016-05-01 00:00:00; test rows earlier than the former: 0
+S-T4-s42,L5,7508.0,0,FAIL,"test rows whose answer is already known at the row time, of 7508"
+S-T4-s42,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-T4-s42,L7,0.0,1,FAIL,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-T4-s42,L8,,,NA,"regression, no resampling"
+S-T4-s42,L9,,,NA,AUC scan defined for classification
+S-T4-s42,L10a,,,NA,not run for block S by the protocol
+S-T4-s42,L10b,,,NA,not run for block S by the protocol
+S-T4-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-T4-s42,L12,0.195125199786894,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.1951; opened_by=0.0047; sys_created_by=0.0029; sys_updated_by=0.0017; contact_type=0.0000; location=0.0043; category=0.0003; subcategory=0.0024; u_symptom=0.0072; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0005; assigned_to=0.0270; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0273
+S-T4-s42,L13,,,NA,single scoring of the test set applies to block R
+S-T4-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 1.9912 h, test 93.2675 h"
+S-T5-s42,L1,0.0,0,PASS,incidents present on both sides
+S-T5-s42,L2,0.03753512645523886,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.002609
+S-T5-s42,L3,0.06864712966680048,no same-incident pair,WARN,"after dropping count/time columns ['closed_at__day', 'closed_at__hour', 'closed_at__month', 'closed_at__weekday', 'closed_at__year', 'opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'resolved_at__day', 'resolved_at__hour', 'resolved_at__month', 'resolved_at__weekday', 'resolved_at__year', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year', 'sys_updated_at__day', 'sys_updated_at__hour', 'sys_updated_at__month', 'sys_updated_at__weekday', 'sys_updated_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.068647"
+S-T5-s42,L4,8526.45,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:33:00; test rows earlier than the former: 4982
+S-T5-s42,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-T5-s42,L6,19.0,0,FAIL,"features only available after prediction time: made_sla, sys_updated_by, closed_code, resolved_by, sys_updated_at__year, sys_updated_at__month, sys_updated_at__day, sys_updated_at__weekday, sys_updated_at__hour, resolved_at__year, resolved_at__month, resolved_at__day, resolved_at__weekday, resolved_at__hour, closed_at__year, closed_at__month, closed_at__day, closed_at__weekday, closed_at__hour"
+S-T5-s42,L7,1.0,1,PASS,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-T5-s42,L8,,,NA,"regression, no resampling"
+S-T5-s42,L9,,,NA,AUC scan defined for classification
+S-T5-s42,L10a,,,NA,not run for block S by the protocol
+S-T5-s42,L10b,,,NA,not run for block S by the protocol
+S-T5-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716; closed_code=107; resolved_by=90
+S-T5-s42,L12,0.07527097551184263,<= 0.05 per column,WARN,share of test rows with a category unseen in train: made_sla=0.0000; caller_id=0.0753; opened_by=0.0026; sys_created_by=0.0024; sys_updated_by=0.0018; contact_type=0.0000; location=0.0022; category=0.0000; subcategory=0.0022; u_symptom=0.0044; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0010; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000; closed_code=0.0000; resolved_by=0.0006
+S-T5-s42,L13,,,NA,single scoring of the test set applies to block R
+S-T5-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 4.7727 h, test 13.5884 h"
+S-U1-s42,L1,0.0,0,PASS,incidents present on both sides
+S-U1-s42,L2,0.045965475712565235,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.003212
+S-U1-s42,L3,0.08109193095142513,no same-incident pair,WARN,"after dropping count/time columns ['opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.081092"
+S-U1-s42,L4,8526.45,<= 0 h,FAIL,latest label-known time of train 2017-02-18 15:00:00; earliest prediction time of test 2016-02-29 08:33:00; test rows earlier than the former: 4982
+S-U1-s42,L5,4982.0,0,FAIL,"test rows whose answer is already known at the row time, of 4982"
+S-U1-s42,L6,0.0,0,PASS,features only available after prediction time: none
+S-U1-s42,L7,1.0,1,PASS,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-U1-s42,L8,,,NA,"regression, no resampling"
+S-U1-s42,L9,,,NA,AUC scan defined for classification
+S-U1-s42,L10a,,,NA,not run for block S by the protocol
+S-U1-s42,L10b,,,NA,not run for block S by the protocol
+S-U1-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716
+S-U1-s42,L12,0.07527097551184263,<= 0.05 per column,WARN,share of test rows with a category unseen in train: caller_id=0.0753; opened_by=0.0026; sys_created_by=0.0024; contact_type=0.0000; location=0.0022; category=0.0000; subcategory=0.0022; u_symptom=0.0044; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0002; assigned_to=0.0010; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000
+S-U1-s42,L13,,,NA,single scoring of the test set applies to block R
+S-U1-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 54.3960 h, test 158.4093 h"
+S-U2-s42,L1,0.0,0,PASS,incidents present on both sides
+S-U2-s42,L2,0.0,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000000
+S-U2-s42,L3,0.016915290356952585,no same-incident pair,WARN,"after dropping count/time columns ['opened_at__day', 'opened_at__hour', 'opened_at__month', 'opened_at__weekday', 'opened_at__year', 'reassignment_count', 'reopen_count', 'sys_created_at__day', 'sys_created_at__hour', 'sys_created_at__month', 'sys_created_at__weekday', 'sys_created_at__year']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.016915"
+S-U2-s42,L4,-0.8333333333333334,<= 0 h,PASS,latest label-known time of train 2016-04-30 23:10:00; earliest prediction time of test 2016-05-01 00:00:00; test rows earlier than the former: 0
+S-U2-s42,L5,7508.0,0,FAIL,"test rows whose answer is already known at the row time, of 7508"
+S-U2-s42,L6,0.0,0,PASS,features only available after prediction time: none
+S-U2-s42,L7,1.0,1,PASS,"imputation modes, encoder classes and encoded training matrix unchanged when all non-training rows are replaced"
+S-U2-s42,L8,,,NA,"regression, no resampling"
+S-U2-s42,L9,,,NA,AUC scan defined for classification
+S-U2-s42,L10a,,,NA,not run for block S by the protocol
+S-U2-s42,L10b,,,NA,not run for block S by the protocol
+S-U2-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: caller_id=3; opened_by=714; sys_created_by=11486; location=6; category=7; subcategory=8; u_symptom=5839; assignment_group=2157; assigned_to=716
+S-U2-s42,L12,0.195125199786894,<= 0.05 per column,WARN,share of test rows with a category unseen in train: caller_id=0.1951; opened_by=0.0047; sys_created_by=0.0029; contact_type=0.0000; location=0.0043; category=0.0003; subcategory=0.0024; u_symptom=0.0072; impact=0.0000; urgency=0.0000; priority=0.0000; assignment_group=0.0005; assigned_to=0.0270; knowledge=0.0000; u_priority_confirmation=0.0000; notify=0.0000
+S-U2-s42,L13,,,NA,single scoring of the test set applies to block R
+S-U2-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 19.2091 h, test 122.3073 h"
+S-U3-s42,L1,0.0,0,PASS,incidents present on both sides
+S-U3-s42,L2,0.0003094059405940594,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000000
+S-U3-s42,L3,0.452970297029703,no same-incident pair,WARN,"after dropping count/time columns ['group_load', 'opened_hour', 'opened_weekday', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.452970"
+S-U3-s42,L4,-23.433333333333334,<= 0 h,PASS,latest label-known time of train 2016-04-30 04:38:00; earliest prediction time of test 2016-05-01 04:04:00; test rows earlier than the former: 0
+S-U3-s42,L5,0.0,0,PASS,"test rows whose answer is already known at the row time, of 3232"
+S-U3-s42,L6,0.0,0,PASS,features only available after prediction time: none
+S-U3-s42,L7,1.0,1,PASS,UNKNOWN mapping and encoded training matrix unchanged when all non-training rows are replaced
+S-U3-s42,L8,,,NA,"regression, no resampling"
+S-U3-s42,L9,,,NA,AUC scan defined for classification
+S-U3-s42,L10a,,,NA,not run for block S by the protocol
+S-U3-s42,L10b,,,NA,not run for block S by the protocol
+S-U3-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: category=13; subcategory=42; location=37; assignment_group=1498; u_symptom=3233
+S-U3-s42,L12,0.022586633663366336,<= 0.05 per column,PASS,share of test rows with a category unseen in train: priority=0.0000; impact=0.0000; urgency=0.0000; category=0.0006; subcategory=0.0065; location=0.0096; assignment_group=0.0009; u_symptom=0.0226; contact_type=0.0000
+S-U3-s42,L13,,,NA,single scoring of the test set applies to block R
+S-U3-s42,L14,,<= 0.10,NA,"PR-AUC undefined for regression; MAE train 47.7240 h, test 259.7152 h"
+M-A1-s42/RF,L14,0.013588254152453016,<= 0.10,PASS,train minus test PR-AUC (minority class)
+M-A1-s42/LR,L14,0.005894628293207305,<= 0.10,PASS,train minus test PR-AUC (minority class)
+M-A1-s42/GB,L14,0.014176014755701072,<= 0.10,PASS,train minus test PR-AUC (minority class)
+M-A1-s42,L1,10769.0,0,FAIL,incidents present on both sides
+M-A1-s42,L2,0.96875,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.968750
+M-A1-s42,L3,0.9856,no same-incident pair,FAIL,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 19373; share of test rows with any near twin: 0.985600"
+M-A1-s42,L4,1581019.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3154"
+M-A1-s42,L5,,,NA,no per-row prediction time in this file
+M-A1-s42,L6,0.0,0,PASS,features only available after prediction time: none
+M-A1-s42,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-A1-s42,L8,,,NA,no resampling
+M-A1-s42,L9,0.6223859103055968,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_repo_age; all: gh_repo_age=0.6224; project_maturity_days=0.6224; gh_test_lines_per_kloc=0.6141; gh_project_name=0.6088; gh_repo_num_commits=0.6083; commit_volume=0.6083; gh_sloc=0.6079; gh_asserts_cases_per_kloc=0.5953; build_month=0.5791; gh_test_cases_per_kloc=0.5730; tr_build_number=0.5574; gh_team_size=0.5571; git_branch=0.5396; gh_diff_files_modified=0.5306; build_hour=0.5306; files_changed_total=0.5256; gh_num_commits_on_files_touched=0.5233; gh_diff_other_files=0.5200; build_day_of_week=0.5182; git_diff_src_churn=0.5174; code_churn_rate=0.5174; gh_diff_src_files=0.5165; core_team_contribution=0.5119; gh_lang=0.5083; gh_diff_files_deleted=0.5070; build_is_weekend=0.5065; gh_diff_files_added=0.5064; gh_num_commit_comments=0.5054; gh_diff_doc_files=0.5006; gh_diff_tests_deleted=0.5001; gh_diff_tests_added=0.5001
+M-A1-s42,L10a,,,NA,not run for block M by the protocol
+M-A1-s42/RF,L10b,0.7975842613036561,<= 0.60,FAIL,"labels permuted between builds before the split, seeds [42, 7, 13, 21, 99], AUC: [0.7667599862272035, 0.8083156049917779, 0.7930191340762175, 0.8080670083614707, 0.8117595728616114]"
+M-A1-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-A1-s42,L12,0.0006,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0006
+M-A1-s42,L13,,,NA,single scoring of the test set applies to block R
+M-A2-s42/RF,L14,0.014818179524078934,<= 0.10,PASS,train minus test PR-AUC (minority class)
+M-A2-s42,L1,10769.0,0,FAIL,incidents present on both sides
+M-A2-s42,L2,0.96875,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.968750
+M-A2-s42,L3,0.9856,no same-incident pair,FAIL,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 19373; share of test rows with any near twin: 0.985600"
+M-A2-s42,L4,1581019.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3154"
+M-A2-s42,L5,,,NA,no per-row prediction time in this file
+M-A2-s42,L6,0.0,0,PASS,features only available after prediction time: none
+M-A2-s42,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-A2-s42,L8,,,NA,no resampling
+M-A2-s42,L9,0.6223859103055968,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_repo_age; all: gh_repo_age=0.6224; project_maturity_days=0.6224; gh_test_lines_per_kloc=0.6141; gh_project_name=0.6088; gh_repo_num_commits=0.6083; commit_volume=0.6083; gh_sloc=0.6079; gh_asserts_cases_per_kloc=0.5953; build_month=0.5791; gh_test_cases_per_kloc=0.5730; tr_build_number=0.5574; gh_team_size=0.5571; git_branch=0.5396; gh_diff_files_modified=0.5306; build_hour=0.5306; files_changed_total=0.5256; gh_num_commits_on_files_touched=0.5233; gh_diff_other_files=0.5200; build_day_of_week=0.5182; git_diff_src_churn=0.5174; code_churn_rate=0.5174; gh_diff_src_files=0.5165; core_team_contribution=0.5119; gh_lang=0.5083; gh_diff_files_deleted=0.5070; build_is_weekend=0.5065; gh_diff_files_added=0.5064; gh_num_commit_comments=0.5054; gh_diff_doc_files=0.5006; gh_diff_tests_deleted=0.5001; gh_diff_tests_added=0.5001
+M-A2-s42,L10a,,,NA,not run for block M by the protocol
+M-A2-s42,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-A2-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-A2-s42,L12,0.0006,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0006
+M-A2-s42,L13,,,NA,single scoring of the test set applies to block R
+M-A3-s42/RF,L14,0.0,<= 0.10,PASS,train minus test PR-AUC (minority class)
+M-A3-s42,L1,10769.0,0,FAIL,incidents present on both sides
+M-A3-s42,L2,0.92915,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.929150
+M-A3-s42,L3,0.9627,no same-incident pair,FAIL,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 18581; share of test rows with any near twin: 0.962700"
+M-A3-s42,L4,1581019.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3154"
+M-A3-s42,L5,,,NA,no per-row prediction time in this file
+M-A3-s42,L6,2.0,0,FAIL,"features only available after prediction time: tr_status, tr_log_bool_tests_failed"
+M-A3-s42,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-A3-s42,L8,,,NA,no resampling
+M-A3-s42,L9,1.0,<= 0.90 (WARN from 0.80),FAIL,max single-feature AUC on test: tr_status; all: tr_status=1.0000; tr_log_bool_tests_failed=0.6685; gh_repo_age=0.6224; project_maturity_days=0.6224; gh_test_lines_per_kloc=0.6141; gh_project_name=0.6088; gh_repo_num_commits=0.6083; commit_volume=0.6083; gh_sloc=0.6079; gh_asserts_cases_per_kloc=0.5953; build_month=0.5791; gh_test_cases_per_kloc=0.5730; tr_build_number=0.5574; gh_team_size=0.5571; git_branch=0.5396; gh_diff_files_modified=0.5306; build_hour=0.5306; files_changed_total=0.5256; gh_num_commits_on_files_touched=0.5233; gh_diff_other_files=0.5200; build_day_of_week=0.5182; git_diff_src_churn=0.5174; code_churn_rate=0.5174; gh_diff_src_files=0.5165; core_team_contribution=0.5119; gh_lang=0.5083; gh_diff_files_deleted=0.5070; build_is_weekend=0.5065; gh_diff_files_added=0.5064; gh_num_commit_comments=0.5054; gh_diff_doc_files=0.5006; gh_diff_tests_deleted=0.5001; gh_diff_tests_added=0.5001
+M-A3-s42,L10a,,,NA,not run for block M by the protocol
+M-A3-s42,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-A3-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: tr_log_bool_tests_failed=33521
+M-A3-s42,L12,0.0006,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0006; tr_status=0.0000; tr_log_bool_tests_failed=0.0000
+M-A3-s42,L13,,,NA,single scoring of the test set applies to block R
+M-A4-s42/RF,L14,0.0,<= 0.10,PASS,train minus test PR-AUC (minority class)
+M-A4-s42,L1,10769.0,0,FAIL,incidents present on both sides
+M-A4-s42,L2,0.3513,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.351300
+M-A4-s42,L3,0.3525,no same-incident pair,FAIL,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 7026; share of test rows with any near twin: 0.352500"
+M-A4-s42,L4,1581019.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3154"
+M-A4-s42,L5,,,NA,no per-row prediction time in this file
+M-A4-s42,L6,17.0,0,FAIL,"features only available after prediction time: tr_status, tr_log_bool_tests_failed, tr_duration, tr_log_buildduration, build_time_minutes, build_efficiency, tr_log_bool_tests_ran, tr_log_num_tests_ok, tr_log_num_tests_run, tr_log_num_tests_skipped, test_success_rate, quality_score, tr_log_testduration, test_pass_rate, test_execution_time_min, build_duration_minutes, tr_log_num_tests_failed"
+M-A4-s42,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-A4-s42,L8,,,NA,no resampling
+M-A4-s42,L9,1.0,<= 0.90 (WARN from 0.80),FAIL,max single-feature AUC on test: tr_status; all: tr_status=1.0000; quality_score=1.0000; tr_log_bool_tests_failed=0.6685; gh_repo_age=0.6224; project_maturity_days=0.6224; tr_log_num_tests_failed=0.6141; gh_test_lines_per_kloc=0.6141; tr_log_num_tests_ok=0.6112; gh_project_name=0.6088; tr_duration=0.6087; build_time_minutes=0.6087; build_duration_minutes=0.6087; gh_repo_num_commits=0.6083; commit_volume=0.6083; test_success_rate=0.6083; test_pass_rate=0.6083; gh_sloc=0.6079; tr_log_num_tests_run=0.6078; gh_asserts_cases_per_kloc=0.5953; tr_log_testduration=0.5911; test_execution_time_min=0.5911; build_month=0.5791; gh_test_cases_per_kloc=0.5730; tr_build_number=0.5574; gh_team_size=0.5571; tr_log_num_tests_skipped=0.5478; git_branch=0.5396; gh_diff_files_modified=0.5306; build_hour=0.5306; files_changed_total=0.5256; gh_num_commits_on_files_touched=0.5233; gh_diff_other_files=0.5200; build_day_of_week=0.5182; git_diff_src_churn=0.5174; code_churn_rate=0.5174; tr_log_bool_tests_ran=0.5166; gh_diff_src_files=0.5165; core_team_contribution=0.5119; gh_lang=0.5083; gh_diff_files_deleted=0.5070; build_is_weekend=0.5065; gh_diff_files_added=0.5064; gh_num_commit_comments=0.5054; tr_log_buildduration=0.5010; build_efficiency=0.5010; gh_diff_doc_files=0.5006; gh_diff_tests_deleted=0.5001; gh_diff_tests_added=0.5001
+M-A4-s42,L10a,,,NA,not run for block M by the protocol
+M-A4-s42,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-A4-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: tr_log_bool_tests_failed=33521; tr_duration=371; tr_log_buildduration=99716; build_time_minutes=371; build_efficiency=99717; tr_log_num_tests_ok=38474; tr_log_num_tests_run=39670; tr_log_num_tests_skipped=38474; test_success_rate=39670; tr_log_testduration=38253; test_pass_rate=39670; test_execution_time_min=38253; build_duration_minutes=371; tr_log_num_tests_failed=33726
+M-A4-s42,L12,0.0006,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0006; tr_status=0.0000; tr_log_bool_tests_failed=0.0000
+M-A4-s42,L13,,,NA,single scoring of the test set applies to block R
+M-A5-s42/RF,L14,0.008084372707313103,<= 0.10,PASS,train minus test PR-AUC (minority class)
+M-A5-s42,L1,10769.0,0,FAIL,incidents present on both sides
+M-A5-s42,L2,0.3513,<= 0.01,FAIL,share of test rows identical to a train row on all features; identical including label: 0.351300
+M-A5-s42,L3,0.3526,no same-incident pair,FAIL,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 7026; share of test rows with any near twin: 0.352600"
+M-A5-s42,L4,1581019.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3154"
+M-A5-s42,L5,,,NA,no per-row prediction time in this file
+M-A5-s42,L6,15.0,0,FAIL,"features only available after prediction time: tr_log_bool_tests_failed, tr_duration, tr_log_buildduration, build_time_minutes, build_efficiency, tr_log_bool_tests_ran, tr_log_num_tests_ok, tr_log_num_tests_run, tr_log_num_tests_skipped, test_success_rate, tr_log_testduration, test_pass_rate, test_execution_time_min, build_duration_minutes, tr_log_num_tests_failed"
+M-A5-s42,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-A5-s42,L8,,,NA,no resampling
+M-A5-s42,L9,0.6685161485766433,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: tr_log_bool_tests_failed; all: tr_log_bool_tests_failed=0.6685; gh_repo_age=0.6224; project_maturity_days=0.6224; tr_log_num_tests_failed=0.6141; gh_test_lines_per_kloc=0.6141; tr_log_num_tests_ok=0.6112; gh_project_name=0.6088; tr_duration=0.6087; build_time_minutes=0.6087; build_duration_minutes=0.6087; gh_repo_num_commits=0.6083; commit_volume=0.6083; test_success_rate=0.6083; test_pass_rate=0.6083; gh_sloc=0.6079; tr_log_num_tests_run=0.6078; gh_asserts_cases_per_kloc=0.5953; tr_log_testduration=0.5911; test_execution_time_min=0.5911; build_month=0.5791; gh_test_cases_per_kloc=0.5730; tr_build_number=0.5574; gh_team_size=0.5571; tr_log_num_tests_skipped=0.5478; git_branch=0.5396; gh_diff_files_modified=0.5306; build_hour=0.5306; files_changed_total=0.5256; gh_num_commits_on_files_touched=0.5233; gh_diff_other_files=0.5200; build_day_of_week=0.5182; git_diff_src_churn=0.5174; code_churn_rate=0.5174; tr_log_bool_tests_ran=0.5166; gh_diff_src_files=0.5165; core_team_contribution=0.5119; gh_lang=0.5083; gh_diff_files_deleted=0.5070; build_is_weekend=0.5065; gh_diff_files_added=0.5064; gh_num_commit_comments=0.5054; tr_log_buildduration=0.5010; build_efficiency=0.5010; gh_diff_doc_files=0.5006; gh_diff_tests_deleted=0.5001; gh_diff_tests_added=0.5001
+M-A5-s42,L10a,,,NA,not run for block M by the protocol
+M-A5-s42,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-A5-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: tr_log_bool_tests_failed=33521; tr_duration=371; tr_log_buildduration=99716; build_time_minutes=371; build_efficiency=99717; tr_log_num_tests_ok=38474; tr_log_num_tests_run=39670; tr_log_num_tests_skipped=38474; test_success_rate=39670; tr_log_testduration=38253; test_pass_rate=39670; test_execution_time_min=38253; build_duration_minutes=371; tr_log_num_tests_failed=33726
+M-A5-s42,L12,0.0006,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0006; tr_log_bool_tests_failed=0.0000
+M-A5-s42,L13,,,NA,single scoring of the test set applies to block R
+M-B1-s13/RF,L14,0.12108396740896465,<= 0.10,WARN,train minus test PR-AUC (minority class)
+M-B1-s13,L1,0.0,0,PASS,incidents present on both sides
+M-B1-s13,L2,9.933445912387007e-05,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000099
+M-B1-s13,L3,0.5728618257673587,no same-incident pair,WARN,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.572862"
+M-B1-s13,L4,1580962.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3211"
+M-B1-s13,L5,,,NA,no per-row prediction time in this file
+M-B1-s13,L6,0.0,0,PASS,features only available after prediction time: none
+M-B1-s13,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-B1-s13,L8,,,NA,no resampling
+M-B1-s13,L9,0.6127081444498682,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_sloc; all: gh_sloc=0.6127; gh_repo_age=0.6067; project_maturity_days=0.6067; gh_repo_num_commits=0.6059; commit_volume=0.6059; gh_test_lines_per_kloc=0.5939; gh_project_name=0.5891; gh_test_cases_per_kloc=0.5857; gh_asserts_cases_per_kloc=0.5855; build_month=0.5742; gh_team_size=0.5710; tr_build_number=0.5707; git_branch=0.5361; build_hour=0.5347; gh_diff_other_files=0.5263; gh_num_commits_on_files_touched=0.5232; gh_diff_src_files=0.5168; git_diff_src_churn=0.5160; code_churn_rate=0.5159; gh_diff_files_added=0.5142; build_day_of_week=0.5119; files_changed_total=0.5089; gh_diff_files_deleted=0.5084; gh_diff_files_modified=0.5073; gh_lang=0.5071; gh_num_commit_comments=0.5069; core_team_contribution=0.5015; gh_diff_tests_deleted=0.5007; gh_diff_doc_files=0.5004; gh_diff_tests_added=0.5001; build_is_weekend=0.4944
+M-B1-s13,L10a,,,NA,not run for block M by the protocol
+M-B1-s13,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-B1-s13,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-B1-s13,L12,0.013410151981722459,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0134
+M-B1-s13,L13,,,NA,single scoring of the test set applies to block R
+M-B1-s21/RF,L14,0.12856442901918008,<= 0.10,WARN,train minus test PR-AUC (minority class)
+M-B1-s21,L1,0.0,0,PASS,incidents present on both sides
+M-B1-s21,L2,0.00015070075852715125,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000151
+M-B1-s21,L3,0.5638217712362485,no same-incident pair,WARN,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.563822"
+M-B1-s21,L4,1580962.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3211"
+M-B1-s21,L5,,,NA,no per-row prediction time in this file
+M-B1-s21,L6,0.0,0,PASS,features only available after prediction time: none
+M-B1-s21,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-B1-s21,L8,,,NA,no resampling
+M-B1-s21,L9,0.625171798195638,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_repo_age; all: gh_repo_age=0.6252; project_maturity_days=0.6252; gh_test_lines_per_kloc=0.6218; gh_repo_num_commits=0.6147; commit_volume=0.6147; gh_sloc=0.5984; gh_test_cases_per_kloc=0.5976; build_month=0.5872; gh_project_name=0.5871; gh_asserts_cases_per_kloc=0.5816; gh_team_size=0.5613; tr_build_number=0.5613; gh_num_commits_on_files_touched=0.5290; gh_diff_files_modified=0.5220; files_changed_total=0.5219; gh_diff_other_files=0.5212; git_branch=0.5212; gh_diff_src_files=0.5212; code_churn_rate=0.5204; core_team_contribution=0.5199; build_hour=0.5128; gh_lang=0.5106; git_diff_src_churn=0.5090; gh_diff_files_added=0.5059; gh_num_commit_comments=0.5041; gh_diff_files_deleted=0.5033; gh_diff_doc_files=0.5006; gh_diff_tests_deleted=0.5004; gh_diff_tests_added=0.5003; build_day_of_week=0.4944; build_is_weekend=0.4872
+M-B1-s21,L10a,,,NA,not run for block M by the protocol
+M-B1-s21,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-B1-s21,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-B1-s21,L12,0.011603958406590646,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0116
+M-B1-s21,L13,,,NA,single scoring of the test set applies to block R
+M-B1-s42/RF,L14,0.11975577624888001,<= 0.10,WARN,train minus test PR-AUC (minority class)
+M-B1-s42,L1,0.0,0,PASS,incidents present on both sides
+M-B1-s42,L2,0.00010023555355084449,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000100
+M-B1-s42,L3,0.5579110910640004,no same-incident pair,WARN,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.557911"
+M-B1-s42,L4,1580859.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584070, earliest test build 3211"
+M-B1-s42,L5,,,NA,no per-row prediction time in this file
+M-B1-s42,L6,0.0,0,PASS,features only available after prediction time: none
+M-B1-s42,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-B1-s42,L8,,,NA,no resampling
+M-B1-s42,L9,0.6059920323234335,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_test_lines_per_kloc; all: gh_test_lines_per_kloc=0.6060; gh_sloc=0.6035; gh_repo_age=0.5990; project_maturity_days=0.5990; gh_project_name=0.5935; gh_repo_num_commits=0.5917; commit_volume=0.5917; gh_asserts_cases_per_kloc=0.5756; gh_test_cases_per_kloc=0.5728; gh_team_size=0.5563; build_month=0.5555; tr_build_number=0.5455; git_branch=0.5423; gh_num_commits_on_files_touched=0.5285; build_hour=0.5220; gh_diff_other_files=0.5146; gh_diff_files_modified=0.5119; core_team_contribution=0.5110; files_changed_total=0.5101; git_diff_src_churn=0.5099; code_churn_rate=0.5095; gh_diff_src_files=0.5092; gh_lang=0.5064; build_day_of_week=0.5057; gh_num_commit_comments=0.5055; build_is_weekend=0.5042; gh_diff_files_deleted=0.5015; gh_diff_doc_files=0.5006; gh_diff_tests_added=0.5000; gh_diff_tests_deleted=0.5000; gh_diff_files_added=0.4987
+M-B1-s42,L10a,,,NA,not run for block M by the protocol
+M-B1-s42/RF,L10b,0.5090539500359434,<= 0.60,PASS,"labels permuted between builds before the split, seeds [42, 7, 13, 21, 99], AUC: [0.5074998469921496, 0.5168755439639223, 0.4958768132718575, 0.5288900524764669, 0.49612749347532104]"
+M-B1-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-B1-s42,L12,0.013130857515160627,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0131
+M-B1-s42,L13,,,NA,single scoring of the test set applies to block R
+M-B1-s7/RF,L14,0.09055925837311751,<= 0.10,PASS,train minus test PR-AUC (minority class)
+M-B1-s7,L1,0.0,0,PASS,incidents present on both sides
+M-B1-s7,L2,5.070993914807302e-05,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000051
+M-B1-s7,L3,0.5728194726166329,no same-incident pair,WARN,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.572819"
+M-B1-s7,L4,1580825.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584070, earliest test build 3245"
+M-B1-s7,L5,,,NA,no per-row prediction time in this file
+M-B1-s7,L6,0.0,0,PASS,features only available after prediction time: none
+M-B1-s7,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-B1-s7,L8,,,NA,no resampling
+M-B1-s7,L9,0.6217807102140498,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_repo_age; all: gh_repo_age=0.6218; project_maturity_days=0.6218; gh_test_lines_per_kloc=0.6124; gh_project_name=0.6085; gh_repo_num_commits=0.6009; commit_volume=0.6009; gh_sloc=0.5971; gh_test_cases_per_kloc=0.5874; gh_asserts_cases_per_kloc=0.5825; build_month=0.5824; gh_team_size=0.5571; tr_build_number=0.5524; git_branch=0.5327; build_hour=0.5312; gh_diff_files_modified=0.5232; gh_diff_src_files=0.5175; code_churn_rate=0.5169; files_changed_total=0.5161; core_team_contribution=0.5085; gh_lang=0.5073; gh_num_commits_on_files_touched=0.5066; build_is_weekend=0.5058; gh_num_commit_comments=0.5050; git_diff_src_churn=0.5041; gh_diff_files_deleted=0.5025; gh_diff_other_files=0.5025; build_day_of_week=0.5019; gh_diff_doc_files=0.5005; gh_diff_tests_added=0.5001; gh_diff_tests_deleted=0.5000; gh_diff_files_added=0.4965
+M-B1-s7,L10a,,,NA,not run for block M by the protocol
+M-B1-s7,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-B1-s7,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-B1-s7,L12,0.015212981744421906,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0152
+M-B1-s7,L13,,,NA,single scoring of the test set applies to block R
+M-B1-s99/RF,L14,0.10963616914216578,<= 0.10,WARN,train minus test PR-AUC (minority class)
+M-B1-s99,L1,0.0,0,PASS,incidents present on both sides
+M-B1-s99,L2,9.954706087302773e-05,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000100
+M-B1-s99,L3,0.5755313324374098,no same-incident pair,WARN,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.575531"
+M-B1-s99,L4,1580928.0,<= 0,FAIL,"build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3245"
+M-B1-s99,L5,,,NA,no per-row prediction time in this file
+M-B1-s99,L6,0.0,0,PASS,features only available after prediction time: none
+M-B1-s99,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-B1-s99,L8,,,NA,no resampling
+M-B1-s99,L9,0.6308185656862865,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_repo_age; all: gh_repo_age=0.6308; project_maturity_days=0.6308; gh_repo_num_commits=0.6030; commit_volume=0.6030; gh_test_lines_per_kloc=0.6019; gh_sloc=0.6019; gh_project_name=0.5923; gh_asserts_cases_per_kloc=0.5905; build_month=0.5869; gh_test_cases_per_kloc=0.5803; tr_build_number=0.5660; gh_team_size=0.5518; build_hour=0.5305; git_branch=0.5253; gh_diff_src_files=0.5192; git_diff_src_churn=0.5191; files_changed_total=0.5182; code_churn_rate=0.5174; gh_num_commits_on_files_touched=0.5164; core_team_contribution=0.5144; gh_diff_files_modified=0.5115; gh_diff_other_files=0.5115; gh_diff_files_deleted=0.5098; gh_lang=0.5097; build_day_of_week=0.5071; gh_num_commit_comments=0.5023; gh_diff_files_added=0.5015; gh_diff_tests_added=0.5003; gh_diff_doc_files=0.5002; gh_diff_tests_deleted=0.5001; build_is_weekend=0.4997
+M-B1-s99,L10a,,,NA,not run for block M by the protocol
+M-B1-s99,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-B1-s99,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-B1-s99,L12,0.012443382609128466,<= 0.05 per column,PASS,share of test rows with a category unseen in train: gh_project_name=0.0001; gh_lang=0.0000; git_branch=0.0124
+M-B1-s99,L13,,,NA,single scoring of the test set applies to block R
+M-B2-s42/RF,L14,0.3567679918763115,<= 0.10,WARN,train minus test PR-AUC (minority class)
+M-B2-s42,L1,0.0,0,PASS,incidents present on both sides
+M-B2-s42,L2,0.0,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000000
+M-B2-s42,L3,0.0187981201879812,no same-incident pair,WARN,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.018798"
+M-B2-s42,L4,-99.0,<= 0,PASS,"build id used as the order of time (the file has no full timestamp): latest training build 1124585, earliest test build 1124684"
+M-B2-s42,L5,,,NA,no per-row prediction time in this file
+M-B2-s42,L6,0.0,0,PASS,features only available after prediction time: none
+M-B2-s42,L7,0.0,1,FAIL,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-B2-s42,L8,,,NA,no resampling
+M-B2-s42,L9,0.5781185560367048,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_repo_num_commits; all: gh_repo_num_commits=0.5781; commit_volume=0.5781; gh_sloc=0.5705; gh_team_size=0.5694; gh_repo_age=0.5645; project_maturity_days=0.5645; gh_test_cases_per_kloc=0.5603; core_team_contribution=0.5356; gh_diff_src_files=0.5279; code_churn_rate=0.5264; gh_asserts_cases_per_kloc=0.5251; files_changed_total=0.5229; git_branch=0.5223; git_diff_src_churn=0.5221; gh_diff_other_files=0.5139; gh_lang=0.5115; gh_diff_files_modified=0.5086; gh_num_commit_comments=0.5050; gh_diff_files_deleted=0.5019; gh_diff_doc_files=0.5011; gh_diff_tests_added=0.5001; gh_diff_tests_deleted=0.5001; build_hour=0.5000; gh_test_lines_per_kloc=0.4977; gh_num_commits_on_files_touched=0.4969; gh_diff_files_added=0.4950; build_day_of_week=0.4910; build_month=0.4755; build_is_weekend=0.4541; gh_project_name=0.4537; tr_build_number=0.4058
+M-B2-s42,L10a,,,NA,not run for block M by the protocol
+M-B2-s42,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-B2-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-B2-s42,L12,0.07624237576242376,<= 0.05 per column,WARN,share of test rows with a category unseen in train: gh_project_name=0.0762; gh_lang=0.0000; git_branch=0.0757
+M-B2-s42,L13,,,NA,single scoring of the test set applies to block R
+M-B3-s42/RF,L14,0.3247154402452046,<= 0.10,WARN,train minus test PR-AUC (minority class)
+M-B3-s42,L1,0.0,0,PASS,incidents present on both sides
+M-B3-s42,L2,0.0,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000000
+M-B3-s42,L3,0.03469640644361834,no same-incident pair,WARN,"after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.034696"
+M-B3-s42,L4,-99.0,<= 0,PASS,"build id used as the order of time (the file has no full timestamp): latest training build 1124585, earliest test build 1124684"
+M-B3-s42,L5,,,NA,no per-row prediction time in this file
+M-B3-s42,L6,0.0,0,PASS,features only available after prediction time: none
+M-B3-s42,L7,1.0,1,PASS,"encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+M-B3-s42,L8,,,NA,no resampling
+M-B3-s42,L9,0.6058788528677461,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on test: gh_test_lines_per_kloc; all: gh_test_lines_per_kloc=0.6059; gh_repo_num_commits=0.5714; commit_volume=0.5714; gh_sloc=0.5679; git_branch=0.5640; gh_team_size=0.5620; gh_test_cases_per_kloc=0.5353; files_changed_total=0.5333; gh_project_name=0.5303; gh_repo_age=0.5287; project_maturity_days=0.5287; gh_diff_other_files=0.5247; code_churn_rate=0.5193; gh_diff_src_files=0.5190; gh_diff_files_modified=0.5177; git_diff_src_churn=0.5157; gh_asserts_cases_per_kloc=0.5142; gh_num_commits_on_files_touched=0.5103; gh_diff_files_added=0.5087; build_hour=0.5080; build_day_of_week=0.5036; gh_num_commit_comments=0.5021; gh_diff_doc_files=0.5009; gh_diff_tests_added=0.5002; gh_lang=0.4998; gh_diff_files_deleted=0.4986; build_month=0.4970; core_team_contribution=0.4964; gh_diff_tests_deleted=0.4963; build_is_weekend=0.4514; tr_build_number=0.4483
+M-B3-s42,L10a,,,NA,not run for block M by the protocol
+M-B3-s42,L10b,,,NA,protocol runs it for M-A1 and M-B1 only
+M-B3-s42,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: none
+M-B3-s42,L12,0.10285006195786865,<= 0.05 per column,WARN,share of test rows with a category unseen in train: gh_project_name=0.1029; gh_lang=0.0000; git_branch=0.0865
+M-B3-s42,L13,,,NA,single scoring of the test set applies to block R
+R,L1,0.0,0,PASS,incidents present on both sides
+R,L4,-6.216666666666667,<= 0 h,PASS,latest label-known time of train 2016-04-30 21:51:00; earliest prediction time of test 2016-05-01 04:04:00; test rows earlier than the former: 0
+R,L5,0.0,0,PASS,"test rows whose answer is already known at the row time, of 3232"
+R,L6,0.0,0,PASS,features only available after prediction time: none
+R,L7,1.0,1,PASS,"UNKNOWN mapping, encoded FIT matrix (hence scaler and one-hot) and SQL-rule rates unchanged when all rows outside FIT are replaced"
+R,L8,1.0,1,PASS,validation/test labels and size unchanged; resampling applied to train only
+R,L9,0.5888578456679523,<= 0.90 (WARN from 0.80),PASS,max single-feature AUC on validation: opened_weekday; all: opened_weekday=0.5889; sys_mod_count=0.5591; u_symptom=0.5478; reassignment_count=0.5399; assignment_group=0.5304; group_load=0.5290; location=0.5230; opened_hour=0.5227; contact_type=0.5000; impact=0.4994; priority=0.4982; urgency=0.4980; subcategory=0.4937; category=0.4876
+R/R4,L10a,0.4968005658639294,0.45-0.55,PASS,"FIT labels shuffled by row, seeds 1-3, AUC on validation: [0.47921285189346774, 0.5000189802301922, 0.5111698654681284]"
+R,L10b,,,NA,not run for block R by the protocol
+R,L11,0.0,0,PASS,missing values / '?' left after preprocessing; missing per column before preprocessing: category=13; subcategory=42; location=37; assignment_group=1498; u_symptom=3233
+R,L2,0.0003094059405940594,<= 0.01,PASS,share of test rows identical to a train row on all features; identical including label: 0.000000
+R,L3,0.46967821782178215,no same-incident pair,WARN,"after dropping count/time columns ['group_load', 'opened_hour', 'opened_weekday', 'reassignment_count', 'sys_mod_count']: test rows with a same-incident near twin in train: 0; share of test rows with any near twin: 0.469678"
+R,L12,0.021967821782178217,<= 0.05 per column,PASS,share of test rows with a category unseen in train: priority=0.0000; impact=0.0000; urgency=0.0000; category=0.0006; subcategory=0.0087; location=0.0121; assignment_group=0.0000; u_symptom=0.0220; contact_type=0.0000
+R,L13,7.0,"7 configurations, one result each",PASS,"R_selection.json written before scoring; R2, R3 x 3 and R4 x 3 each scored once; R1 is an order and R0 an expectation"
+R/R2,L14,-0.046840212158717365,<= 0.10,PASS,train minus test PR-AUC (minority class)
+R/R3_none,L14,-0.03411867798119661,<= 0.10,PASS,train minus test PR-AUC (minority class)
+R/R3_weight,L14,-0.034499558875342395,<= 0.10,PASS,train minus test PR-AUC (minority class)
+R/R3_ros,L14,-0.030339410867983085,<= 0.10,PASS,train minus test PR-AUC (minority class)
+R/R4_none,L14,0.10691559011270879,<= 0.10,WARN,train minus test PR-AUC (minority class)
+R/R4_weight,L14,0.10254368588086438,<= 0.10,WARN,train minus test PR-AUC (minority class)
+R/R4_ros,L14,0.10963768231867599,<= 0.10,WARN,train minus test PR-AUC (minority class)

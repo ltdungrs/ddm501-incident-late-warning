@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Điểm còn lại khi sửa cách chia, cột đầu vào và nhãn}\label{tab:ladder}
+\small\centering
+\begin{tabularx}{\linewidth}{L{3.0cm} Y L{5.4cm}}
+\toprule
+\hdr{Bài} & \hdr{Thiết lập} & \hdr{Điểm}\\
+\midrule
+Fatimah, XGBoost & Làm theo bài, chia theo dòng & F1 0,904; AUC 1,000\\
+ & Chỉ đổi: chia theo sự cố & F1 0,341; AUC 0,924 (0,767--0,940 qua 5 hạt)\\
+ & Cộng dồn các sửa đổi, chia theo thời gian, nhãn 72 giờ (G4; còn trượt L2, L5) & AUC 0,829; tỉ lệ trễ ở tập kiểm 40,2\%\\
+Caturkusuma, Random Forest & Làm theo bài & MAE 13,60 giờ\\
+ & Phép trừ hai mốc giờ, không học & MAE 0,42 giờ\\
+ & Bỏ mọi cột chỉ có sau khi sự cố xong & MAE 148,6 giờ, $R^2$ 0,49 (đoán trung vị 204,6)\\
+ & 14 đầu vào và quần thể của bài này, chia theo thời gian & MAE 259,7 giờ (đoán trung vị 250,3)\\
+Mishra, Random Forest & Chạy lại từ gói, chia theo dòng & accuracy 0,8288; AUC 0,9141\\
+ & Chia theo build & accuracy 0,780; AUC 0,840\\
+ & Chia theo thời gian & accuracy 0,708; AUC 0,668 (đoán lớp đa số 0,677)\\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize\raggedright G4 loại 1.556 sự cố thiếu \code{resolved\_at} (theo bước bỏ dòng của bài; phần lớn được giải quyết ngay lúc mở), nên tỉ lệ trễ ở đó cao hơn thực tế.\par}
+\end{table}

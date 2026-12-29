@@ -1,0 +1,37 @@
+differing tickets 70 | left Resolved/Closed again after the 72 h mark 19 | final reopen_count > 0 19
+reopen_count of the last row {'1': 15, '0': 51, '2': 3, '3': 1}
+   INC0002069 opened 2016-03-03 16:03:00 resolved_at 2016-03-08 11:08:00 hours 115.1
+       2016-03-03 16:08:00 +0.1 h New reopen 0
+       2016-03-04 10:14:00 +18.2 h Active reopen 0
+       2016-03-04 14:21:00 +22.3 h Active reopen 0
+       2016-03-04 15:24:00 +23.4 h Resolved reopen 0
+       2016-03-08 10:00:00 +114.0 h Active reopen 1
+       2016-03-08 10:00:00 +114.0 h Active reopen 1
+       2016-03-08 11:03:00 +115.0 h Awaiting User Info reopen 1
+       2016-03-08 11:08:00 +115.1 h Resolved reopen 1
+       2016-03-24 18:40:00 +506.6 h Closed reopen 1
+   INC0002644 opened 2016-03-04 16:13:00 resolved_at 2016-04-18 10:22:00 hours 1074.2
+       2016-03-04 16:13:00 +0.0 h New reopen 0
+       2016-03-04 17:43:00 +1.5 h Awaiting User Info reopen 0
+       2016-03-07 14:16:00 +70.0 h Awaiting User Info reopen 0
+       2016-03-07 14:17:00 +70.1 h Resolved reopen 0
+       2016-03-08 17:40:00 +97.5 h Active reopen 1
+       2016-03-08 17:40:00 +97.5 h Active reopen 1
+       2016-03-09 09:29:00 +113.3 h Active reopen 1
+       2016-03-09 09:30:00 +113.3 h Active reopen 1
+       2016-04-18 10:22:00 +1074.2 h Resolved reopen 1
+   INC0003081 opened 2016-03-07 08:40:00 resolved_at 2016-03-16 15:33:00 hours 222.9
+       2016-03-07 08:43:00 +0.1 h New reopen 0
+       2016-03-07 09:02:00 +0.4 h New reopen 0
+       2016-03-07 10:33:00 +1.9 h Resolved reopen 0
+       2016-03-16 15:33:00 +222.9 h Resolved reopen 0
+       2016-03-24 18:59:00 +418.3 h Closed reopen 0
+May: 1792/7308 = 24.52% by resolved_at, 1750/7308 = 23.95% by state at 72 h; difference 42 tickets = 0.57 points; to reach 22% one must avoid 184.2 or 142.2
+
+block R population at +4 h
+  FIT: 7997 tickets, late by resolved_at 4963, of which already Resolved/Closed at 72 h 16 (0.20%)
+  VAL: 1038 tickets, late by resolved_at 596, of which already Resolved/Closed at 72 h 2 (0.19%)
+  TEST: 3232 tickets, late by resolved_at 1763, of which already Resolved/Closed at 72 h 12 (0.37%)
+
+load of the assignment group at t (all priorities, other tickets), mean over the block R population by opening week: the log starts 2016-02-29 01:16:00
+   {'29/02': 71, '07/03': 182, '14/03': 33, '21/03': 53, '28/03': 56, '04/04': 47, '11/04': 52, '18/04': 47, '25/04': 43, '02/05': 45, '09/05': 47, '16/05': 41, '23/05': 40, '30/05': 47}

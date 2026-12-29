@@ -1,0 +1,82 @@
+## 1. Fatimah: confusion counts implied by the published table (test = 27715 rows, 69 positives)
+XGB tp=67 fp=4 fn=2 tn=27642 | acc 0.9998 vs 0.9998 | prec 0.9437 vs 0.9437 | rec 0.9710 vs 0.971 | balanced acc 0.9854 vs published ROC AUC 0.9854
+DT tp=61 fp=496 fn=8 tn=27150 | acc 0.9818 vs 0.9818 | prec 0.1095 vs 0.1095 | rec 0.8841 vs 0.8841 | balanced acc 0.9331 vs published ROC AUC 0.9331
+RF tp=58 fp=107 fn=11 tn=27539 | acc 0.9957 vs 0.9957 | prec 0.3515 vs 0.3515 | rec 0.8406 vs 0.8406 | balanced acc 0.9184 vs published ROC AUC 0.9184
+LR tp=39 fp=8534 fn=30 tn=19112 | acc 0.6910 vs 0.691 | prec 0.0045 vs 0.0045 | rec 0.5652 vs 0.5652 | balanced acc 0.6283 vs published ROC AUC 0.6283
+majority baseline accuracy 0.9975; SE recall 0.0202; SE precision 0.0274
+## 2. back-filled test: share of incidents whose value ever changes / first event already filled
+incident_state: changes 100.0% | filled at first event 100.0%
+active: changes 100.0% | filled at first event 100.0%
+reassignment_count: changes 45.6% | filled at first event 100.0%
+reopen_count: changes 1.1% | filled at first event 100.0%
+sys_mod_count: changes 100.0% | filled at first event 100.0%
+made_sla: changes 36.6% | filled at first event 100.0%
+caller_id: changes 0.0% | filled at first event 100.0%
+opened_by: changes 0.0% | filled at first event 97.1%
+opened_at: changes 0.0% | filled at first event 100.0%
+sys_created_by: changes 0.0% | filled at first event 53.9%
+sys_created_at: changes 0.0% | filled at first event 53.9%
+sys_updated_by: changes 93.8% | filled at first event 100.0%
+sys_updated_at: changes 100.0% | filled at first event 100.0%
+contact_type: changes 0.0% | filled at first event 100.0%
+location: changes 0.4% | filled at first event 99.8%
+category: changes 4.9% | filled at first event 99.8%
+subcategory: changes 7.2% | filled at first event 99.7%
+u_symptom: changes 7.4% | filled at first event 77.0%
+cmdb_ci: changes 0.0% | filled at first event 0.2%
+impact: changes 1.3% | filled at first event 100.0%
+urgency: changes 1.2% | filled at first event 100.0%
+priority: changes 1.5% | filled at first event 100.0%
+assignment_group: changes 45.5% | filled at first event 96.4%
+assigned_to: changes 35.9% | filled at first event 71.3%
+knowledge: changes 0.8% | filled at first event 100.0%
+u_priority_confirmation: changes 76.7% | filled at first event 100.0%
+notify: changes 0.0% | filled at first event 100.0%
+problem_id: changes 0.6% | filled at first event 1.0%
+rfc: changes 0.3% | filled at first event 0.4%
+vendor: changes 0.2% | filled at first event 0.1%
+caused_by: changes 0.0% | filled at first event 0.0%
+closed_code: changes 0.0% | filled at first event 99.6%
+resolved_by: changes 0.0% | filled at first event 99.6%
+resolved_at: changes 0.0% | filled at first event 93.8%
+closed_at: changes 0.0% | filled at first event 100.0%
+## 3. reference setting, prediction time t = opened_at + 4 h
+sys_updated_at monotone inside incident 0.9999598683682479
+incidents with a log record by t 24911 of 24918
+opened Mar-May 24437 | of them no record by t 7
+as-of state {'Resolved': 10982, 'New': 7616, 'Active': 4474, 'Awaiting User Info': 1238, 'Awaiting Problem': 80, 'Closed': 23, 'Awaiting Vendor': 17}
+as-of priority {'3 - Moderate': 23090, '4 - Low': 702, '2 - High': 391, '1 - Critical': 247}
+priority as-of differs from final 166
+eligible (P3/P4, not Resolved/Closed at t) 12917 | no resolved_at 2 | resolved_at <= t although state open 0
+no resolved_at: closed later than 72 h 0.0 last state seen before closing {'New': 1, 'Active': 1}
+FIT 2016-03-01 2016-04-14 n 7997 late 4963 62.1% unlabelled dropped 1
+VAL 2016-04-17 2016-04-28 n 1038 late 596 57.4% unlabelled dropped 0
+TEST 2016-05-01 2016-06-01 n 3232 late 1763 54.5% unlabelled dropped 0
+test weekdays 23 min/median/max eligible 2 145.0 197 days with <50 3 prevalence weekdays 0.5544 perfect P@50 0.9349 recall ceiling@50 0.6194
+test priority {'3 - Moderate': 3190, '4 - Low': 42} late by priority {'3 - Moderate': 0.548, '4 - Low': 0.381}
+category levels FIT 39 missing TEST 0.0% unseen in TEST 0.1%
+subcategory levels FIT 186 missing TEST 0.0% unseen in TEST 0.9%
+location levels FIT 160 missing TEST 0.0% unseen in TEST 1.2%
+assignment_group levels FIT 66 missing TEST 1.3% unseen in TEST 0.0%
+u_symptom levels FIT 376 missing TEST 21.1% unseen in TEST 2.2%
+contact_type levels FIT 2 missing TEST 0.0% unseen in TEST 0.0%
+caller_id levels FIT 3101 missing TEST 0.0% unseen in TEST 29.2%
+TEST rows with a FIT twin on 9 static fields 43.6%
+TEST rows by FIT group size <=50 / 51-300 / >300 [408, 1864, 960]
+picks at 50/day 1066 SE of P@50 at 0.55, picks independent 0.0152 -> smallest detectable gain vs a fixed value, 80% power, two-sided 5% 0.0427
+## 4. Fatimah population under corrected splits
+train opened<1 May and closed<1 May incidents 13087 positive 32 rows 79594 positive rows 200
+dropped, closed later incidents 2819 positive 2 rows 18973 positive rows 16
+test opened in May incidents 7192 positive 18 rows 38381 positive rows 109
+## 5. Sinkron
+rows 24909 SD target h 533.2 MAE of median predictor 192.3 implied test SD from published RMSE and R2=0.98: 493.6 R2 in [.975,.985]: 441.5 569.9
+sys_updated_at minus closed_at on closed row, h {'count': 24909.0, 'mean': 0.0, 'std': 0.0, 'min': 0.0, '5%': 0.0, '50%': 0.0, '95%': 0.0, 'max': 0.0}
+arithmetic from year/month/day/hour parts only: MAE 0.421 RMSE 0.504
+time split train 14175 dropped not yet closed 2961 test 7508
+## 6. P@50 population used in the protocol: opened in May, prediction time on a May weekday
+days 22 incidents 3050 late 1692 random 0.5548 picks 1064 recall ceiling@50 0.6194 perfect P@50 pooled 0.985 days with <50 2
+current rule (priority, then opened first): hits 541 of 1064 0.5085
+## 7. tuning folds inside FIT (train end + 72 h = validation start)
+train < 2016-03-17 3706 0.648 | valid 2016-03-20 2016-03-27 1028 0.664
+train < 2016-03-24 4921 0.654 | valid 2016-03-27 2016-04-03 1106 0.634
+train < 2016-03-31 5893 0.65 | valid 2016-04-03 2016-04-14 1681 0.491

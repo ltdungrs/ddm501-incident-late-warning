@@ -1,0 +1,14 @@
+build_year {2012: 56746, 2011: 43254}
+gh_lang {'ruby': 96420, 'python': 3065, 'java': 515}
+tr_status {'passed': 60461, 'failed': 36928, 'errored': 2611}
+build_success {1: 60461, 0: 39539}
+ym {(2011, 4): 1223, (2011, 5): 2249, (2011, 6): 3563, (2011, 7): 5356, (2011, 8): 5456, (2011, 9): 5735, (2011, 10): 6395, (2011, 11): 6700, (2011, 12): 6577, (2012, 1): 10196, (2012, 2): 9268, (2012, 3): 11103, (2012, 4): 10935, (2012, 5): 10836, (2012, 6): 4400, (2012, 12): 8}
+jobs per build {'count': 18095.0, 'mean': 5.53, 'std': 3.97, 'min': 1.0, '25%': 3.0, '50%': 5.0, '75%': 7.0, 'max': 35.0} rows in builds with >1 row 98096 outcome constant within build True
+id monotone in file True projects per build max 1
+tr_status==passed equals build_success 1.0 dup col True
+ym monotone when sorted by id False
+cut build id 1124684 train 79998 0.5866 test 20002 0.6767 train ym max [2012, 4] test builds 4035 test rows from unseen projects 0.076
+34 missing [] constant/empty ['commit_frequency', 'total_comments', 'comment_density']
+rows sharing all listed features with another row 0.981
+columns 77 projects 116
+quality_score range by outcome {0: {'min': 0.0, 'max': 50.0}, 1: {'min': 75.0, 'max': 100.0}}

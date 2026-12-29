@@ -1,0 +1,254 @@
+{
+ "all_pass": true,
+ "conditions": [
+  {
+   "condition": "protocol_lock.md sha256",
+   "expected": "f4c19225a852b381029e0f378d3ca40239092e151880370fe87390bf0f182a5e",
+   "observed": "f4c19225a852b381029e0f378d3ca40239092e151880370fe87390bf0f182a5e",
+   "pass": true
+  },
+  {
+   "condition": "review file with APPROVE",
+   "expected": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "condition": "UCI 498 CSV sha256",
+   "expected": "fd184bbfd62329cfe093e99da2ea7071905f2ead91900b448eb2635870821bef",
+   "observed": "fd184bbfd62329cfe093e99da2ea7071905f2ead91900b448eb2635870821bef",
+   "pass": true
+  },
+  {
+   "condition": "UCI 498 rows",
+   "expected": 141712,
+   "observed": 141712,
+   "pass": true
+  },
+  {
+   "condition": "UCI 498 incidents",
+   "expected": 24918,
+   "observed": 24918,
+   "pass": true
+  },
+  {
+   "condition": "UCI 498 columns",
+   "expected": 36,
+   "observed": 36,
+   "pass": true
+  },
+  {
+   "condition": "F rows",
+   "expected": 138571,
+   "observed": 138571,
+   "pass": true
+  },
+  {
+   "condition": "F positive rows",
+   "expected": 345,
+   "observed": 345,
+   "pass": true
+  },
+  {
+   "condition": "F positive incidents",
+   "expected": 57,
+   "observed": 57,
+   "pass": true
+  },
+  {
+   "condition": "F test rows (seed 42)",
+   "expected": 27715,
+   "observed": 27715,
+   "pass": true
+  },
+  {
+   "condition": "F test positives (seed 42)",
+   "expected": 69,
+   "observed": 69,
+   "pass": true
+  },
+  {
+   "condition": "F time split train incidents / positives",
+   "expected": [
+    13087,
+    32
+   ],
+   "observed": [
+    13087,
+    32
+   ],
+   "pass": true
+  },
+  {
+   "condition": "F time split test incidents / positives",
+   "expected": [
+    7192,
+    18
+   ],
+   "observed": [
+    7192,
+    18
+   ],
+   "pass": true
+  },
+  {
+   "condition": "S made_sla before dropping zero durations",
+   "expected": [
+    15803,
+    9115
+   ],
+   "observed": [
+    15803,
+    9115
+   ],
+   "pass": true
+  },
+  {
+   "condition": "S rows",
+   "expected": 24909,
+   "observed": 24909,
+   "pass": true
+  },
+  {
+   "condition": "S features (original + time parts)",
+   "expected": [
+    22,
+    25
+   ],
+   "observed": [
+    22,
+    25
+   ],
+   "pass": true
+  },
+  {
+   "condition": "S time split train / test",
+   "expected": [
+    14175,
+    7508
+   ],
+   "observed": [
+    14175,
+    7508
+   ],
+   "pass": true
+  },
+  {
+   "condition": "R FIT / VAL / TEST",
+   "expected": [
+    7997,
+    1038,
+    3232
+   ],
+   "observed": [
+    7997,
+    1038,
+    3232
+   ],
+   "pass": true
+  },
+  {
+   "condition": "R list days / tickets / late / picks",
+   "expected": [
+    22,
+    3190,
+    1753,
+    1078
+   ],
+   "observed": [
+    22,
+    3190,
+    1753,
+    1078
+   ],
+   "pass": true
+  },
+  {
+   "condition": "R1 hits / picks",
+   "expected": [
+    591,
+    1078
+   ],
+   "observed": [
+    591,
+    1078
+   ],
+   "pass": true
+  },
+  {
+   "condition": "R locations with >=100 TEST tickets",
+   "expected": [
+    "Location 108",
+    "Location 143",
+    "Location 161",
+    "Location 204",
+    "Location 51",
+    "Location 93"
+   ],
+   "observed": [
+    "Location 108",
+    "Location 143",
+    "Location 161",
+    "Location 204",
+    "Location 51",
+    "Location 93"
+   ],
+   "pass": true
+  },
+  {
+   "condition": "M rows / columns / builds / projects",
+   "expected": [
+    100000,
+    77,
+    18095,
+    116
+   ],
+   "observed": [
+    100000,
+    77,
+    18095,
+    116
+   ],
+   "pass": true
+  },
+  {
+   "condition": "free space on the project drive >= 5 GB",
+   "expected": ">= 5",
+   "observed": 426.9,
+   "pass": true
+  },
+  {
+   "condition": "mains power",
+   "expected": true,
+   "observed": true,
+   "pass": true
+  }
+ ],
+ "env": {
+  "hostname": "Lenovo Legion Y545",
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "logical_cpus": 12,
+  "ram_gb": 31.9,
+  "os": "Windows 10 10.0.26300",
+  "python": "3.11.9",
+  "n_jobs": 6,
+  "libraries": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scipy": "1.16.3",
+   "scikit-learn": "1.8.0",
+   "imbalanced-learn": "0.14.2",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.7.0",
+   "optuna": "5.1.0",
+   "matplotlib": "3.10.8",
+   "joblib": "1.5.3",
+   "threadpoolctl": "3.6.0"
+  },
+  "mains_power": true,
+  "command": "python scripts/00_setup.py"
+ },
+ "start_utc": "2026-12-28T17:18:46Z",
+ "end_utc": "2026-12-28T17:19:09Z",
+ "seconds": 22.35
+}

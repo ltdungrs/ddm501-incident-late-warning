@@ -1,0 +1,2 @@
+rule top-50: 85.4% will be late (939/1100); random 50 from the same queue 73.1% (95% 71.3-74.9); days rule better 22/22
+hours left to the 72 h mark for what the rule picks: median 19, share with less than 24 h left 76%

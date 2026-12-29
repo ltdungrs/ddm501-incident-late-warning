@@ -1,0 +1,419 @@
+{
+ "positive_class": "late_72h",
+ "features": [
+  "priority",
+  "impact",
+  "urgency",
+  "category",
+  "subcategory",
+  "location",
+  "assignment_group",
+  "u_symptom",
+  "contact_type",
+  "reassignment_count",
+  "sys_mod_count",
+  "opened_hour",
+  "opened_weekday",
+  "group_load"
+ ],
+ "categorical": [
+  "priority",
+  "impact",
+  "urgency",
+  "category",
+  "subcategory",
+  "location",
+  "assignment_group",
+  "u_symptom",
+  "contact_type"
+ ],
+ "numeric": [
+  "reassignment_count",
+  "sys_mod_count",
+  "opened_hour",
+  "opened_weekday",
+  "group_load"
+ ],
+ "best_params": {
+  "R3": {
+   "C": 0.1
+  },
+  "R4": {
+   "num_leaves": 15,
+   "min_child_samples": 50,
+   "n_estimators": 200
+  }
+ },
+ "tuning": {
+  "R3": [
+   {
+    "params": {
+     "C": 0.1
+    },
+    "folds": [
+     0.7119415339597516,
+     0.7709626921517927,
+     0.7060007992227959
+    ],
+    "mean_pr_auc_late": 0.72963500844478
+   },
+   {
+    "params": {
+     "C": 1
+    },
+    "folds": [
+     0.696255853795501,
+     0.7826536922907663,
+     0.700498313785801
+    ],
+    "mean_pr_auc_late": 0.7264692866240227
+   },
+   {
+    "params": {
+     "C": 10
+    },
+    "folds": [
+     0.6927986894497727,
+     0.7815758283833187,
+     0.6946297181277041
+    ],
+    "mean_pr_auc_late": 0.723001411986932
+   }
+  ],
+  "R4": [
+   {
+    "params": {
+     "num_leaves": 15,
+     "min_child_samples": 20,
+     "n_estimators": 200
+    },
+    "folds": [
+     0.738869153732547,
+     0.796971487121426,
+     0.7134589004395983
+    ],
+    "mean_pr_auc_late": 0.7497665137645236
+   },
+   {
+    "params": {
+     "num_leaves": 15,
+     "min_child_samples": 20,
+     "n_estimators": 400
+    },
+    "folds": [
+     0.7435833138049495,
+     0.7981726681143213,
+     0.7089142744129278
+    ],
+    "mean_pr_auc_late": 0.7502234187773995
+   },
+   {
+    "params": {
+     "num_leaves": 15,
+     "min_child_samples": 50,
+     "n_estimators": 200
+    },
+    "folds": [
+     0.7461429534362358,
+     0.7976553463104142,
+     0.7119539393784982
+    ],
+    "mean_pr_auc_late": 0.7519174130417161
+   },
+   {
+    "params": {
+     "num_leaves": 15,
+     "min_child_samples": 50,
+     "n_estimators": 400
+    },
+    "folds": [
+     0.7469713126726796,
+     0.7965120441989719,
+     0.7046401443996999
+    ],
+    "mean_pr_auc_late": 0.7493745004237837
+   },
+   {
+    "params": {
+     "num_leaves": 31,
+     "min_child_samples": 20,
+     "n_estimators": 200
+    },
+    "folds": [
+     0.7409418210047142,
+     0.7941758540043162,
+     0.7008542645403302
+    ],
+    "mean_pr_auc_late": 0.7453239798497869
+   },
+   {
+    "params": {
+     "num_leaves": 31,
+     "min_child_samples": 20,
+     "n_estimators": 400
+    },
+    "folds": [
+     0.7444720861508677,
+     0.7872931843649364,
+     0.6942204909200316
+    ],
+    "mean_pr_auc_late": 0.7419952538119453
+   },
+   {
+    "params": {
+     "num_leaves": 31,
+     "min_child_samples": 50,
+     "n_estimators": 200
+    },
+    "folds": [
+     0.7594861593475917,
+     0.7935874956155546,
+     0.6993835033148772
+    ],
+    "mean_pr_auc_late": 0.7508190527593411
+   },
+   {
+    "params": {
+     "num_leaves": 31,
+     "min_child_samples": 50,
+     "n_estimators": 400
+    },
+    "folds": [
+     0.7596557283635934,
+     0.7876497543067331,
+     0.6891075320748705
+    ],
+    "mean_pr_auc_late": 0.7454710049150656
+   }
+  ]
+ },
+ "validation": {
+  "R3_none": {
+   "val_pr_auc_late": 0.7078772720423324,
+   "val_auc": 0.6358415074858028,
+   "threshold_mcc_on_val": 0.41863152967120654,
+   "val_before_platt": {
+    "brier": 0.2320956486160899,
+    "ece": 0.05686975519685368,
+    "slope": 0.7020851868112302,
+    "intercept": 0.15748383849695352
+   },
+   "train_rows_after_resampling": 7997,
+   "train_late_after_resampling": 4963
+  },
+  "R3_weight": {
+   "val_pr_auc_late": 0.7072946234015749,
+   "val_auc": 0.6358604877159951,
+   "threshold_mcc_on_val": 0.6836840145671544,
+   "val_before_platt": {
+    "brier": 0.24868492147257085,
+    "ece": 0.12925843320846894,
+    "slope": 0.6922857094531569,
+    "intercept": 0.4912097088302973
+   },
+   "train_rows_after_resampling": 7997,
+   "train_late_after_resampling": 4963
+  },
+  "R3_ros": {
+   "val_pr_auc_late": 0.6981723085227567,
+   "val_auc": 0.6299120835737495,
+   "threshold_mcc_on_val": 0.6729072777575908,
+   "val_before_platt": {
+    "brier": 0.2514846896619276,
+    "ece": 0.1282861719563172,
+    "slope": 0.6193594979556686,
+    "intercept": 0.4683053953182418
+   },
+   "train_rows_after_resampling": 9926,
+   "train_late_after_resampling": 4963
+  },
+  "R4_none": {
+   "val_pr_auc_late": 0.7030708881046277,
+   "val_auc": 0.6291908348264448,
+   "threshold_mcc_on_val": 0.6657003311980331,
+   "val_before_platt": {
+    "brier": 0.24386535115887492,
+    "ece": 0.09312759675612274,
+    "slope": 0.4684704390892903,
+    "intercept": 0.23125702283991076
+   },
+   "train_rows_after_resampling": 7997,
+   "train_late_after_resampling": 4963
+  },
+  "R4_weight": {
+   "val_pr_auc_late": 0.7023784929309902,
+   "val_auc": 0.6243660603115795,
+   "threshold_mcc_on_val": 0.6373016049827095,
+   "val_before_platt": {
+    "brier": 0.2616827224291315,
+    "ece": 0.14727898407862927,
+    "slope": 0.45367846103903714,
+    "intercept": 0.43371930613267945
+   },
+   "train_rows_after_resampling": 7997,
+   "train_late_after_resampling": 4963
+  },
+  "R4_ros": {
+   "val_pr_auc_late": 0.6865372809762782,
+   "val_auc": 0.6140597953171977,
+   "threshold_mcc_on_val": 0.6378377705082503,
+   "val_before_platt": {
+    "brier": 0.2657003416731959,
+    "ece": 0.1494483891407939,
+    "slope": 0.3898371368107435,
+    "intercept": 0.4020612667126053
+   },
+   "train_rows_after_resampling": 9926,
+   "train_late_after_resampling": 4963
+  }
+ },
+ "chosen_imbalance": {
+  "R3": "none",
+  "R4": "none"
+ },
+ "primary_configs": {
+  "R3": "R3_none",
+  "R4": "R4_none"
+ },
+ "counts": {
+  "FIT": {
+   "n": 7997,
+   "late": 4963,
+   "late_share": 0.6206077278979617
+  },
+  "VAL": {
+   "n": 1038,
+   "late": 596,
+   "late_share": 0.5741811175337187
+  },
+  "TEST": {
+   "n": 3232,
+   "late": 1763,
+   "late_share": 0.5454826732673267
+  }
+ },
+ "determinism_R4_val": {
+  "max_abs_difference": 0.0,
+  "within_1e-6": true
+ },
+ "unknown_mapping_kept_levels": {
+  "priority": 2,
+  "impact": 2,
+  "urgency": 2,
+  "category": 25,
+  "subcategory": 58,
+  "location": 41,
+  "assignment_group": 44,
+  "u_symptom": 35,
+  "contact_type": 2
+ },
+ "checks_before_test": [
+  {
+   "run_id": "R",
+   "check_id": "L1",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "incidents present on both sides"
+  },
+  {
+   "run_id": "R",
+   "check_id": "L4",
+   "value": -6.216666666666667,
+   "threshold": "<= 0 h",
+   "status": "PASS",
+   "detail": "latest label-known time of train 2016-04-30 21:51:00; earliest prediction time of test 2016-05-01 04:04:00; test rows earlier than the former: 0"
+  },
+  {
+   "run_id": "R",
+   "check_id": "L5",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "test rows whose answer is already known at the row time, of 3232"
+  },
+  {
+   "run_id": "R",
+   "check_id": "L6",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "features only available after prediction time: none"
+  },
+  {
+   "run_id": "R",
+   "check_id": "L7",
+   "value": 1,
+   "threshold": "1",
+   "status": "PASS",
+   "detail": "UNKNOWN mapping, encoded FIT matrix (hence scaler and one-hot) and SQL-rule rates unchanged when all rows outside FIT are replaced"
+  },
+  {
+   "run_id": "R",
+   "check_id": "L8",
+   "value": 1,
+   "threshold": "1",
+   "status": "PASS",
+   "detail": "validation/test labels and size unchanged; resampling applied to train only"
+  },
+  {
+   "run_id": "R",
+   "check_id": "L9",
+   "value": 0.5888578456679523,
+   "threshold": "<= 0.90 (WARN from 0.80)",
+   "status": "PASS",
+   "detail": "max single-feature AUC on validation: opened_weekday; all: opened_weekday=0.5889; sys_mod_count=0.5591; u_symptom=0.5478; reassignment_count=0.5399; assignment_group=0.5304; group_load=0.5290; location=0.5230; opened_hour=0.5227; contact_type=0.5000; impact=0.4994; priority=0.4982; urgency=0.4980; subcategory=0.4937; category=0.4876"
+  },
+  {
+   "run_id": "R/R4",
+   "check_id": "L10a",
+   "value": 0.4968005658639294,
+   "threshold": "0.45-0.55",
+   "status": "PASS",
+   "detail": "FIT labels shuffled by row, seeds 1-3, AUC on validation: [0.47921285189346774, 0.5000189802301922, 0.5111698654681284]"
+  },
+  {
+   "run_id": "R",
+   "check_id": "L10b",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "not run for block R by the protocol"
+  },
+  {
+   "run_id": "R",
+   "check_id": "L11",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "missing values / '?' left after preprocessing; missing per column before preprocessing: category=13; subcategory=42; location=37; assignment_group=1498; u_symptom=3233"
+  }
+ ],
+ "env": {
+  "hostname": "Lenovo Legion Y545",
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "logical_cpus": 12,
+  "ram_gb": 31.9,
+  "os": "Windows 10 10.0.26300",
+  "python": "3.11.9",
+  "n_jobs": 6,
+  "libraries": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scipy": "1.16.3",
+   "scikit-learn": "1.8.0",
+   "imbalanced-learn": "0.14.2",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.7.0",
+   "optuna": "5.1.0",
+   "matplotlib": "3.10.8",
+   "joblib": "1.5.3",
+   "threadpoolctl": "3.6.0"
+  },
+  "mains_power": true,
+  "command": "python scripts/30_reference.py"
+ },
+ "start_utc": "2026-12-28T17:28:17Z",
+ "end_utc": "2026-12-28T17:28:31Z",
+ "seconds": 14.08
+}

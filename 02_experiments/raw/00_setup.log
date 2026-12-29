@@ -1,0 +1,25 @@
+[00:18:46] PASS  protocol_lock.md sha256: observed f4c19225a852b381029e0f378d3ca40239092e151880370fe87390bf0f182a5e, expected f4c19225a852b381029e0f378d3ca40239092e151880370fe87390bf0f182a5e
+[00:18:46] PASS  review file with APPROVE: observed True, expected True
+[00:18:47] PASS  UCI 498 CSV sha256: observed fd184bbfd62329cfe093e99da2ea7071905f2ead91900b448eb2635870821bef, expected fd184bbfd62329cfe093e99da2ea7071905f2ead91900b448eb2635870821bef
+[00:18:48] PASS  UCI 498 rows: observed 141712, expected 141712
+[00:18:48] PASS  UCI 498 incidents: observed 24918, expected 24918
+[00:18:48] PASS  UCI 498 columns: observed 36, expected 36
+[00:18:48] PASS  F rows: observed 138571, expected 138571
+[00:18:48] PASS  F positive rows: observed 345, expected 345
+[00:18:48] PASS  F positive incidents: observed 57, expected 57
+[00:18:48] PASS  F test rows (seed 42): observed 27715, expected 27715
+[00:18:48] PASS  F test positives (seed 42): observed 69, expected 69
+[00:18:48] PASS  F time split train incidents / positives: observed [13087, 32], expected [13087, 32]
+[00:18:48] PASS  F time split test incidents / positives: observed [7192, 18], expected [7192, 18]
+[00:18:49] PASS  S made_sla before dropping zero durations: observed [15803, 9115], expected [15803, 9115]
+[00:18:49] PASS  S rows: observed 24909, expected 24909
+[00:18:49] PASS  S features (original + time parts): observed [22, 25], expected [22, 25]
+[00:18:49] PASS  S time split train / test: observed [14175, 7508], expected [14175, 7508]
+[00:18:49] PASS  R FIT / VAL / TEST: observed [7997, 1038, 3232], expected [7997, 1038, 3232]
+[00:18:49] PASS  R list days / tickets / late / picks: observed [22, 3190, 1753, 1078], expected [22, 3190, 1753, 1078]
+[00:18:49] PASS  R1 hits / picks: observed [591, 1078], expected [591, 1078]
+[00:18:49] PASS  R locations with >=100 TEST tickets: observed ['Location 108', 'Location 143', 'Location 161', 'Location 204', 'Location 51', 'Location 93'], expected ['Location 108', 'Location 143', 'Location 161', 'Location 204', 'Location 51', 'Location 93']
+[00:18:49] downloading https://zenodo.org/api/records/17745286/files/lnm8910/build-prediction-ci-cd-app-1.0.4.zip/content
+[00:19:09] PASS  M rows / columns / builds / projects: observed [100000, 77, 18095, 116], expected [100000, 77, 18095, 116]
+[00:19:09] PASS  mains power: observed True, expected True
+[00:19:09] pre-flight PASS (24/24)

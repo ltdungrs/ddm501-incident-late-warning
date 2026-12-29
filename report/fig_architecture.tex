@@ -1,0 +1,61 @@
+% Overall architecture. Box IDs C1..C9 match the component table.
+\begin{tikzpicture}[
+  font=\footnotesize, y=0.9cm,
+  box/.style={draw=black!70, fill=white, rounded corners=2pt, align=center, text width=2.4cm, minimum height=1.3cm, inner sep=3pt},
+  old/.style={box, fill=black!10},
+  db/.style={box, fill=blue!7, draw=blue!60!black},
+  tr/.style={box, fill=violet!7, draw=violet!70!black},
+  sv/.style={box, fill=orange!10, draw=orange!70!black},
+  mo/.style={box, fill=green!8, draw=green!50!black},
+  a/.style={-{Stealth[length=2.2mm]}, semithick},
+  t/.style={font=\scriptsize, fill=white, inner sep=1pt, align=center},
+  r/.style={font=\scriptsize, inner sep=1pt, align=left},
+  zone/.style={draw=black!45, dashed, rounded corners=4pt, inner sep=6pt},
+  zl/.style={font=\scriptsize\bfseries, text=black!60}
+]
+% existing systems (left column)
+\node[old] (users) at (0,2.95) {Điều phối viên,\\kỹ sư, trưởng nhóm};
+\node[old] (itsm)  at (0,0)    {\textbf{C1 ITSM hiện có}\\nguồn sự thật;\\danh sách phiếu};
+\node[old] (chat)  at (0,-3.05) {Thư/chat nội bộ\\(người trực)};
+
+% data platform
+\node[db] (ing)  at (3.95,0) {\textbf{C2 Nạp dữ liệu}\\webhook, kéo bù, kiểm, khử nhận dạng};
+\node[db] (hist) at (7.9,0)  {\textbf{C3 Lịch sử sự kiện}\\PostgreSQL,\\chỉ thêm};
+\node[db] (feat) at (12.4,0) {\textbf{C4 Thư viện đặc trưng}\\\texttt{features(}ev,\,t0\texttt{)}};
+
+% training
+\node[tr] (train) at (12.4,2.95) {\textbf{C5 Huấn luyện}\\bảng tỉ lệ, mô hình\\(hằng tuần)};
+\node[tr] (reg)   at (7.9,2.95)  {\textbf{C6 Cổng duyệt,\\kho bảng, mô hình}\\MLflow};
+\node[old] (appr) at (3.95,2.95) {Người duyệt:\\trưởng nhóm\\+ DevOps};
+
+% serving and monitoring
+\node[sv] (score) at (12.4,-3.05) {\textbf{C7 Chấm điểm}\\mỗi 5 phút;\\luật chặn};
+\node[db] (plog)  at (3.95,-3.05) {\textbf{C8 Nhật ký\\dự đoán, phản hồi}};
+\node[mo, text width=3.3cm] (mon) at (7.9,-4.95) {\textbf{C9 Giám sát} (máy thứ hai)\\số đo, nhãn, độ trôi,\\canh nhịp C7};
+
+\draw[a] (users) -- node[t]{xem, phản hồi} (itsm);
+\draw[a] (itsm) -- node[t]{sự kiện\\phiếu} (ing);
+\draw[a] (ing) -- node[t]{bản ghi\\đã kiểm} (hist);
+\draw[a] (hist) -- node[t, fill=none, above=1.5pt, pos=0.62]{sự kiện\\$\le$ t0} (feat);
+\draw[a] (feat) -- node[r, right=2pt]{bảng huấn luyện} (train);
+\draw[a] (train) -- node[t, fill=none, above=1.5pt]{bản\\mới} (reg);
+\draw[a] (appr) -- node[t]{chấp\\thuận} (reg);
+\draw[a] ([xshift=8mm]reg.south) -- ++(0,-0.45) -| (9.45,-2.0) |- ([yshift=2.5mm]score.west);
+\node[t] at (9.45,-1.63) {bản\\@champion};
+\draw[a] (feat) -- node[r, right=2pt]{đặc trưng} (score);
+\draw[a] ([yshift=-2.5mm]score.west) -- node[t, pos=0.3]{điểm, đầu vào, bản} ([yshift=-2.5mm]plog.east);
+\draw[a] (ing) -- node[t]{phản hồi} (plog);
+\draw[a] (hist) -- node[t, pos=0.55]{nhãn từ\\72 giờ} (mon);
+\draw[a] (plog.south) |- node[t, pos=0.75]{số đo, phản hồi} ([yshift=2.5mm]mon.west);
+\draw[a] ([yshift=-2.5mm]mon.west) -| node[t, pos=0.22]{cảnh báo} (chat.south);
+\draw[a] (mon.east) -- node[t, pos=0.25]{kích hoạt huấn\\luyện sớm} (14.45,-4.95) |- (train.east);
+\draw[a] (mon.south) -- ++(0,-0.4) -| node[t, pos=0.23]{mất nhịp C7 hoặc xếp hạng kém: về thứ tự cũ} (-1.65,-0.25) -- ([yshift=-2.5mm]itsm.west);
+\draw[a] (score.south) -- (12.4,-6.9) -| node[t, pos=0.2]{ghi điểm, hạng, lý do vào 3 trường của phiếu} (-1.95,0.25) -- ([yshift=2.5mm]itsm.west);
+
+\node[zone, fit=(ing)(hist)(feat)] (zdata) {};
+\node[zl, anchor=south, fill=white, inner sep=1pt] at (5.9,0.97) {DỮ LIỆU};
+\node[zone, fit=(train)(reg)] (ztr) {};
+\node[zl, anchor=south west] at (ztr.north west) {HUẤN LUYỆN (định kỳ)};
+\node[zone, fit=(score)(plog)] (zsv) {};
+\node[zl, fill=white, inner sep=1pt] at (5.95,-2.08) {PHỤC VỤ};
+\end{tikzpicture}

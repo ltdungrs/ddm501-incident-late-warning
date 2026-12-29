@@ -1,0 +1,93 @@
+May test: 3232 tickets, late 54.5%
+  SQL rule: P@31% 71.1%, lift over base rate +16.5, mean score 60.6%, ECE 0.075
+  Logistic: P@31% 70.1%, lift over base rate +15.5, mean score 60.0%, ECE 0.055
+  LightGBM: P@31% 71.7%, lift over base rate +17.1, mean score 60.0%, ECE 0.061
+
+A. Fall back one step when P@31% minus base rate < 5 points (control tickets); B = 4000
+  control 10%, 3232 tickets per 4 weeks, n = 323 per window
+    SQL rule as in May                     lift 8 weeks: mean +16.3, sd 2.7 | fires: 8-week pooled   0.0% per check,   0.0% per year | two 4-week windows in a row   0.0%
+    LightGBM as in May                     lift 8 weeks: mean +17.1, sd 2.8 | fires: 8-week pooled   0.0% per check,   0.0% per year | two 4-week windows in a row   0.0%
+  control 10%, 4305 tickets per 4 weeks, n = 430 per window
+    SQL rule as in May                     lift 8 weeks: mean +16.3, sd 2.4 | fires: 8-week pooled   0.0% per check,   0.0% per year | two 4-week windows in a row   0.0%
+    LightGBM as in May                     lift 8 weeks: mean +17.2, sd 2.4 | fires: 8-week pooled   0.0% per check,   0.0% per year | two 4-week windows in a row   0.0%
+  control 20%, 3232 tickets per 4 weeks, n = 646 per window
+    SQL rule as in May                     lift 8 weeks: mean +16.4, sd 2.0 | fires: 8-week pooled   0.0% per check,   0.0% per year | two 4-week windows in a row   0.0%
+    LightGBM as in May                     lift 8 weeks: mean +17.1, sd 1.9 | fires: 8-week pooled   0.0% per check,   0.0% per year | two 4-week windows in a row   0.0%
+  control 20%, 4305 tickets per 4 weeks, n = 861 per window
+    SQL rule as in May                     lift 8 weeks: mean +16.4, sd 1.7 | fires: 8-week pooled   0.0% per check,   0.0% per year | two 4-week windows in a row   0.0%
+    LightGBM as in May                     lift 8 weeks: mean +17.1, sd 1.7 | fires: 8-week pooled   0.0% per check,   0.0% per year | two 4-week windows in a row   0.0%
+
+A2. ECE of the SQL rule, as good as in May, on control tickets (share of samples above 0.08)
+  8 weeks at 10% control, n = 646: median ECE 0.087, above 0.08 in 67.0%
+  6 months at 10% control, n = 2583: median ECE 0.077, above 0.08 in 35.5%
+
+Return from the old order: nothing is shown, so all tickets of the last 4 weeks count; return needs lift >= 10
+  SQL rule as in May                     n = 3232: lift +16.5 (sd 1.3), return allowed 100.0%
+  SQL rule as in May                     n = 4305: lift +16.6 (sd 1.1), return allowed 100.0%
+  LightGBM as in May                     n = 3232: lift +17.1 (sd 1.2), return allowed 100.0%
+  LightGBM as in May                     n = 4305: lift +17.1 (sd 1.0), return allowed 100.0%
+  half of the scores shuffled            n = 3232: lift +10.9 (sd 1.3), return allowed  75.8%
+  half of the scores shuffled            n = 4305: lift +10.9 (sd 1.2), return allowed  78.7%
+  ranking broken (all scores shuffled)   n = 3232: lift  -2.2 (sd 1.3), return allowed   0.0%
+  ranking broken (all scores shuffled)   n = 4305: lift  -2.3 (sd 1.2), return allowed   0.0%
+
+C. LightGBM live: back to the rule when lift < 5 or lead over the rule <= 0 (8 weeks of control tickets); B = 4000
+  LightGBM as in May: lead over the rule on all of May +0.6
+    control 10%, n = 861: observed lead +0.7 (sd 2.4), falls back 40.2% per check
+    control 20%, n = 1722: observed lead +0.7 (sd 1.7), falls back 36.9% per check
+  better model, true lead +5: lead over the rule on all of May +5.1
+    control 10%, n = 861: observed lead +4.9 (sd 2.3), falls back 2.2% per check
+    control 20%, n = 1722: observed lead +4.8 (sd 1.7), falls back 0.3% per check
+  better model, true lead +8: lead over the rule on all of May +8.1
+    control 10%, n = 861: observed lead +8.0 (sd 2.3), falls back 0.0% per check
+    control 20%, n = 1722: observed lead +8.0 (sd 1.6), falls back 0.0% per check
+
+D. Gate on control tickets pooled over several months (P@31% in place of P@50; thresholds unchanged); B = 2000
+   conditions: 1 P@31% >= 65; 2 >= rule + 5; 3 >= Logistic + 2; 4 ECE <= 0.08; 5 no location with >= 100 control tickets under half the overall recall
+  3 months at 10% control, n = 1292
+    LightGBM as in May           pass each: 1: 99.9% 2:  1.2% 3: 40.6% 4: 78.5% 5: 99.8% | all five   0.5% | locations with >= 100 tickets, median 4
+    better model, true lead +5   pass each: 1:100.0% 2: 43.2% 3: 99.1% 4: 79.0% 5: 99.7% | all five  33.5% | locations with >= 100 tickets, median 4
+    better model, true lead +8   pass each: 1:100.0% 2: 94.8% 3:100.0% 4: 81.2% 5:100.0% | all five  77.3% | locations with >= 100 tickets, median 4
+    better model, true lead +10  pass each: 1:100.0% 2: 99.8% 3:100.0% 4: 78.8% 5:100.0% | all five  78.5% | locations with >= 100 tickets, median 4
+  6 months at 10% control (the report's rule), n = 2583
+    LightGBM as in May           pass each: 1:100.0% 2:  0.1% 3: 36.2% 4: 94.5% 5:100.0% | all five   0.1% | locations with >= 100 tickets, median 6
+    better model, true lead +5   pass each: 1:100.0% 2: 42.0% 3:100.0% 4: 94.0% 5:100.0% | all five  40.1% | locations with >= 100 tickets, median 6
+    better model, true lead +8   pass each: 1:100.0% 2: 98.6% 3:100.0% 4: 94.6% 5:100.0% | all five  93.3% | locations with >= 100 tickets, median 6
+    better model, true lead +10  pass each: 1:100.0% 2:100.0% 3:100.0% 4: 94.7% 5:100.0% | all five  94.7% | locations with >= 100 tickets, median 6
+  first 6 months: 3 at 20% control, 3 at 10%, n = 3874
+    LightGBM as in May           pass each: 1:100.0% 2:  0.0% 3: 34.9% 4: 98.0% 5:100.0% | all five   0.0% | locations with >= 100 tickets, median 6
+    better model, true lead +5   pass each: 1:100.0% 2: 41.2% 3:100.0% 4: 98.4% 5:100.0% | all five  40.5% | locations with >= 100 tickets, median 6
+    better model, true lead +8   pass each: 1:100.0% 2: 99.6% 3:100.0% 4: 98.6% 5:100.0% | all five  98.2% | locations with >= 100 tickets, median 6
+    better model, true lead +10  pass each: 1:100.0% 2:100.0% 3:100.0% 4: 98.8% 5:100.0% | all five  98.8% | locations with >= 100 tickets, median 6
+
+E. Rate table rebuilt from the event log: 7997 tickets, max difference from p_R2 on May 1.11e-16
+  May tickets scored from the pair 58.6%, from the group 38.1%, from the overall share 3.2%; mean score 60.6% against 54.5% truly late
+  refreshed 1 Mar - 27 Apr      : lift on all of May +16.0
+  refreshed 31 Mar - 27 Apr     : lift on all of May +14.9
+  half of the labels shuffled   : lift on all of May +13.5
+  all labels shuffled (broken)  : lift on all of May +2.0
+  share of checks that ACCEPT the new table (control tickets the table has not seen); B = 4000
+  control 10%, last 2 weeks, n = 215
+    refreshed 1 Mar - 27 Apr       lift >= 5:  98.9% | and not under current - 3:  94.5% | and not under current - 5:  97.7%
+    refreshed 31 Mar - 27 Apr      lift >= 5:  97.4% | and not under current - 3:  70.9% | and not under current - 5:  82.6%
+    half of the labels shuffled    lift >= 5:  94.0% | and not under current - 3:  60.5% | and not under current - 5:  71.5%
+    all labels shuffled (broken)   lift >= 5:  33.1% | and not under current - 3:   8.6% | and not under current - 5:  11.2%
+  control 10%, last 4 weeks, n = 430
+    refreshed 1 Mar - 27 Apr       lift >= 5: 100.0% | and not under current - 3:  94.2% | and not under current - 5:  99.7%
+    refreshed 31 Mar - 27 Apr      lift >= 5:  99.7% | and not under current - 3:  64.6% | and not under current - 5:  88.0%
+    half of the labels shuffled    lift >= 5:  98.0% | and not under current - 3:  50.6% | and not under current - 5:  73.9%
+    all labels shuffled (broken)   lift >= 5:  31.5% | and not under current - 3:   3.1% | and not under current - 5:   6.3%
+  control 20%, last 2 weeks, n = 430
+    refreshed 1 Mar - 27 Apr       lift >= 5:  99.9% | and not under current - 3:  94.1% | and not under current - 5:  99.5%
+    refreshed 31 Mar - 27 Apr      lift >= 5:  99.7% | and not under current - 3:  65.1% | and not under current - 5:  89.3%
+    half of the labels shuffled    lift >= 5:  98.3% | and not under current - 3:  50.1% | and not under current - 5:  72.5%
+    all labels shuffled (broken)   lift >= 5:  29.0% | and not under current - 3:   2.9% | and not under current - 5:   6.4%
+  control 20%, last 4 weeks, n = 861
+    refreshed 1 Mar - 27 Apr       lift >= 5: 100.0% | and not under current - 3:  99.2% | and not under current - 5: 100.0%
+    refreshed 31 Mar - 27 Apr      lift >= 5: 100.0% | and not under current - 3:  79.8% | and not under current - 5:  96.6%
+    half of the labels shuffled    lift >= 5:  99.6% | and not under current - 3:  54.7% | and not under current - 5:  76.3%
+    all labels shuffled (broken)   lift >= 5:  27.0% | and not under current - 3:   1.4% | and not under current - 5:   3.0%
+
+F. Rule ranking broken in all 8 weeks, control 10%, n = 646: 200 different shuffles of the scores, 400 samples each
+  half of the scores shuffled : lift on all of May, mean +8.4 [+6.3; +10.6] | rolls back per check, mean 14.5% [3.0; 33.3]
+  all scores shuffled         : lift on all of May, mean +0.1 [-2.5; +2.3] | rolls back per check, mean 93.9% [81.5; 99.5]

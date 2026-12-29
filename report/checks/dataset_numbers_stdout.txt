@@ -1,0 +1,127 @@
+sha256 fd184bbfd62329cfe093e99da2ea7071905f2ead91900b448eb2635870821bef
+csv_bytes 46212397 events 141712 bytes_per_event 326.1
+exact duplicate rows 0
+incidents 24918
+events per active hour: p50 7 max 2123
+
+== SCOPE: priority 3-4, opened 2016-03-01..05-31
+incidents 23781 with resolved_at 22244 without 6.5% (1537/23781)
+events in scope 133498 per incident mean 5.61 median 4
+events per month in scope (mean of 3) 44499
+incidents per month in scope (mean of 3) 7927
+resolved_at < opened_at 0
+late >72h all 35.0% (7786/22244)
+  month 3 late 49.6% (3962/7993)
+  month 4 late 28.0% (2032/7259)
+  month 5 late 25.6% (1792/6992)
+  priority 3 late 35.1% (7591/21604)
+  priority 4 late 30.5% (195/640)
+
+== future values already present on the FIRST event (scope)
+  closed_at 100.0% (23781/23781)
+  resolved_at 93.5% (22244/23781)
+  closed_code 99.6% (23684/23781)
+  resolved_by 99.6% (23692/23781)
+
+== prediction time choices (scope with label)
+h=0: open share 99.8% (22205/22244); late among open 35.1% (7786/22205); Apr-May open 99.8% (14216/14251) late among open 26.9% (3824/14216); hours left to the 72h mark 72
+h=1: open share 66.7% (14832/22244); late among open 52.5% (7786/14832); Apr-May open 57.2% (8150/14251) late among open 46.9% (3824/8150); hours left to the 72h mark 71
+h=4: open share 58.3% (12969/22244); late among open 60.0% (7786/12969); Apr-May open 48.3% (6880/14251) late among open 55.6% (3824/6880); hours left to the 72h mark 68
+h=24: open share 47.6% (10586/22244); late among open 73.5% (7786/10586); Apr-May open 37.7% (5375/14251) late among open 71.1% (3824/5375); hours left to the 72h mark 48
+
+== population at +4h (values known at t): 12915 late 60.1% (7761/12915) per month 4305
+
+== daily workload, weekdays of April-May (day = day of t0 for candidates, opening day otherwise)
+weekdays 43
+  opened (all in scope): median 351 mean 330.9 max 470
+  opened (labelled): median 337 mean 314.3 max 445
+  late opened that day: median 82 mean 85.7 max 176
+  candidates at t0: median 160 mean 158.1 max 296
+  late candidates at t0: median 84 mean 88.3 max 136
+recall@50 ceiling: median-day 59.5% mean-of-days 59.8%
+Apr-May: tickets 6799, late 55.9% (3799/6799); picks 2114; random 50 a day 58.4%
+Apr-May fixed order 'priority, then opened first' on new tickets @50: precision pooled 58.6% (1239/2114) mean-of-days 59.1%; recall mean-of-days 36.1%; days 43
+Apr-May its pooled recall 32.6% (1239/3799)
+Apr-May recall@50 ceiling mean-of-days 59.8%, pooled 55.3% (2099/3799), median late per day 84
+Apr-May tickets per list: median 160 max 296
+May: tickets 3190, late 55.0% (1753/3190); picks 1078; random 50 a day 56.9%
+May fixed order 'priority, then opened first' on new tickets @50: precision pooled 54.8% (591/1078) mean-of-days 55.4%; recall mean-of-days 37.4%; days 22
+May its pooled recall 33.7% (591/1753)
+May recall@50 ceiling mean-of-days 64.6%, pooled 60.8% (1065/1753), median late per day 79.0
+May tickets per list: median 147.5 max 193
+
+== calendar (scope): when incidents are opened
+Mon-Fri 95.2% (22644/23781)
+Mon-Fri 07:00-18:59 86.7% (20620/23781)
+candidates reaching t0 per active hour: p50 3 max 90
+
+== signal known at t0 (April-May candidates)
+  reassignment 0 late 58.1% (2278/3918)
+  reassignment 1 late 51.6% (1175/2275)
+  reassignment >=2 late 54.9% (356/648)
+  assignment_group: values with >=100 cases 19; late share min 29.8% median 62.6% max 97.4%; cases covered 5113/6841
+  subcategory: values with >=100 cases 10; late share min 42.7% median 54.6% max 61.6%; cases covered 4332/6841
+  location: values with >=100 cases 6; late share min 48.1% median 55.0% max 61.5%; cases covered 5133/6841
+  10 busiest locations: late share 39.2% .. 65.2%
+
+== lookup-table rule on (group, subcategory) at t0: how sparse is it
+distinct combinations Mar-Apr 1039 with <20 cases 91.1% (947/1039)
+May candidates whose combination has <20 cases in Mar-Apr 38.1% (1233/3232)
+May candidates whose combination never seen in Mar-Apr 5.1% (164/3232)
+May candidates whose group unseen in Mar-Apr 0.0% (0/3232)
+distinct at t0, all candidates: groups 67 subcategories 204 locations 181
+
+== missing values in the t0 snapshot (candidates)
+  assignment_group 11.6% (1498/12915)
+  assigned_to 24.0% (3100/12915)
+  category 0.1% (10/12915)
+  subcategory 0.3% (39/12915)
+  location 0.3% (37/12915)
+  u_symptom 24.4% (3155/12915)
+  cmdb_ci 99.7% (12875/12915)
+  contact_type 0.0% (0/12915)
+  assignment_group missing, month 3 18.4% (1115/6074)
+  assignment_group missing, month 4 9.5% (342/3609)
+  assignment_group missing, month 5 1.3% (41/3232)
+
+== people in scope
+caller_id 5153 assigned_to 208 assignment_group 74 location 205
+reopened at least once 1.1% (263/23781)
+
+== extra
+reassigned at least once (scope) 45.2% (10752/23781)
+priority of last event, all incidents: {'1 - Critical': 270, '2 - High': 408, '3 - Moderate': 23466, '4 - Low': 774}
+contact_type Phone, all events 99.1% (140462/141712)
+made_sla (P3) reproduced by cut on opened->closed_at: 9.06 days, agreement 98.0% (n=23466)
+made_sla (P3) reproduced by cut on opened->resolved_at: 3.82 days, agreement 91.0% (n=22010)
+resolved->closed days median 5.02
+
+== late share among candidates at t0, per opening month
+  month 3 late among candidates 65.1% (3952/6074)
+  month 4 late among candidates 56.7% (2046/3609)
+  month 5 late among candidates 54.5% (1763/3232)
+
+== BG1: all P3-4 opened in the period
+  Mar-May: late 32.7% (7786/23781)
+  month 3: late 45.2% (3962/8767)
+  month 4: late 26.4% (2032/7706)
+  month 5: late 24.5% (1792/7308)
+  without resolved_at 1537 | first event already Resolved 1534 | late among them 0
+
+== open queue at 13:00 on May weekdays (age 4h-72h, values known then)
+  current order top-50: late 85.6% (942/1100); random 50 from the same queue 73.2%; picks with under 24h left 76.5% (842/1100)
+
+== load (all events in the log, Mar-May 2016)
+  working hours (Mon-Fri 07:00-18:59): 792 events per hour median 145.0 mean 139
+  busiest minute 2016-03-24 18:40 events 420 = 7.0 per second; margin at 10/s 1.4
+  busiest 5-minute scoring batch (tickets reaching t0): 12
+
+== daily volume rule, April-May: tickets opened per day, deviation > 50% from the median of 4 weeks
+  old rule (median of previous 28 calendar days): fires 22/61 days, 18 of them weekend days
+  new rule (weekdays only, same weekday of previous 4 weeks): fires 4/43 weekdays: 2016-04-21 (38), 2016-04-22 (100), 2016-05-26 (71), 2016-05-27 (80)
+
+== distinct values without '?' (scope)
+  caller_id 5152 | assignment_group 74 | assigned_to 208 | location (first event) 205
+
+== quiet ingest: share of working minutes (Mar-May) with no event in the previous 30 minutes
+   0.5% (260/47520)

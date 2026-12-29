@@ -1,0 +1,10 @@
+item,condition,value,required,result,part_of_gate
+1,Precision@50 >= 65%,0.7059369202226345,0.65,đạt,True
+2,Precision@50 >= SQL rule + 5 points,0.7059369202226345,0.752226345083488,trượt,True
+3,Precision@50 >= logistic regression + 2 points,0.7059369202226345,0.7268645640074212,trượt,True
+4,ECE <= 0.08 after Platt,0.0606612449453182,0.08,đạt,True
+5,NF-05: recall@50 of every location >= half of overall (worst location shown),0.30970149253731344,0.21705647461494582,đạt,True
+p95,latency within budget,,,không đo,False
+target,"Precision@50 >= 75% (target, report only)",0.7059369202226345,0.75,trượt,False
+target,"ECE <= 0.05 (target, report only)",0.0606612449453182,0.05,trượt,False
+report,"PR-AUC of the late class, LightGBM vs SQL rule",0.7026541111694387,0.6617917775969138,chỉ báo cáo,False

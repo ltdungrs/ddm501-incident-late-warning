@@ -1,0 +1,5 @@
+rule: late = last-logged resolved_at - opened_at > 72 h; missing resolved_at = on time
+3 3962 / 8767 = 45.19%
+4 2032 / 7706 = 26.37%
+5 1792 / 7308 = 24.52%
+all 7786 / 23781 = 32.74%

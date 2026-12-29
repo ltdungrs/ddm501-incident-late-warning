@@ -1,0 +1,23 @@
+\begin{table}[H]
+\caption{Số đã in và số chạy lại (biến thể chính, hạt 42)}\label{tab:rep}
+\small\centering
+\begin{tabularx}{\linewidth}{L{2.8cm} Y r r L{3.6cm}}
+\toprule
+\hdr{Bài} & \hdr{Mô hình, chỉ số} & \hdr{Đã in} & \hdr{Chạy lại} & \hdr{Phán quyết (luật khoá trước)}\\
+\midrule
+Fatimah & XGBoost, precision & 0,944 & 0,954 & tái lập gần đúng\\
+ & XGBoost, recall & 0,971 & 0,899 & tái lập gần đúng\\
+ & XGBoost, F1 & 0,957 & 0,925 & tái lập gần đúng\\
+ & Cây quyết định, F1 & 0,195 & 0,212 & tái lập gần đúng\\
+ & Random Forest, F1 & 0,496 & 0,650 & không tái lập được: F1 của ta (0,650) cao hơn số in (0,496) quá 0,15\\
+ & Hồi quy logistic, F1 & 0,009 & 0,010 & tái lập gần đúng\\
+Caturkusuma & Random Forest, MAE (giờ) & 14,33 & 13,60 & tái lập được\\
+ & Random Forest, RMSE (giờ) & 69,8 & 70,24 & tái lập được\\
+ & Random Forest, $R^2$ & 0,98 & 0,9855 & tái lập được\\
+Mishra (từ gói) & Random Forest, accuracy & 0,8273 & 0,8288 & tái lập được\\
+ & Random Forest, ROC AUC & 0,9138 & 0,9141 & tái lập được\\
+ & Random Forest, F1 & 0,898 & 0,869 & chỉ mô tả\\
+ & Random Forest, precision & 0,863 & 0,811 & chỉ mô tả\\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,928 @@
+%!TEX TS-program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath}
+\usepackage{longtable,array,tabularx,enumitem,fancyhdr,lastpage,booktabs,graphicx,float,caption}
+\usepackage{xcolor}
+\usepackage{needspace,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\newtcolorbox{keybox}{breakable,colback=blue!4,colframe=blue!45!black,boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+\setlist{itemsep=0.3em,topsep=0.35em,parsep=0.15em,leftmargin=1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\emergencystretch=3em
+\renewcommand{\arraystretch}{1.18}
+\addto\captionsvietnamese{\renewcommand{\refname}{Tài liệu tham khảo}}
+\setlength{\tabcolsep}{4.5pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{DDM501 -- Bài cá nhân 1: cảnh báo sớm sự cố CNTT xử lý trễ}
+\fancyhead[R]{Trang \thepage/\pageref{LastPage}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% nhãn nguồn gốc số liệu
+\newcommand{\Do}{\textsuperscript{\sffamily\bfseries\color{teal!75!black}Đ}}
+\newcommand{\Gd}{\textsuperscript{\sffamily\bfseries\color{orange!85!black}G}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\hdr}[1]{\textbf{#1}}
+\input{res_values}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother % float pages start at the top
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.6ex \@plus -.5ex}{0.9ex}{\normalfont\Large\bfseries\color{blue!45!black}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.2ex \@plus -.3ex}{0.5ex}{\normalfont\large\bfseries}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\makeatother
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\large Môn học DDM501 -- AI in DevOps, DataOps, MLOps\par}
+\vspace{1.5cm}
+{\Huge\bfseries Bài cá nhân 1\par}
+\vspace{0.4cm}
+{\Large ML System Design Document\par}
+\vspace{0.9cm}
+{\LARGE Cảnh báo sớm sự cố CNTT có nguy cơ xử lý trễ hạn:\\[0.25em] thiết kế một hệ thống ML cho service desk\par}
+\vspace{2.6cm}
+{\large
+\begin{tabular}{rl}
+\textbf{Học viên:} & Lê Trung Dũng \\
+\textbf{Thời gian:} & Tháng 12/2026 \\
+\end{tabular}\par}
+\end{titlepage}
+
+% =======================================================
+\section*{Tóm tắt}
+% =======================================================
+Một công ty dịch vụ CNTT có service desk (bộ phận tiếp nhận sự cố) tập trung. Trong dữ liệu dùng làm mẫu, \textbf{32,7\%}\Do{} phiếu sự cố mức 3--4 mất hơn 72 giờ\Gd{} mới được giải quyết; điều phối viên thường chỉ biết khi hạn đã qua\Gd{}. Tài liệu này thiết kế một hệ thống, tại thời điểm \textbf{4 giờ} sau khi mở phiếu, ước lượng xác suất phiếu sẽ quá 72 giờ và \emph{gợi ý} 50 phiếu\Gd{} nên can thiệp trước mỗi ngày.
+
+\begin{keybox}
+\textbf{Ba con số dẫn dắt thiết kế}
+\begin{itemize}
+\item Trên hàng chờ có cả phiếu tồn, thứ tự hiện tại (ưu tiên, rồi phiếu mở trước) chọn đúng phiếu trễ \textbf{85,4\%}\Do{} (ngẫu nhiên 73,1\%), nhưng \textbf{76\%}\Do{} số phiếu nó chọn chỉ còn dưới 24 giờ: \textbf{nó phát hiện muộn}.
+\item Mỗi ngày làm việc (tháng 4--5), trong số phiếu để chọn vào danh sách (trước khi cắt 50) có trung vị \textbf{84}\Do{} phiếu rồi sẽ trễ; với sức xem 50 phiếu\Gd{}, kể cả mô hình hoàn hảo cũng bỏ sót một phần: trần recall trung bình ngày của tháng 5 là \textbf{64,6\%}\Do{}.
+\item Mục tiêu kinh doanh\Gd{}: tỉ lệ trễ từ \textbf{24,5\%}\Do{} xuống \textbf{22\%} sau 6 tháng chạy thật.
+\end{itemize}
+\textbf{Kết quả đo ngoại tuyến} (tháng 5, mục \ref{sec:results}): Precision@50 của LightGBM là \V{R4-p}\%, của luật SQL \V{R2-p}\%\Do{}. LightGBM đạt sàn 65\% nhưng không hơn luật SQL 5 điểm như cổng đòi.
+
+\textbf{Quyết định chính:} bản phát hành đầu chấm bằng \emph{luật SQL}; LightGBM chạy ngầm, chỉ thay luật khi qua đủ cổng trên nhóm đối chứng, và thôi huấn luyện nếu 12 tháng không qua; chấm điểm theo lô 5 phút; hệ thống chỉ gợi ý, người quyết; khi phần chấm điểm hỏng hoặc xếp hạng không còn hơn chọn ngẫu nhiên rõ rệt thì lùi một bậc, cuối cùng là hàng chờ cũ.
+\end{keybox}
+
+{\small\textbf{Cách đọc số liệu.} \Do{} = đo hoặc tính từ dữ liệu công khai UCI 498 \cite{uci} (đếm, và các thí nghiệm ngoại tuyến ở mục \ref{sec:results}; riêng phần chạy lại bài Mishra dùng gói dữ liệu của bài đó); \Gd{} = giả định hoặc mục tiêu do tôi đặt, cần xác nhận khi triển khai thật; số trong [\,] = nguồn đã mở, đọc phần được trích. Ngưỡng và đích chất lượng được đặt trước khi chạy và giữ nguyên; số đạt được nằm ở mục \ref{sec:results}. Độ trễ của dịch vụ chưa đo.\par}
+
+\newpage
+{\setlength{\parskip}{0pt}\setcounter{tocdepth}{2}\tableofcontents}
+\newpage
+
+% =======================================================
+\section{Problem definition -- Định nghĩa bài toán}
+% =======================================================
+Năm câu hỏi của giai đoạn định nghĩa bài toán (slide 15 Buổi 1 \cite{l1}) được trả lời ở: mục tiêu kinh doanh (1.2), thước đo thành công (mục \ref{sec:goals}), ràng buộc (2.1), mốc hiện tại (1.3), có cần ML không (1.4).
+
+\subsection{Context and Background -- Bối cảnh}
+\textbf{Tổ chức}\Gd{}: công ty dịch vụ CNTT tại Việt Nam vận hành ERP (phần mềm quản trị doanh nghiệp) và hạ tầng cho nhiều chi nhánh. Người dùng gặp lỗi liên hệ service desk; điều phối viên mở \emph{phiếu sự cố} trong phần mềm ITSM (IT Service Management, quản lý dịch vụ CNTT), phiếu được gán mức ưu tiên (tính từ mức ảnh hưởng và mức khẩn cấp) và chuyển cho một nhóm xử lý.
+
+\textbf{Quy mô} lấy theo dữ liệu mẫu, phiếu mức 3--4 mở trong 3--5/2016\Do{}: 23.781 phiếu của 5.152 người báo, 205 địa điểm, 74 nhóm, 208 người xử lý; ngày làm việc trung vị mở 351 phiếu (tháng 4--5); 45,2\% phiếu bị gán lại ít nhất một lần.
+
+\textbf{Vì sao quan trọng}: phiếu kéo dài làm chi nhánh không làm được việc, người dùng phải hỏi lại, và có nguy cơ vi phạm SLA (Service Level Agreement, cam kết mức dịch vụ). Thiệt hại quy tiền của một phiếu trễ không có nguồn đáng tin, nên bài giữ nó là tham số $C_{\text{trễ}}$ (mục \ref{sec:value}); để hình dung, nếu mỗi phiếu trễ tốn 20 USD\Gd{} thì 1.792 phiếu trễ của tháng 5\Do{} là khoảng 35.840 USD.
+
+\subsection{Problem Statement -- Phát biểu bài toán và phạm vi}
+\begin{keybox}
+Trong 23.781 phiếu mức 3--4 mở trong 3--5/2016, \textbf{32,7\% trễ, tức được giải quyết sau hơn 72 giờ} (tháng 3: 45,2\%; tháng 4: 26,4\%; tháng 5: 24,5\%)\Do{}. Cần đưa tỉ lệ này từ 24,5\% xuống 22\% trong 6 tháng\Gd{}.
+
+\smallskip\textbf{Cách làm}: \textbf{tại thời điểm $t_0$ = giờ mở + 4 giờ}, ước lượng cho mỗi phiếu chưa giải quyết xác suất $P(\text{giờ giải quyết} - \text{giờ mở} > 72\text{ giờ})$ để điều phối viên can thiệp sớm vào các phiếu đáng xem nhất. Ở tháng 4--5, mỗi ngày làm việc có trung vị 160 phiếu để chọn vào danh sách (còn mở ở mốc 4 giờ, trước khi cắt 50; FR-01), trong đó 84 phiếu rồi sẽ trễ\Do{}.
+
+\smallskip\textbf{Một định nghĩa ``trễ''} dùng chung cho mốc, nhãn lúc chạy thật và thử A/B (so sánh hai nhóm chia ngẫu nhiên): giờ giải quyết \code{resolved\_at} (giá trị cuối trong nhật ký) trừ giờ mở \code{opened\_at} lớn hơn 72 giờ; phiếu thiếu \code{resolved\_at} tính là đúng hạn; mẫu số là \emph{mọi} phiếu mức 3--4 mở trong kỳ.
+\end{keybox}
+72 giờ tính theo lịch là mục tiêu nội bộ giả định\Gd{}. Nhãn lấy từ hai mốc giờ của hệ thống, \emph{không} lấy cột \code{made\_sla} có sẵn: với phiếu mức 3, cột này khớp 98,0\% với luật ``từ mở tới \emph{đóng} quá 9,06 ngày'' nhưng chỉ khớp 91,0\% khi cắt theo giờ \emph{giải quyết}\Do{}, mà phiếu thường đóng khoảng 5,02 ngày sau khi giải quyết\Do{}.
+
+\textbf{Nhãn khi chạy thật} phải tính đúng như định nghĩa trên. Phiếu còn mở ở mốc 72 giờ là trễ; còn ``đúng hạn'' chỉ là nhãn tạm cho tới khi phiếu đóng, vì một lần giải quyết ghi muộn hơn (ví dụ sau khi mở lại) sẽ đổi \code{resolved\_at}. Nếu chốt nhãn theo trạng thái tại mốc 72 giờ thì tỉ lệ tháng 5 chỉ là 23,9\% (1.750/7.308) thay vì 24,5\%\Do{}: thấp hơn 42 phiếu mà không cứu được phiếu nào, trong khi đích đòi tránh khoảng 184 phiếu.
+
+\begin{table}[H]
+\caption{Phạm vi của hệ thống}\label{tab:scope}
+\small
+\begin{tabularx}{\linewidth}{Y Y}
+\toprule
+\hdr{Trong phạm vi} & \hdr{Ngoài phạm vi (và lý do)}\\
+\midrule
+Phiếu mức 3 và 4; một lần dự đoán tại $t_0$; xếp hạng và gợi ý; một mô hình chính; giám sát và huấn luyện lại & Mức 1--2 (270 và 408 phiếu trong toàn bộ dữ liệu\Do{}; giả định đã có quy trình sự cố nghiêm trọng riêng); tự động chuyển phiếu; chấm điểm cá nhân kỹ sư; gợi ý cách sửa lỗi; nội dung chữ của phiếu (dữ liệu không có)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Current situation -- Hiện trạng}
+Quy trình hiện tại\Gd{}: (1) phiếu mở, hệ thống tính mức ưu tiên; (2) hàng chờ xếp theo ưu tiên rồi theo giờ mở; (3) điều phối viên rà từ đầu hàng chờ, được khoảng 50 phiếu/ngày; (4) chuông báo khi sắp hết hạn, hoặc trưởng nhóm hỏi khi đã trễ. \textbf{Điểm yếu}: phản ứng sau khi việc đã rồi; luật không biết nhóm nào, loại sự cố nào hay kéo dài.
+
+\textbf{Đo trên dữ liệu} (13:00 các ngày làm việc tháng 5): trên hàng chờ có cả phiếu tồn (còn mở, tuổi 4--72 giờ), thứ tự hiện tại chọn đúng phiếu trễ 85,4\% (ngẫu nhiên 73,1\%), nhưng 76\% số phiếu nó chọn chỉ còn dưới 24 giờ\Do{}: nó phát hiện muộn. \textbf{Mốc cho mô hình} là cùng thứ tự đó nhưng chỉ xếp các phiếu mới tới mốc 4 giờ theo danh sách ngày (FR-01): precision 54,8\% (chọn ngẫu nhiên 56,9\%; hai số chỉ tính phiếu mở từ 01/5, xem Bảng \ref{tab:base}), recall trung bình ngày 37,4\%\Do{} (precision: trong 50 phiếu chọn ra, bao nhiêu phần trễ thật; recall: trong số phiếu trễ, chọn được bao nhiêu phần). Mốc này \emph{không} đo quy trình hiện tại.
+
+\subsection{Justification -- Vì sao dùng ML}
+Loại bài toán: \textbf{phân loại nhị phân} cho ra xác suất (trễ hay không), dùng để xếp hạng. Đối chiếu khung ``khi nào nên dùng ML'' của Buổi 1 \cite{l1}:
+
+{\small
+\begin{longtable}{L{4.6cm} L{1.7cm} L{9.1cm}}
+\caption{Khi nào nên dùng ML: đối chiếu}\label{tab:ml}\\
+\toprule
+\hdr{Điều kiện (slide 26)} & \hdr{Đạt?} & \hdr{Bằng chứng}\\
+\midrule
+\endfirsthead
+\caption[]{Khi nào nên dùng ML: đối chiếu (tiếp)}\\
+\toprule
+\hdr{Điều kiện (slide 26)} & \hdr{Đạt?} & \hdr{Bằng chứng}\\
+\midrule
+\endhead
+Quy luật quá phức tạp để viết tay & \emph{Chưa chứng minh} & LightGBM hơn luật SQL \V{delta} điểm Precision@50, khoảng tin cậy 95\% [\V{delta-lo}; +\V{delta-hi}] (mục \ref{sec:results}). Ba câu còn lại của slide 28 (có thước đo, đủ dữ liệu, sai số chấp nhận được) trả lời được ``có''\\
+Dự đoán từ dữ liệu quá khứ & Có & Nhật ký cập nhật phiếu đã lưu giờ mở, giờ giải quyết\\
+Quy luật đổi theo thời gian & Có & Tỉ lệ trễ 45,2\% $\rightarrow$ 26,4\% $\rightarrow$ 24,5\% trong ba tháng\Do{}\\
+Khối lượng khó làm tay & Vừa phải & Trung vị 160 phiếu để chọn mỗi ngày làm việc (trước khi cắt 50)\Do{}, sức xem 50\Gd{}\\
+Đủ dữ liệu có nhãn & Có & Nhãn tự sinh từ giờ hệ thống cho 23.781 phiếu, không cần người gán\Do{}\\
+Sai thì chấp nhận và sửa được & Có & Báo nhầm tốn một lượt xem; bỏ sót thì phiếu vẫn trong hàng chờ như nay\\
+Có thước đo thành công rõ & Có & Tỉ lệ trễ, Precision@50 (mục \ref{sec:goals})\\
+\bottomrule
+\end{longtable}}
+
+\begin{table}[!htbp]
+\caption{Bảy trường hợp nên tránh ML (slide 27) và bài này}\label{tab:notml}
+\small
+\begin{tabularx}{\linewidth}{L{5.0cm} L{2.0cm} Y}
+\toprule
+\hdr{Trường hợp} & \hdr{Rơi vào?} & \hdr{Vì sao}\\
+\midrule
+Luật đơn giản đã giải tốt bài toán & \textbf{Chưa loại được} & Luật SQL đạt \V{R2-p}\%, LightGBM \V{R4-p}\%. Slide 28: câu ``quá phức tạp với luật đơn giản?'' mà chưa trả lời ``có'' thì dùng giải pháp đơn giản. Vì vậy bản đầu là luật SQL\\
+Thiếu dữ liệu hoặc dữ liệu kém & Một phần & Đủ nhãn, nhưng có lỗi chất lượng (DR-02) và chỉ ba tháng dùng được\\
+Bắt buộc giải thích được theo quy định & Không & Chỉ gợi ý nội bộ; nghĩa vụ giải thích nguyên tắc thuật toán (DR-03) đáp ứng được bằng ba yếu tố\\
+Sai gây hậu quả thảm khốc & Không & Báo nhầm tốn một lượt xem; bỏ sót thì phiếu trễ như hiện nay\\
+Bài toán đã rõ, có lời giải sẵn & Không & Không có công thức cho biết trước phiếu nào sẽ trễ\\
+Chi phí hệ ML lớn hơn giá trị & \textbf{Chưa biết} & Phần học máy thêm vào luật chưa chứng minh được giá trị; $C_{\text{trễ}}$ và tỉ lệ cứu chưa đo\\
+Thiếu người bảo trì & Rủi ro & 2 người bán thời gian\Gd{}, nên giữ thiết kế nhỏ\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Bài này đứng ở đâu.} Dự đoán từ dữ liệu quá khứ thì đáng làm; mô hình học máy thì chưa đáng đưa vào phục vụ. LightGBM vẫn được huấn luyện và chạy ngầm vì trên cả tập kiểm nó xếp tốt hơn luật (PR-AUC \V{R4-prauc} so với \V{R2-prauc}, chỉ mô tả), câu ``có cần học máy không'' phải trả lời bằng dữ liệu các tháng sau, và chi phí thêm là một việc chạy hằng tuần trên máy đã có. \textbf{Bỏ khi} hai lần xét cổng liền nhau (12 tháng) không qua: dừng huấn luyện LightGBM và Logistic Regression, chỉ mở lại khi có đầu vào mới, ví dụ nội dung chữ của phiếu (mục \ref{sec:lui}).
+
+\textbf{Vì sao không chỉ viết luật.} Luật hiện tại chỉ biết ưu tiên và tuổi phiếu nên phát hiện muộn (mục 1.3). Luật tra bảng ``tỉ lệ trễ quá khứ theo nhóm và loại con'' (một câu SQL) thì thưa: trong 1.039 cặp ở tháng 3--4, 91,1\% có dưới 20 phiếu, và 38,1\% phiếu tháng 5 rơi vào cặp thưa\Do{}.
+
+Mặt khác, riêng nhóm xử lý đã phân hoá mạnh (tỉ lệ trễ từ 29,8\% tới 97,4\% giữa các nhóm có từ 100 phiếu)\Do{}: dữ liệu biết được tại $t_0$ có tín hiệu, nhưng vì vậy \textbf{một luật đơn giản theo nhóm có thể đã đủ tốt}.
+
+\textbf{Phép thử.} ``ML cần thiết'' là giả thuyết có phép thử: LightGBM phải hơn luật SQL ít nhất 5 điểm Precision@50\Gd{} trên dữ liệu tương lai, nếu không thì triển khai luật SQL trên cùng kiến trúc. \textbf{Kết quả}: mức 5 điểm không đạt trên tháng 5 (chênh \V{delta} điểm, mục \ref{sec:results}), nên bản đầu dùng luật SQL và ML còn phải tự chứng minh (khi luật đã chạy thì đo trên nhóm đối chứng, mục \ref{sec:lui}).
+
+ML cũng không đáng dùng nếu số phiếu tới mốc mỗi ngày xuống dưới sức xem, nếu không ai có quyền can thiệp, hoặc đội không nuôi nổi hệ thống. Một tín hiệu đơn lẻ chưa chắc có ích: số lần gán lại tại $t_0$ gần như không phân biệt (58,1\%; 51,6\%; 54,9\% trễ với 0, 1, $\ge$2 lần)\Do{}.
+
+\subsection{Stakeholder Identification -- Các bên liên quan}
+\begin{table}[H]
+\caption{Các bên liên quan}\label{tab:stake}
+\small
+\begin{tabularx}{\linewidth}{L{3.6cm} Y Y L{2.1cm}}
+\toprule
+\hdr{Bên} & \hdr{Muốn} & \hdr{Lo} & \hdr{Dẫn tới}\\
+\midrule
+S1 Điều phối viên (người dùng chính) & Danh sách ngắn, đúng, có lý do & Báo động giả làm mất niềm tin & FR-04, MG1\\
+S2 Trưởng nhóm dịch vụ, chủ SLA (chủ nghiệp vụ) & Giảm tỉ lệ trễ, đo được & Bỏ sót; tốn tiền mà không thấy lợi & BG1, NF-03\\
+S3 Kỹ sư xử lý & Ít bị ngắt việc & Bị theo dõi, bị chấm điểm bằng mô hình & DR-03, FR-04\\
+S4 Người báo sự cố (không dùng hệ thống) & Được xử lý nhanh, công bằng giữa địa điểm & Phiếu ``ít nguy cơ'' bị bỏ quên & BG2, NF-05\\
+S5 Đội ML/DevOps (2 người bán thời gian\Gd{}) & Đơn giản, quay lui được & Mô hình hỏng âm thầm, bị gọi ban đêm & NF-03, NF-04\\
+S6 Phụ trách bảo mật, dữ liệu cá nhân & Thu ít, giữ ngắn, có vết & Lộ mã người dùng, vi phạm luật & DR-03, FR-05\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Ba chỗ lợi ích va nhau:}
+\begin{enumerate}
+\item S2 muốn bắt hết phiếu trễ, S1 chỉ xem được 50 phiếu: recall 90\% là bất khả thi về số học (mục \ref{sec:goals}).
+\item Đưa mã người xử lý vào mô hình có thể chính xác hơn, nhưng S3 và S6 phản đối (đánh đổi 5).
+\item Ưu tiên phiếu nguy cơ cao làm phiếu khác chờ thêm: cần chỉ số chặn cho S4.
+\end{enumerate}
+Thu thập yêu cầu khi triển khai thật (slide 11 Buổi 2 \cite{l2}): phỏng vấn S1, S2; quan sát một ca trực của S1; khảo sát dữ liệu (đã làm một phần ở đây).
+
+% =======================================================
+\Needspace{16\baselineskip}
+\section{Requirements analysis -- Phân tích yêu cầu}
+% =======================================================
+\subsection{Yêu cầu, giả định và đặc tả (REQ = ASM $\wedge$ SPEC)}
+Theo Buổi 2 \cite{l2}, yêu cầu ngoài đời thật chỉ đạt khi cả giả định về môi trường lẫn đặc tả phần mềm đều đúng.
+
+\begin{table}[H]
+\caption{Yêu cầu, giả định và đặc tả}\label{tab:asm}
+\small
+\begin{tabularx}{\linewidth}{L{3.3cm} Y L{3.6cm} L{3.6cm}}
+\toprule
+\hdr{REQ (ngoài đời)} & \hdr{ASM (giả định)} & \hdr{SPEC (phần mềm)} & \hdr{Nếu giả định sai}\\
+\midrule
+Cứu được phiếu sắp trễ & Can thiệp trước 72 giờ làm đổi kết quả & Chấm tại $t_0$, xếp hạng & Mô hình đúng mà tỉ lệ trễ không giảm; đo bằng nhóm đối chứng\\
+Danh sách được dùng & Điều phối viên xem được 50 phiếu/ngày & Cắt top 50, kèm 3 lý do & Đổi $K$, tính lại mục tiêu\\
+Điểm dựa trên thông tin đúng & ITSM ghi mỗi lần cập nhật kèm giờ & Đặc trưng chỉ dùng sự kiện $\le t_0$ & Rò rỉ hoặc thiếu; kiểm bằng phép phát lại\\
+Dữ liệu cũ còn đại diện & Quy trình không đổi đột ngột & Theo dõi trôi; làm mới bảng tỉ lệ, huấn luyện lại & Lùi một bậc: LightGBM, luật SQL, thứ tự cũ (mục \ref{sec:lui})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Ràng buộc đã làm đổi thiết kế.} \emph{Người}: 2 kỹ sư bán thời gian\Gd{} nên không dùng Kafka, Kubernetes, feature store riêng. \emph{Tiền}: hạ tầng khoảng 231 USD/tháng theo giá công khai \cite{azprice}. \emph{Hạ tầng}: không truy cập được cơ sở dữ liệu của ITSM\Gd{}, chỉ có API và webhook. \emph{Luật}: Luật Bảo vệ dữ liệu cá nhân \cite{law91} đòi xử lý đúng mục đích, trong phạm vi cần thiết, nên mã cá nhân bị loại khỏi mô hình.
+
+\Needspace{14\baselineskip}
+\subsection{Functional Requirements -- Yêu cầu chức năng}
+{\small
+\begin{longtable}{l L{7.3cm} L{5.0cm} l}
+\caption{Yêu cầu chức năng}\label{tab:fr}\\
+\toprule
+\hdr{Mã} & \hdr{Hệ thống phải} & \hdr{Kiểm đạt khi} & \hdr{Cho}\\
+\midrule
+\endfirsthead
+\caption[]{Yêu cầu chức năng (tiếp)}\\
+\toprule
+\hdr{Mã} & \hdr{Hệ thống phải} & \hdr{Kiểm đạt khi} & \hdr{Cho}\\
+\midrule
+\endhead
+FR-01 & \textbf{Dự đoán} xác suất $P(\text{trễ})$ cho phiếu mức 3--4 còn mở tại $t_0$, khớp thực tế ở mức ECE $\le$ 0,08 (MG3): luật SQL lấy tỉ lệ trễ quan sát, mô hình qua hiệu chỉnh Platt. \textbf{Quyết định} (xem, gọi nhóm, đổi người) thuộc điều phối viên. \emph{Danh sách của một ngày làm việc gồm tối đa 50 phiếu có xác suất trễ cao nhất trong số phiếu tới mốc 4 giờ từ 19:00 ngày làm việc liền trước tới 19:00 ngày đó; phiếu tới mốc ban đêm hay cuối tuần vào danh sách của ngày làm việc kế tiếp} & 100\% phiếu đủ điều kiện có điểm hoặc có mã lý do không chấm; ECE đạt MG3 & S1, S2\\
+FR-02 & Nhận và trả đúng hợp đồng vào/ra ở dưới & Kiểm lược đồ tự động; dữ liệu sai bị từ chối kèm lý do & S5\\
+FR-03 & Tích hợp ITSM: nhận sự kiện qua webhook (ITSM tự gọi sang khi phiếu đổi), kéo bù qua API REST mỗi 5 phút, ghi 3 trường (điểm, hạng, lý do); đăng nhập và phân quyền theo ITSM; cảnh báo vận hành qua thư/chat & Kiểm thử hợp đồng với bản sandbox (môi trường thử)\Gd{} của ITSM & S1, S5\\
+FR-04 & Điều phối viên mở danh sách đầu ca (7:00 đã có trung vị 51 phiếu để chọn, trước khi cắt 50\Do{}) rồi khoảng mỗi giờ một lần\Gd{}, thấy xếp hạng, mức nguy cơ, 3 yếu tố; bấm ``đã xử lý'', ``gợi ý vô ích'', ``bỏ qua + lý do''; ẩn điểm được. Kỹ sư chỉ thấy điểm của phiếu, không có điểm về người. Trưởng nhóm xem báo cáo tuần theo nhóm & Mỗi nút ghi vào nhật ký phản hồi; tắt tính năng bằng một cờ & S1--S3\\
+FR-05 & Ghi lại mỗi dự đoán (cả của hệ chạy ngầm): đầu vào, điểm, phiên bản mô hình hoặc bảng tỉ lệ, giờ, cờ đối chứng & Dựng lại được một dự đoán bất kỳ trong 24 tháng & S2, S6\\
+\bottomrule
+\end{longtable}}
+
+\textbf{Input/Output specifications.} Yêu cầu chỉ mang mã phiếu và giờ (ITSM gọi khi người dùng làm mới, kiểm thử phát lại cũng gọi); dịch vụ tự đọc từ lịch sử đúng 14 đầu vào dưới đây, chỉ lấy giá trị \emph{đã biết tại $t_0$}:
+
+\begin{table}[H]
+\caption{Đầu vào của dịch vụ chấm điểm (14 trường)}\label{tab:io}
+\small
+\begin{tabularx}{\linewidth}{L{5.6cm} L{4.6cm} Y}
+\toprule
+\hdr{Trường vào} & \hdr{Kiểu, miền hợp lệ} & \hdr{Xử lý khi thiếu/sai}\\
+\midrule
+\code{priority}; \code{impact}, \code{urgency} & \{3,4\}; \{1,2,3\} & Sai miền: từ chối\\
+\code{category}, \code{subcategory}, \code{location} & mã chuỗi & Thiếu, mã lạ, mã dưới 20 phiếu ở tập học: \code{UNKNOWN}\\
+\code{assignment\_group} (nhóm tại $t_0$) & mã chuỗi & \code{UNKNOWN}, gắn cờ cảnh báo\\
+\code{u\_symptom} (triệu chứng), \code{contact\_type} & mã chuỗi & \code{UNKNOWN}\\
+\code{reassignment\_count}, \code{sys\_mod\_count} & số nguyên $\ge$ 0 & Âm: từ chối\\
+giờ mở, thứ trong tuần; số phiếu nhóm đang giữ & 0--23; 0--6; $\ge$ 0 (tính từ lịch sử) & Tính lại từ lịch sử\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Đầu ra}: \code{p\_late} $\in [0,1]$; \code{rank} $\ge 1$; \code{band} (cao: nằm trong 50 phiếu của danh sách; vừa: $p \ge 0{,}5$; thấp: còn lại\Gd{}); tối đa 3 \code{factors} (luật SQL: nhóm, loại con, tỉ lệ trễ của cặp; LightGBM: đóng góp đặc trưng, có sẵn \code{pred\_contrib} \cite{lgbm}); \code{model\_version} (bảng tỉ lệ hoặc mô hình), \code{scored\_at}, \code{data\_warnings}. Ví dụ với luật SQL\Gd{}:
+
+{\footnotesize
+\begin{verbatim}
+POST /v1/score   {"incident_id": "INC0012345", "as_of": "2026-03-02T13:00:00+07:00"}
+200  {"p_late": 0.78, "rank": 4, "band": "cao", "model_version": "bang-2026-02-28",
+      "factors": ["nhom=Group 70", "loai_con=Subcategory 174", "ti_le_tre_cua_cap=0.78"],
+      "data_warnings": [], "scored_at": "2026-03-02T13:01:10+07:00"}
+\end{verbatim}
+}
+Lỗi: 404 không có phiếu; 409 không đủ điều kiện (đã giải quyết, mức 1--2, chưa đủ 4 giờ); 422 trường sai.
+
+\subsection{Non-Functional Requirements -- Yêu cầu phi chức năng}
+{\small
+\begin{longtable}{L{2.5cm} L{9.0cm} L{3.8cm}}
+\caption{Yêu cầu phi chức năng}\label{tab:nfr}\\
+\toprule
+\hdr{Mã} & \hdr{Chỉ tiêu}\Gd{} & \hdr{Lý do}\\
+\midrule
+\endfirsthead
+\caption[]{Yêu cầu phi chức năng (tiếp)}\\
+\toprule
+\hdr{Mã} & \hdr{Chỉ tiêu}\Gd{} & \hdr{Lý do}\\
+\midrule
+\endhead
+NF-01 Performance & \emph{Latency} (thời gian xử lý ở máy chủ): \code{/v1/score} p95 $\le$ 300 ms (95\% yêu cầu nhanh hơn mức này). Ngân sách 300 ms: đọc lịch sử 80, đặc trưng 50, chấm và giải thích 50, luật chặn và ghi nhật ký 50, dự phòng 70 ms.\newline \emph{Response time} (thời gian người dùng chờ): mở danh sách p95 $\le$ 2 giây; điểm xuất hiện trên phiếu $\le$ 10 phút sau $t_0$ (p95).\newline \emph{Throughput} (số việc mỗi giây): nạp $\ge$ 10 sự kiện/giây, chấm $\ge$ 10 phiếu/giây & Còn 68 giờ sau $t_0$, 10 phút không đáng kể; màn hình phải nhanh để S1 chịu dùng\\
+NF-02 Scalability & Tải đo được, giờ làm việc tháng 3--5\Do{}: trung vị 145 sự kiện/giờ; phút bận nhất 420 sự kiện (7,0/giây, một đợt đóng phiếu hàng loạt); tối đa 90 phiếu tới $t_0$ trong một giờ, lô chấm 5 phút lớn nhất 12 phiếu.\newline Nạp chỉ dư 1,4 lần ở phút đỉnh (hàng đợi đó xử lý xong sau 42 giây); chấm dư nhiều.\newline Chỗ nghẽn đầu tiên dự kiến là truy vấn lịch sử, nên tăng tải theo thứ tự: chỉ mục \code{(incident\_id, updated\_at)}, chia bảng theo tháng \cite{pgpart}, tăng cỡ máy CSDL, sau đó mới thêm bản sao dịch vụ chấm. Mở rộng khi p95 $>$ 210 ms (70\% ngân sách) & Tải nhỏ, không cần hạ tầng phân tán\\
+NF-03 Reliability & Sẵn sàng 99,5\% giờ làm việc (T2--T6, 07--19h, khung chứa 86,7\% phiếu mở\Do{}), tức tối đa 79 phút ngừng/tháng; phục hồi một sự cố $\le$ 60 phút.\newline Mất dữ liệu $\le$ 15 phút: ngoài bản nền hằng ngày, CSDL lưu liên tục nhật ký ghi trước (WAL) sang máy thứ hai, đặt \code{archive\_timeout} 5 phút vì đoạn nhật ký thường chỉ được chuyển khi đầy \cite{pgpitr}; làm vậy vì kéo bù từ ITSM chỉ lấy lại được trạng thái hiện tại.\newline Ba kiểu hỏng phải chịu được: mô hình, dữ liệu, hạ tầng (FMEA dưới).\newline \textbf{Graceful degradation} (xuống cấp êm): C7 mất nhịp 15 phút, hoặc không có sự kiện nạp 30 phút trong giờ làm (khi bình thường chỉ 0,5\% số phút\Do{}), thì phần giám sát ở máy thứ hai chuyển danh sách về thứ tự cũ và hiện nhãn ``không có gợi ý''; gợi ý trở lại khi C7 chạy đủ 3 nhịp liền và đã kéo bù & ML hỏng không được làm service desk ngừng\\
+NF-04 Maintainability & Mỗi tuần dựng lại bảng tỉ lệ của luật SQL và huấn luyện hai mô hình chạy ngầm; bảng mới phải qua phép kiểm làm mới, mô hình chỉ thay luật khi qua cổng (mục \ref{sec:lui}).\newline Làm sớm khi có độ trôi (dữ liệu chạy lệch dần so với dữ liệu học): PSI (chỉ số đo độ lệch phân phối) của một đặc trưng $>$ 0,2, nhóm/loại mới chiếm $>$ 5\%, hoặc Precision@31\% trừ tỉ lệ trễ trên đối chứng dưới 5 điểm.\newline ECE không dùng để đổi cách xếp: ECE đối chứng gộp 6 tháng $>$ 0,08 thì hiệu chỉnh lại.\newline Vá phụ thuộc hằng tháng. Theo dõi và người nhận ở mục \ref{sec:pipeline} & Dữ liệu tháng 3 khác hẳn tháng 4--5\Do{}\\
+NF-05 Thuộc tính riêng của ML \cite{l2} & \emph{Công bằng}: địa điểm có $\ge$ 100 phiếu kiểm không được có recall@50 gộp cả tháng dưới một nửa recall@50 gộp chung (trên nhóm đối chứng: recall@31\%, gộp 6 tháng).\newline \emph{Giải thích}: 3 yếu tố cho mỗi điểm.\newline \emph{Tái lập}: mỗi mô hình gắn mã commit, mã băm ảnh chụp dữ liệu.\newline \emph{Bền vững}: giá trị lạ không làm hỏng dịch vụ & S3, S4, S6\\
+\bottomrule
+\end{longtable}}
+
+\textbf{Kiểu sai cần lường trước} (slide 23--25 Buổi 2 \cite{l2}):
+\begin{itemize}
+\item \emph{Ngẫu nhiên}: ở precision 75\%, mỗi ngày khoảng 12,5 báo nhầm trong 50, tốn khoảng 62 phút xem\Gd{}.
+\item \emph{Tập trung}: một địa điểm hay nhóm bị đoán kém (tỉ lệ trễ của 10 địa điểm đông nhất đã trải từ 39,2\% tới 65,2\%\Do{}).
+\item \emph{Hệ thống}: quy trình đổi, như tháng 3.
+\item \emph{Khó đoán}: mã lạ, dữ liệu lỗi.
+\end{itemize}
+\textbf{Đối sách}: luật chặn (chỉ chấm phiếu đủ điều kiện; điểm không bao giờ hạ mức ưu tiên; phiếu ``nguy cơ thấp'' vẫn chịu chuông SLA cũ), phương án dự phòng, người duyệt, chạy tạm mức thấp, hoàn tác (ẩn điểm, xoá trường), công tắc tắt hẳn (bài học Knight Capital, Buổi 1 \cite{l1}).
+
+\Needspace{12\baselineskip}
+\textbf{FMEA} (Failure Mode and Effects Analysis, slide 30 \cite{l2}); S mức nặng, L khả năng xảy ra, D độ khó phát hiện, thang 1--10 do tôi chấm\Gd{}; RPN = S$\times$L$\times$D:
+
+{\small
+\begin{longtable}{L{2.2cm} L{4.8cm} c c c c L{4.7cm}}
+\caption{FMEA của các kiểu hỏng}\label{tab:fmea}\\
+\toprule
+\hdr{Thành phần} & \hdr{Kiểu hỏng $\rightarrow$ hậu quả} & S & L & D & RPN & \hdr{Giảm thiểu}\\
+\midrule
+\endfirsthead
+\caption[]{FMEA của các kiểu hỏng (tiếp)}\\
+\toprule
+\hdr{Thành phần} & \hdr{Kiểu hỏng $\rightarrow$ hậu quả} & S & L & D & RPN & \hdr{Giảm thiểu}\\
+\midrule
+\endhead
+Vòng phản hồi & Phiếu được cứu bị học thành ``không trễ'' & 7 & 7 & 7 & 343 & Nhóm đối chứng; cờ đã can thiệp\\
+Đặc trưng & Lọt giá trị tương lai $\rightarrow$ offline đẹp, online kém & 8 & 4 & 7 & 224 & Danh sách trường cho phép; phép phát lại\\
+Bảng tỉ lệ, mô hình & Trôi dữ liệu, quy trình đổi $\rightarrow$ xếp hạng kém, xác suất lệch & 6 & 6 & 5 & 180 & PSI; làm mới hằng tuần; đo trên đối chứng; lùi một bậc\\
+Mô hình & Sai tập trung ở một địa điểm & 6 & 4 & 6 & 144 & Số đo theo lát cắt\\
+Bảng tỉ lệ & Bảng mới dựng từ dữ liệu lỗi $\rightarrow$ xếp hạng kém & 6 & 3 & 4 & 72 & Phép kiểm làm mới; người duyệt\\
+Con người & Mệt vì báo động $\rightarrow$ bỏ qua danh sách & 7 & 5 & 4 & 140 & Sàn precision; nút phản hồi\\
+Nạp & Mất webhook $\rightarrow$ đặc trưng cũ & 5 & 5 & 4 & 100 & Kéo bù; cảnh báo độ tươi\\
+Nguồn & Thiếu \code{assignment\_group} tăng vọt & 5 & 5 & 3 & 75 & Luật chất lượng DR-02\\
+Phục vụ & Dịch vụ chấm chết & 4 & 3 & 2 & 24 & Máy thứ hai chuyển về thứ tự cũ; tự khởi động lại\\
+\bottomrule
+\end{longtable}}
+
+\subsection{Data Requirements -- Yêu cầu dữ liệu}
+\textbf{DR-01 Data sources.}
+
+\begin{table}[H]
+\caption{Nguồn dữ liệu}\label{tab:src}
+\small
+\begin{tabularx}{\linewidth}{L{3.7cm} L{1.9cm} Y L{4.3cm}}
+\toprule
+\hdr{Nguồn} & \hdr{Loại} & \hdr{Thu thập, chủ sở hữu} & \hdr{Nhãn và độ trễ nhãn}\\
+\midrule
+Nhật ký cập nhật phiếu của ITSM & Giả định (triển khai) & Webhook + kéo bù; chủ: bộ phận dịch vụ & Còn mở ở 72 giờ: trễ. ``Đúng hạn'': tạm ở 72 giờ, chốt khi phiếu đóng\\
+UCI 498, xuất từ vết kiểm tra ServiceNow của một công ty CNTT, CC BY 4.0 \cite{uci} & Có thật (thiết kế, thử) & 141.712 sự kiện, 24.918 sự cố, 36 cột; đã ẩn danh & \code{resolved\_at} $-$ \code{opened\_at} $>$ 72 giờ; thiếu \code{resolved\_at}: đúng hạn\\
+Lịch làm việc, danh mục địa điểm, nhóm & Giả định & Nhập từ ITSM, cập nhật hằng tuần & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{DR-02 Data quality.} Vấn đề đo được trên dữ liệu mẫu và luật xử lý (ngưỡng\Gd{}) ở Bảng~\ref{tab:dq}.
+
+\begin{table}[!htbp]
+\caption{Vấn đề chất lượng dữ liệu và luật xử lý}\label{tab:dq}
+\small
+\begin{tabularx}{\linewidth}{Y Y}
+\toprule
+\hdr{Đo được}\Do{} & \hdr{Luật}\\
+\midrule
+\code{resolved\_at} đã có ở dòng đầu của 93,5\% phiếu, \code{closed\_at} 100\%: bản xuất chứa tương lai & Chỉ dùng danh sách trường cho phép; không bao giờ đưa hai cột này, \code{closed\_code}, \code{resolved\_by} vào đặc trưng\\
+6,5\% phiếu thiếu \code{resolved\_at}; 1.534 trong 1.537 đã ở trạng thái Resolved ngay lúc mở & Tính là đúng hạn; báo cáo tỉ lệ thiếu hằng tuần, $>$ 10\% thì dừng huấn luyện\\
+Thiếu nhóm tại $t_0$: 18,4\% (tháng 3), 9,5\% (4), 1,3\% (5) & $>$ 15\% trong một ngày: cảnh báo; các phiếu thiếu nhóm của ngày đó không vào danh sách gợi ý mà xếp theo thứ tự cũ\\
+\code{cmdb\_ci} (mã thiết bị) thiếu 99,7\%; kênh điện thoại 99,1\% sự kiện & Bỏ \code{cmdb\_ci}; không kỳ vọng ở \code{contact\_type}\\
+0 dòng trùng hoàn toàn; 0 phiếu giải quyết trước khi mở & Vẫn khử trùng theo (mã phiếu, số lần sửa); giờ âm bị cách ly\\
+Lượng phiếu cuối tuần thấp hơn hẳn ngày làm việc & Sai lược đồ: dừng nạp bảng đặc trưng. Ngày làm việc có lượng phiếu lệch $>$ 50\% so trung vị cùng thứ của 4 tuần trước: chỉ cảnh báo S5 (trên dữ liệu mẫu kêu 4/43 ngày\Do{})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Lệch nhóm: tỉ lệ trễ khác nhau theo địa điểm và nhóm, nên mọi đánh giá phải tách theo lát cắt (NF-05).
+
+\textbf{Kết quả gần tuyệt đối phải được kiểm rò rỉ} (hai bài dưới đây được chạy lại ở mục~\ref{sec:results}). Hai bài công bố năm 2025 dùng chính bộ UCI 498 báo kết quả gần tuyệt đối. Bài \cite{fatimah} đặt nhãn ``đạt SLA'' khi \code{closed\_at} $-$ \code{resolved\_at} $\le 0$, giữ \code{close\_code} (mã cách giải quyết) làm đầu vào và báo accuracy 99,98\%; tác giả cho biết đã loại thuộc tính gây rò rỉ và coi con số này không phải dấu hiệu bất thường. 
+
+Bài \cite{catur} dự đoán \code{closed\_at} $-$ \code{opened\_at} từ dòng đã đóng và báo $R^2 = 0{,}98$, với các đặc trưng quan trọng nhất gồm tháng cập nhật, tháng đóng và \code{made\_sla}.
+
+Nhận xét của tôi: mã cách giải quyết, tháng đóng và các giá trị cuối này chỉ có sau khi phiếu đã giải quyết hoặc đóng, nên không dùng được tại $t_0$.
+
+Một nghiên cứu trước đó trên cùng nhật ký dự đoán đạt hay trễ SLA (\code{made\_sla}) từ trạng thái cuối, có \code{closed\_code} \cite{swain}; thời điểm dự đoán khác nên bài không so số.
+
+Ở bài toán khác (dự đoán kết quả build phần mềm), Mishra và cộng sự báo accuracy giảm từ 97,8\% xuống 82,73\% khi bỏ đặc trưng rò rỉ trên TravisTorrent (Bảng 5 của bài), nhưng chỉ giảm 0,48 điểm trên GHALogs (83,77\% $\rightarrow$ 83,30\%, tóm tắt của bài) \cite{mishra}: rò rỉ không phải lúc nào cũng làm điểm tăng nhiều.
+
+Một bài về dự đoán vi phạm SLA ở trung tâm hỗ trợ (theo tóm tắt) báo rằng sau khi bỏ rò rỉ không mô hình nào hơn một bảng tra tỉ lệ vi phạm \cite{saputra}. Vì vậy cổng duyệt bắt mô hình thắng luật SQL, và chặn mọi kết quả đẹp bất thường (Precision@50 $>$ 95\%\Gd{}) để soát rò rỉ.
+
+\textbf{DR-03 Privacy.} Theo Luật 91/2025/QH15 \cite{law91} (hiệu lực 01/01/2026), dữ liệu cá nhân là thông tin xác định hoặc giúp xác định một người cụ thể (Điều 2); phải xử lý đúng mục đích và lưu trong thời gian phù hợp (Điều 3); trong hệ thống AI phải giới hạn ở phạm vi cần thiết và phân loại rủi ro (Điều 30). Nghị định 356/2025/NĐ-CP \cite{nd356} (Điều 10) yêu cầu thêm: bảo vệ kết quả suy luận có thể chỉ ra một người; thông báo cho chủ thể về xử lý tự động, giải thích nguyên tắc thuật toán và cho lựa chọn không tham gia; đánh giá tuân thủ hằng năm.
+
+\begin{table}[H]
+\caption{Trường định danh người và biện pháp}\label{tab:pii}
+\small
+\begin{tabularx}{\linewidth}{L{6.2cm} Y}
+\toprule
+\hdr{Trường nhạy cảm (định danh người)} & \hdr{Biện pháp}\Gd{}\\
+\midrule
+\code{caller\_id}, \code{opened\_by}, \code{sys\_created\_by}, \code{sys\_updated\_by}, \code{resolved\_by} & Không vào mô hình; nếu cần lưu thì khử nhận dạng bằng HMAC (mã băm có khoá bí mật); vẫn coi là dữ liệu cá nhân\\
+\code{assigned\_to} & Không vào mô hình, không hiện điểm theo người; khử nhận dạng trong lịch sử\\
+\code{location} (mã địa điểm, không phải định vị GPS) & Giữ ở mức chi nhánh; không hiển thị cùng người báo\\
+Nội dung chữ của phiếu & Không nạp\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Biện pháp thêm}:
+\begin{itemize}
+\item Mã hoá khi truyền và khi lưu; phân quyền theo vai.
+\item Xoá bản ghi sau 24 tháng\Gd{} bằng job chạy dưới vai quản trị riêng (bỏ phân vùng tháng cũ; vai ứng dụng không có quyền xoá).
+\item Người báo được thông báo và có thể yêu cầu không chấm điểm (phiếu đó xếp theo thứ tự cũ); người lao động được biết biện pháp công nghệ thu dữ liệu của mình (Điều 25 \cite{law91}).
+\end{itemize}
+\textbf{Việc của bộ phận pháp chế}: xác định cơ sở xử lý (đồng ý hay thực hiện thoả thuận, Điều 11 và 19); lập hồ sơ đánh giá tác động (Điều 21, có ngoại lệ cho một số doanh nghiệp nhỏ ở Điều 38); xác định nhật ký thao tác ITSM có thuộc dữ liệu nhạy cảm theo Điều 4 của Nghị định hay không.
+
+\textbf{DR-04 Data volume.} Trung bình 7.927 phiếu và 44.499 sự kiện mỗi tháng\Do{}, khoảng 534 nghìn sự kiện/năm; nạp ban đầu ba tháng lịch sử cỡ 133 nghìn sự kiện\Do{}.
+
+CSV gốc 326 byte/sự kiện nên thô khoảng 174 MB/năm, nhân 5 cho chỉ mục và lịch sử CSDL\Gd{} là 0,87 GB/năm (1,7 GB cho 24 tháng). Nhật ký dự đoán khoảng 4.305 bản ghi/tháng, cỡ 101 MB/năm ở 2 KB/bản\Gd{}. Một máy PostgreSQL là đủ.
+
+% =======================================================
+\section{Goals and metrics -- Mục tiêu và thước đo}
+\label{sec:goals}
+% =======================================================
+\subsection{Goal hierarchy -- Thứ bậc mục tiêu}
+Đề yêu cầu ba cấp (business, system, model). Buổi 2 dạy bốn cấp theo Hulten \cite{l2}; tôi đặt bốn cấp đó vào ba cấp của đề: \emph{Business} = Organizational objective (BG) + Leading indicators (LI); \emph{System} = User outcomes + chất lượng vận hành (SG); \emph{Model} = Model properties (MG). Mỗi mũi tên đọc là ``phục vụ''.
+
+\begin{figure}[H]
+\centering
+\input{fig_goals.tex}
+\caption{Cây mục tiêu. Mọi ngưỡng là giả định. Nét đứt: LI2 có thể làm hại BG2 (dồn sức vào phiếu trong danh sách), nên BG2 là chỉ số chặn.}
+\end{figure}
+
+\subsection{Business, System, Model goals và lý do chọn thước đo}
+{\small
+\begin{longtable}{L{3.8cm} L{5.6cm} L{2.6cm} L{2.9cm}}
+\caption{Mục tiêu, thước đo và ngưỡng}\label{tab:goals}\\
+\toprule
+\hdr{Mục tiêu, thước đo} & \hdr{Vì sao đo cái này} & \hdr{Hiện tại} & \hdr{Ngưỡng chấp nhận / đích}\Gd{}\\
+\midrule
+\endfirsthead
+\caption[]{Mục tiêu, thước đo và ngưỡng (tiếp)}\\
+\toprule
+\hdr{Mục tiêu, thước đo} & \hdr{Vì sao đo cái này} & \hdr{Hiện tại} & \hdr{Ngưỡng chấp nhận / đích}\Gd{}\\
+\midrule
+\endhead
+BG1 Tỉ lệ phiếu P3--P4 quá 72 giờ (theo tháng) & Là thiệt hại mà S2 và S4 cảm nhận; không bị ``làm đẹp'' bởi mô hình & 24,5\%\Do{} (tháng 5) & $<$ nhóm đối chứng / $\le$ 22\% sau 6 tháng\\
+BG2 Tỉ lệ trễ của phiếu không được ưu tiên & Chặn việc cứu nhóm này bằng cách bỏ nhóm khác & đo ở đối chứng & không tăng quá 1 điểm\\
+LI1 Tỉ lệ phiếu trong danh sách được xem cùng ngày & Báo sớm nhất việc hệ thống có được dùng không & chưa có; đạt được về số học: 84,8\% số phiếu để chọn (trước khi cắt 50) có mặt trước 17:00, 91,1\% trước 18:00\Do{} & $\ge$ 60\% / $\ge$ 80\%\\
+LI2 Tỉ lệ cứu được (phiếu đoán đúng được xử lý kịp) & Mắt xích nối mô hình với BG1 và là giả định rủi ro nhất & chưa biết & $\ge$ 22\% ở precision 75\%\\
+SG1 Độ tươi điểm (p95 sau $t_0$) & Điểm đến muộn thì mất thời gian can thiệp & chưa có & $\le$ 10 phút\\
+SG2 Sẵn sàng giờ làm việc & S1 bỏ công cụ hay chết & chưa có & $\ge$ 99,5\%\\
+SG3 Tỉ lệ bấm ``gợi ý vô ích'' & Kết quả người dùng: danh sách có giúp không, ngoài độ đúng & chưa có & $\le$ 35\% / $\le$ 25\%\\
+MG1 Precision@50: tỉ lệ trễ thật trong danh sách ngày (FR-01) & Đúng với sức xem 50 phiếu: đo thứ S1 nhận được & Offline: luật SQL \V{R2-p}\%, LightGBM \V{R4-p}\%; thứ tự cũ trên phiếu mới 54,8\%; ngẫu nhiên 56,9\%\Do{} & $\ge$ 65\% / $\ge$ 75\%, và $\ge$ luật SQL + 5 điểm\\
+MG2 Recall@50 so với trần; PR-AUC (chất lượng xếp hạng qua mọi ngưỡng) & Cho S2 thấy phần bỏ sót; PR-AUC so mô hình không phụ thuộc $K$ & Offline: SQL \V{R2-rec}\%, LightGBM \V{R4-rec}\%; trần 64,6\%\Do{} & Không đặt ngưỡng riêng, chỉ theo dõi: Precision@50 65\% ứng với 65,8\% trần recall, 75\% ứng với 75,9\% (gộp, tháng 5)\\
+MG3 ECE (xác suất lệch thực tế trung bình) & S1 đọc ``0,8'' là 8 trong 10 phiếu sẽ trễ, và mức nguy cơ hiện cho S1 dựa trên xác suất này & Offline: SQL \V{R2-ece}, LightGBM \V{R4-ece}\Do{} & $\le$ 0,08 / $\le$ 0,05\\
+\bottomrule
+\end{longtable}}
+
+\textbf{Vì sao không dùng accuracy}: trong tập phiếu còn mở sau 4 giờ, đoán ``tất cả đều trễ'' đã đúng 54,5\% ở tháng 5\Do{} mà vô dụng. F1 và ROC-AUC không biết sức xem 50 phiếu; khi hai lớp lệch nhau hơn (tỉ lệ trễ đang giảm), đường precision--recall cho thông tin hơn ROC \cite{saito}.
+
+\textbf{Giá của hai kiểu sai và ngưỡng} (slide 19--20 \cite{l2}). Báo nhầm tốn khoảng 5 phút xem\Gd{} và làm mòn niềm tin; bỏ sót thì phiếu trễ như hiện nay.
+
+Can thiệp đáng khi $p \cdot r \cdot C_{\text{trễ}} > C_{\text{xem}}$, tức $p^{*} = C_{\text{xem}} / (r \cdot C_{\text{trễ}})$ với $r$ là tỉ lệ cứu được. Với $C_{\text{xem}}$ = 5 phút $\times$ 8 USD/giờ = 0,667 USD, $C_{\text{trễ}}$ = 20 USD (tỉ số 30) và $r = 0{,}3$\Gd{}: $p^{*} = 0{,}11$. $p^{*}$ không tham gia lập danh sách; ràng buộc của danh sách là sức xem 50 phiếu.
+
+\subsection{Giá trị kinh doanh}
+\label{sec:value}
+Mỗi tháng cỡ tháng 5 có $N=7.308$ phiếu mức 3--4, $p_0=24{,}5\%$\Do{}; đích $p_1=22\%$:
+\[ V = \underbrace{N\,(p_0-p_1)}_{\approx 184 \text{ phiếu trễ tránh được}} \cdot C_{\text{trễ}} \;-\; \big[\underbrace{I}_{231{,}4\text{ USD}} + (\underbrace{H_{\text{xem}}}_{91{,}7\text{ giờ}} + \underbrace{H_{\text{vận hành}}}_{42\text{ giờ}}) \cdot w\big] \]
+$H_{\text{xem}}$, $H_{\text{vận hành}}$ (0,25 người toàn thời gian) và đơn giá giờ $w=8$ USD là giả định\Gd{}. 
+
+Khi đó chi phí khoảng 1.301 USD/tháng và hoà vốn khi $C_{\text{trễ}} \approx 7{,}1$ USD; nếu $C_{\text{trễ}}=20$ USD thì lãi khoảng 2.384 USD/tháng. S2 phải cấp $C_{\text{trễ}}$ thật. Công của chính việc can thiệp chưa được tính vì không có số; ngược lại, giờ xem 50 phiếu là việc hôm nay vẫn làm mà ở đây vẫn tính vào chi phí.
+
+\textbf{Mục tiêu có khả thi không?} 184 phiếu/tháng là 8,4 phiếu mỗi ngày làm việc. Ở precision 75\%, danh sách 50 có 37,5 phiếu đúng nên cần cứu 22\%; ở precision 65\% cần 26\%; ở mức của thứ tự cũ trên phiếu mới (54,8\%) cần 31\%; ở mức luật SQL đo được (\V{R2-p}\%) cần khoảng 24\%. Danh sách đúng hơn làm mục tiêu dễ hơn, nhưng không tự đạt được mục tiêu: chưa có bằng chứng nào về $r$.
+
+\subsection{Acceptable thresholds and baselines -- Mốc so sánh, ngưỡng và cách đo}
+\label{sec:baseline}
+\begin{table}[H]
+\caption{Mốc so sánh cho Precision@50}\label{tab:base}
+\small
+\begin{tabularx}{\linewidth}{Y L{3.0cm} L{8.0cm}}
+\toprule
+\hdr{Mốc} & \hdr{Precision@50, tháng 5} & \hdr{Vai trò}\\
+\midrule
+Chọn ngẫu nhiên 50 phiếu mỗi ngày & 56,9\%\Do{} & Sàn tuyệt đối\\
+Thứ tự hiện tại, áp trên phiếu mới tới mốc 4 giờ & 54,8\%\Do{} & Mốc cùng phạm vi với mô hình; không đo quy trình hiện tại\\
+Luật SQL: tỉ lệ trễ quá khứ theo nhóm và loại con (cặp dưới 20 phiếu lùi về nhóm, rồi tỉ lệ chung: 3,2\% phiếu tháng 5) & \V{R2-p}\%\Do{} & Đối thủ thật sự của ML\\
+Logistic Regression & \V{R3-p}\%\Do{} & Mô hình đơn giản nhất\\
+LightGBM (ứng viên) & \V{R4-p}\%\Do{} & Mô hình được xét qua cổng\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hai điều cần biết về các mốc này (danh sách ngày 02/5 bị cắt; định nghĩa danh sách được đổi trước khi huấn luyện) ở Phụ lục, mục C.
+
+\textbf{Cổng triển khai}, đạt đủ mọi điều\Gd{}:
+\begin{itemize}[nosep]
+\item Precision@50 $\ge$ 65\% (cao hơn rõ hai mốc không cần học; tỉ lệ cứu cần có khoảng 26\%);
+\item $\ge$ luật SQL + 5 điểm và $\ge$ Logistic Regression + 2 điểm;
+\item ECE $\le$ 0,08;
+\item NF-05: địa điểm có từ 100 phiếu kiểm không có recall@50 gộp cả tháng dưới một nửa recall@50 gộp chung;
+\item p95 trong ngân sách (đo khi có dịch vụ chạy, không đo được offline).
+\end{itemize}
+Precision@50 $>$ 95\% thì dừng để soát rò rỉ (DR-02). \textbf{Đã đo} (mục \ref{sec:results}): LightGBM đạt điều 1 (sàn 65\%), điều 4 (ECE) và điều 5 (NF-05), trượt điều 2 và 3 (so với hai mốc).
+
+\textbf{Cách đo}, ba bước (khi luật SQL đã chạy, cổng được tính lại trên nhóm đối chứng, mục \ref{sec:lui}):
+\begin{enumerate}[nosep]
+\item Offline (đã làm), chia theo thời gian, không trộn ngẫu nhiên: học [01/3, 14/4), validation [17/4, 28/4), kiểm [01/5, 01/6), cách nhau 72 giờ; 7.997 / 1.038 / 3.232 phiếu, trễ 62,1 / 57,4 / 54,5\%\Do{}.
+\item Chạy ngầm (\emph{shadow}) 2 tuần\Gd{}: luật SQL và hai mô hình chấm mọi phiếu, chưa hiện gợi ý; kiểm đường ống, đo p95.
+\item Thử A/B: hiện danh sách của luật SQL, chọn ngẫu nhiên theo mã phiếu 20\% làm \emph{đối chứng} (có chấm, không hiện); hai mô hình tiếp tục chạy ngầm. Để thấy chênh 24,5\% với 22\% (kiểm định hai phía $\alpha=0{,}05$, độ mạnh 80\%) cần 13.645 phiếu, khoảng 1,9 tháng; dự trù 3 tháng vì phiếu không hoàn toàn độc lập; sau đó giữ 10\%.
+\end{enumerate}
+
+\subsection{Kết quả thí nghiệm: chạy lại ba bài và đo mốc của bài này}
+\label{sec:results}
+Ba nhóm thí nghiệm chạy theo một kế hoạch khoá trước lần chạy đầu (đặc trưng, cách chia, ngưỡng, luật phán quyết không đổi sau khi thấy số): hai bài dùng UCI 498 \cite{fatimah,catur}, một bài dùng gói dữ liệu công bố kèm theo \cite{mishra}, và mốc của chính bài này. Mọi số là đo ngoại tuyến\Do{}; độ trễ chưa đo.
+
+\textbf{Chạy lại ba bài} (chi tiết ở Phụ lục, mục A). Theo dung sai khoá trước, hai bài Caturkusuma và Mishra (bài sau chạy từ gói công bố) ``tái lập được''; bài Fatimah ``tái lập gần đúng'' ở XGBoost, cây quyết định và hồi quy logistic, ``không tái lập được'' ở Random Forest (F1 của ta \V{f-RF-f1} cao hơn số in \V{f-RF-f1-pub} quá 0,15). Đổi cách chia hoặc bỏ cột chỉ có sau sự cố thì điểm giảm mạnh: XGBoost của bài Fatimah từ F1 \V{f-c0-f1} còn \V{f-b1-f1} khi chia theo sự cố; MAE của bài Caturkusuma từ \V{s-mae} lên \V{s-t2} giờ; accuracy của bài Mishra từ \V{m-a1-acc} còn \V{m-b2-acc} khi chia theo thời gian. Lần chạy của bài này không trượt phép kiểm rò rỉ L1, L4--L8, L11; trên dữ liệu Fatimah có một phép kiểm trượt chưa giải thích được.
+
+\textbf{Mô hình của bài này so với cổng.} Đầu vào là đúng 14 trường của FR-02 tại mốc 4 giờ; học, chọn trên tháng 3--4 và chấm tháng 5 đúng một lần cho mỗi cấu hình. Số theo từng mốc ở Bảng~\ref{tab:base}; khoảng tin cậy và recall ở Bảng~\ref{tab:ref} và Hình~\ref{fig:p50} (phụ lục).
+
+\input{res_tab_gate}
+
+LightGBM trượt phần offline của cổng: đạt ba điều, trượt hai. Chênh so với luật SQL là +\V{delta} điểm, khoảng tin cậy 95\% [\V{delta-lo}; +\V{delta-hi}]: \textbf{chưa chứng minh được LightGBM hơn luật SQL}, và mức +5 điểm nằm ngoài khoảng này. Trên cả 3.232 phiếu, PR-AUC lớp trễ là \V{R4-prauc} với LightGBM và \V{R2-prauc} với luật SQL (chỉ mô tả), nhưng trong các danh sách 50 phiếu số phiếu đúng là \V{R4-hits} và \V{R2-hits}.
+
+\Needspace{10\baselineskip}
+\begin{keybox}
+\textbf{Hệ quả cho thiết kế.} Bản phát hành đầu dùng \textbf{luật SQL}; LightGBM \textbf{chạy ngầm} (chấm và ghi nhật ký, không hiện). \textbf{Đổi quyết định khi} trên nhóm đối chứng gộp 6 tháng (điểm ghi tại $t_0$, không dùng lại tháng 5), LightGBM đạt đủ năm điều của cổng với ngưỡng giữ nguyên, Precision@31\% thay cho Precision@50 (gồm hơn luật SQL ít nhất 5 điểm và hơn hồi quy logistic ít nhất 2 điểm), và p95 đo được nằm trong ngân sách (mục \ref{sec:lui}). Luật SQL đạt sàn 65\% và có ECE \V{R2-ece} (chưa đạt đích 0,05); NF-05 và p95 \emph{chưa kiểm} cho luật SQL, phải kiểm trước khi phát hành.
+\end{keybox}
+
+\textbf{Giới hạn của phép đo}: một tháng kiểm trên một bộ dữ liệu năm 2016; chấm lúc chốt ngày nên lạc quan hơn khi dùng thật; chỉ xét phiếu mới tới mốc 4 giờ; danh sách 02/5 thiếu 60 phiếu; hiệu chỉnh Platt làm ECE của LightGBM trên tập kiểm xấu đi (\V{ece-before} lên \V{ece-after}), dù vẫn dưới 0,08; khoảng tin cậy lấy mẫu lại theo ngày rộng hơn khoảng theo sự cố (LightGBM [\V{R4-daylo}; \V{R4-dayhi}]\% so với [\V{R4-lo}; \V{R4-hi}]\%).
+
+% =======================================================
+\section{High-level architecture design -- Kiến trúc hệ thống}
+% =======================================================
+\subsection{Sơ đồ tổng thể}
+Lý do trung tâm của kiến trúc: phần mềm nghiệp vụ \emph{ghi đè} giá trị hiện tại, và bản xuất cho thấy giá trị cuối xuất hiện ngay dòng đầu (DR-02). Không có bảng lịch sử chỉ thêm thì không dựng lại được đúng đầu vào tại $t_0$, mọi đánh giá offline đều có thể bị rò rỉ \cite{kapoor}.
+
+
+
+Sáu thành phần của hệ thống ML ở Buổi 1 (slide 11 \cite{l1}) đều có chỗ: data pipeline (C2, C3), feature store (C4, chỉ là thư viện), training pipeline (C5), model registry (C6), serving (C7), monitoring (C9).
+
+\textbf{Bản phát hành đầu} (theo kết quả ở mục \ref{sec:results}): cùng sơ đồ, nhưng C7 chấm bằng luật SQL: xác suất của một phiếu là tỉ lệ trễ quá khứ của cặp nhóm--loại con, tra trong bảng tỉ lệ do C5 dựng mỗi tuần (mục \ref{sec:lui}). C5 vẫn huấn luyện LightGBM và Logistic Regression; C6 giữ chúng ở bí danh chạy ngầm; điểm của chúng chỉ ghi vào C8. Ba yếu tố giải thích khi dùng luật là nhóm, loại con và tỉ lệ trễ của cặp đó. Khi LightGBM qua cổng và người duyệt chấp thuận, chỉ đổi bí danh ở C6. Xác suất của luật là tần suất quan sát, không qua bước hiệu chỉnh riêng (ECE \V{R2-ece} trên tháng 5, trong ngưỡng của FR-01); ECE không làm đổi cách xếp. Khi xếp hạng của luật không còn hơn chọn ngẫu nhiên rõ rệt (hiệu số trên đối chứng gộp 8 tuần dưới 5 điểm) thì lùi về thứ tự cũ (Bảng~\ref{tab:lui}).
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{fig_architecture.tex}}
+\caption{Kiến trúc tổng thể. Xám: hệ thống và người sẵn có; xanh dương: dữ liệu; tím: huấn luyện; cam: phục vụ; xanh lá: giám sát.}\label{fig:arch}
+\end{figure}
+
+\subsection{Data flow -- Luồng dữ liệu}
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\input{fig_dataflow.tex}}
+\caption{Đường huấn luyện (tím, hằng tuần) và đường suy luận (cam, 5 phút một lần) dùng chung lịch sử và một hàm đặc trưng. Nét đứt đỏ là phản hồi.}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\textbf{Theo một phiếu từ đầu tới cuối}\Gd{}: phiếu mức 3 mở 09:00 thứ Hai.
+\begin{enumerate}
+\item Mỗi lần sửa, ITSM gọi webhook; C2 kiểm, khử nhận dạng, ghi C3.
+\item 13:00 phiếu còn mở: trong vòng 5 phút C7 lấy sự kiện $\le$ 13:00, tính đặc trưng bằng C4, chấm $p=0{,}78$ (bằng luật SQL ở bản đầu, bằng mô hình khi đã qua cổng), qua luật chặn, ghi C8 và ba trường vào phiếu.
+\item Điều phối viên thấy phiếu hạng 4, gọi nhóm, bấm ``đã xử lý''.
+\item Muộn nhất 09:00 thứ Năm (72 giờ) C9 đọc C3 và gắn nhãn (``đúng hạn'' còn tạm tới khi phiếu đóng); các tuần sau phiếu vào dữ liệu huấn luyện và dựng bảng, kèm cờ ``đã can thiệp''.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\input{fig_timeline.tex}}
+\caption{Đồng hồ của một phiếu: hệ thống chỉ có ý nghĩa nếu gợi ý tới sớm trong cửa sổ 68 giờ.}
+\end{figure}
+
+\subsection{ML pipeline stages -- Các chặng của đường ống}
+\label{sec:pipeline}
+\begin{table}[H]
+\caption{Các chặng của đường ống ML}\label{tab:stages}
+\small
+\begin{tabularx}{\linewidth}{L{2.7cm} L{3.0cm} Y L{2.9cm} L{2.0cm}}
+\toprule
+\hdr{Chặng} & \hdr{Vào} & \hdr{Việc làm} & \hdr{Ra} & \hdr{Lịch}\\
+\midrule
+1. Data ingestion & Webhook, REST ITSM & Kiểm lược đồ, khử trùng, khử nhận dạng, kéo bù theo mốc giờ sửa & Bảng sự kiện & Liên tục; bù 5 phút\\
+2. Preprocessing & Sự kiện $\le t_0$ & Luật DR-02; dựng ảnh chụp tại $t_0$; mã lạ thành \code{UNKNOWN} & Véc-tơ đặc trưng & Theo chặng 3, 6\\
+3. Training & Phiếu có nhãn (mở $\ge$ 72 giờ trước mốc cắt), 12 tuần\Gd{}; bảng tỉ lệ chừa 4 tuần cuối để kiểm & Dựng bảng tỉ lệ của luật SQL; huấn luyện LightGBM, Logistic, chia theo thời gian, hiệu chỉnh xác suất hai mô hình \cite{sklcal} & Bảng mới, mô hình ứng viên & Hằng tuần\\
+4. Đánh giá & Phiếu đối chứng có nhãn & Bảng mới: phép kiểm làm mới, 4 tuần. Đổi sang mô hình: cổng trên 6 tháng, điểm ghi tại $t_0$; lát cắt theo địa điểm, nhóm (mục \ref{sec:lui}) & Đạt/trượt & Hằng tuần; 6 tháng\\
+5. Deployment & Bản đạt & Người duyệt chuyển bí danh \code{@champion} (bản đang dùng) \cite{mlflow}; bản trước giữ lại để quay lui & Bảng hoặc mô hình đang chạy & Khi duyệt\\
+6. Inference & Phiếu vừa đủ $t_0$ & Đặc trưng, chấm, luật chặn, xếp hạng & Điểm trên phiếu & 5 phút\\
+7. Monitoring & Nhật ký, nhãn về & Bảng dưới & Cảnh báo, báo cáo & Liên tục; nhãn hằng ngày\\
+8. Retraining & Kích hoạt NF-04 & Quay lại chặng 3, vẫn phải qua chặng 4--5 & Bản mới & Khi vượt ngưỡng\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tám chặng này trải năm giai đoạn vòng đời của Buổi 1 (slide 14 \cite{l1}): Data Engineering (chặng 1--2), Model Development (3--4), Deployment \& Serving (5--6), Monitoring \& Maintenance (7--8), với phản hồi quay về Problem Definition khi BG1 không đạt.
+
+\textbf{Xử lý lệch lớp.} Trong tập phiếu còn mở tại $t_0$, tỉ lệ trễ là 65,1\%, 56,7\% và 54,5\% ở tháng 3, 4, 5\Do{}: lớp ``trễ'' còn là đa số, nên khó khăn chính là tỉ lệ nền đổi theo tháng hơn là lệch lớp nặng. Quy tắc cho chặng huấn luyện:
+\begin{itemize}[nosep]
+\item Mặc định không lấy mẫu lại. Trọng số lớp (\emph{class weight}) và lấy mẫu lại (\emph{resampling}) là phương án so sánh, chỉ được áp dụng \emph{bên trong phần train} của mỗi lần chia; validation và test giữ nguyên tỉ lệ thật.
+\item Cả hai cách đều làm lệch xác suất, nên hiệu chỉnh xác suất trên dữ liệu có tỉ lệ thật rồi mới kiểm ECE (MG3).
+\item Ngưỡng cho bảng nhầm lẫn chọn trên validation (MCC, hệ số tương quan Matthews, cao nhất) rồi giữ nguyên khi báo cáo trên test; $p^{*}$ tính từ chi phí.
+\item Không chỉ nhìn accuracy: Precision@50, recall@50, PR-AUC, ECE và bảng nhầm lẫn (\emph{confusion matrix}) tại ngưỡng đó, tách theo tháng.
+\end{itemize}
+
+\textbf{Kiểm rò rỉ tự động} giữa train và test, chạy trong CI (tích hợp liên tục: kiểm thử tự động mỗi lần đổi mã) và trước cổng duyệt; trượt một mục thì mô hình không được đăng ký (Bảng~\ref{tab:leak}).
+\par\smallskip\begin{table}[H]
+\caption{Kiểm rò rỉ tự động}\label{tab:leak}
+\small
+\begin{tabularx}{\linewidth}{L{3.6cm} Y L{4.2cm}}
+\toprule
+\hdr{Rủi ro} & \hdr{Cách kiểm} & \hdr{Trượt khi}\\
+\midrule
+Một sự cố nằm ở hai phía & Chia theo mã phiếu (không theo dòng sự kiện); lấy giao mã phiếu giữa train, validation, test & Giao khác rỗng\\
+Chồng thời gian, nhãn chưa chín & Phiếu train mở $\ge$ 72 giờ trước mốc cắt; validation và test mở sau mốc cắt của tập đứng trước. Nhãn ``đúng hạn'' biết sớm hơn nhãn ``trễ'' nên lấy cả phiếu chưa đủ 72 giờ sẽ làm lệch tỉ lệ & Có một phiếu vi phạm\\
+Trường chỉ có sau thời điểm dự đoán & Đặc trưng chỉ lấy từ danh sách cho phép, từ sự kiện có giờ sửa $\le t_0$; cấm \code{resolved\_at}, \code{closed\_at}, \code{closed\_code}, \code{resolved\_by}, \code{made\_sla} & Có cột ngoài danh sách hoặc sự kiện sau $t_0$\\
+Tiền xử lý nhìn thấy test & Bảng mã hoá, tỉ lệ theo nhóm, giá trị điền thiếu chỉ học trên train; thay validation và test bằng dữ liệu khác rồi học lại & Tham số đã học thay đổi\\
+Một đặc trưng lộ đáp án & Quét từng đặc trưng: mô hình một biến, đo AUC trên validation & AUC $>$ 0,90\Gd{} thì dừng, người soát\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\par\smallskip
+
+\textbf{Chống lệch huấn luyện--phục vụ}: chỉ có một hàm \code{features()}; kiểm thử phát lại: lấy 100 dự đoán trong C8, tính lại từ C3, sai một giá trị là trượt.
+
+\textbf{Vòng phản hồi} (nợ kỹ thuật \cite{sculley}, dự đoán làm đổi kết quả \cite{perdomo}). Can thiệp làm số trong danh sách thật thấp đi: mô hình đúng 75\% mà cứu được 22\% thì nhìn vào chỉ thấy khoảng 58\%, nên số của nhóm được can thiệp chỉ để báo cáo, không dùng để lùi bậc hay xét cổng; mọi số đo chất lượng lấy trên đối chứng.
+
+\textbf{Cách đo sau khi triển khai.} Chất lượng đo trên nhóm đối chứng: không được hiện gợi ý nên can thiệp không làm lệch kết quả, và cả luật SQL lẫn hai mô hình đều chấm, ghi điểm tại $t_0$. Nhóm này quá nhỏ để đủ 50 phiếu mỗi ngày, nên đo \emph{Precision@31\%}: trong phiếu đối chứng của kỳ, lấy 31\% điểm cao nhất (bằng phần mà 50 phiếu chiếm trong 160 phiếu để chọn của một ngày trung vị). \emph{Hiệu số} là Precision@31\% trừ tỉ lệ trễ của cả nhóm; chọn ngẫu nhiên cho hiệu số 0.
+
+\textbf{Khi nào hành động.} Hai số đo dẫn tới hai việc khác nhau (Bảng~\ref{tab:mon}). \emph{Hiệu số} quyết định lùi bậc. \emph{ECE} chỉ để hiệu chỉnh lại: ECE của luật (\V{R2-ece}) sát ngưỡng 0,08, nên trong mô phỏng, chỉ riêng sai số lấy mẫu đã đẩy một hệ thống tốt như tháng 5 vượt ngưỡng nhiều lần (Bảng~\ref{tab:sim}).
+
+\begin{table}[!htbp]
+\caption{Theo dõi và cảnh báo}\label{tab:mon}
+\small
+\begin{tabularx}{\linewidth}{Y L{4.9cm} L{5.7cm}}
+\toprule
+\hdr{Theo dõi} & \hdr{Ngưỡng cảnh báo}\Gd{} & \hdr{Người nhận, hành động}\\
+\midrule
+Độ tươi nạp, nhịp của C7, lỗi, p95 & Mất nhịp 15 phút hoặc không sự kiện 30 phút giờ làm; lỗi $>$ 1\%; p95 $>$ 300 ms & Mất nhịp, mất sự kiện: C9 tự về thứ tự cũ; S5 (chat) kiểm\\
+Chất lượng và độ trôi đầu vào & DR-02; PSI $>$ 0,2 & S5: dựng lại bảng, huấn luyện sớm\\
+Hiệu số trên đối chứng, 8 tuần, xét mỗi 4 tuần & Dưới 5 điểm; LightGBM đang xếp: thêm ``không hơn luật SQL'' & C9 lùi một bậc theo Bảng~\ref{tab:lui}; báo S5, S2\\
+ECE trên đối chứng, gộp 6 tháng & $>$ 0,08 & S5 gắn hoặc làm lại bước hiệu chỉnh Platt (không đổi thứ tự xếp)\\
+LI1, SG3, BG1, BG2 & Ngưỡng ở mục \ref{sec:goals} & S1, S2: họp rà hằng tuần\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Needspace{14\baselineskip}
+\subsubsection{Bảng tỉ lệ, đường lùi và đường đổi sang mô hình}\label{sec:lui}
+Mục này là chỗ duy nhất định nghĩa ba việc đó; các mục khác dẫn về đây. Mô phỏng các ngưỡng ở Phụ lục, Bảng~\ref{tab:sim}.
+
+\textbf{Vòng đời bảng tỉ lệ của luật SQL}\Gd{}:
+\begin{itemize}[nosep]
+\item \emph{Tính ở đâu, lúc nào}: C5, trong việc chạy hằng tuần, từ C3.
+\item \emph{Từ phiếu nào}: phiếu đủ điều kiện, đã có nhãn, mở trong 12 tuần kết thúc ngay trước 4 tuần dành để kiểm; tỉ lệ theo cặp nhóm--loại con, cặp dưới 20 phiếu lùi về nhóm, rồi tỉ lệ chung.
+\item \emph{Điều kiện nhận}: trên phiếu không hiện gợi ý (đối chứng; hoặc mọi phiếu khi chưa hiện) mở trong 4 tuần gần nhất đã có nhãn, hiệu số của bảng mới từ 5 điểm và Precision@31\% không thấp hơn bảng đang chạy quá 5 điểm; S5 duyệt. Trượt thì giữ bảng cũ. Cổng triển khai không áp cho bảng, vì bảng là mốc của cổng.
+\item \emph{Phiên bản}: C6 lưu mỗi bảng kèm ngày dựng và bí danh; C8 ghi phiên bản bảng hoặc mô hình của từng dự đoán (FR-05).
+\end{itemize}
+Số ngoại tuyến của luật SQL đo bằng một bảng dựng một lần (01/3--13/4); lịch làm mới hằng tuần chưa được đo ngoại tuyến, chạy ngầm phải đo.
+
+\textbf{Đổi từ luật SQL sang LightGBM}\Gd{}: xét 6 tháng một lần, các kỳ không chồng nhau, trên toàn bộ phiếu đối chứng của kỳ. Điểm dùng để xét là điểm đã ghi tại $t_0$ bởi phiên bản đang chạy ngầm lúc đó, nên không phiên bản nào được chấm trên phiếu nó đã học. Đạt đủ: (1) Precision@31\% $\ge$ 65\%; (2) $\ge$ luật SQL + 5 điểm; (3) $\ge$ Logistic Regression + 2 điểm; (4) ECE $\le$ 0,08; (5) địa điểm có $\ge$ 100 phiếu đối chứng có recall@31\% từ một nửa recall@31\% gộp chung; cộng p95 đo trên dịch vụ đang chạy. Đạt thì người duyệt chuyển \code{@champion} sang phiên bản mới nhất; luật SQL vẫn được dựng lại hằng tuần và chấm ngầm mọi phiếu. Khi LightGBM đang xếp, một phiên bản mới cũng chỉ thay bản đang chạy nếu ở kỳ xét chuỗi phiên bản ngầm lại đạt đủ. Hai kỳ liền không đạt khi luật đang xếp thì thôi huấn luyện (mục 1.4). Ngưỡng là ngưỡng của cổng; một mô hình chỉ hơn đúng khoảng 5 điểm sẽ qua chưa tới một nửa số lần, chấp nhận vì mức đó nằm ngay ở ngưỡng.
+
+\textbf{Đường lùi và đường trở lại}\Gd{} ở Bảng~\ref{tab:lui}. C7 chết khi LightGBM đang xếp thì cũng theo dòng (a) của luật SQL, vì cả hai cùng chấm trong C7.
+\begin{table}[H]
+\caption{Đường lùi và đường trở lại}\label{tab:lui}
+\small
+\begin{tabularx}{\linewidth}{L{2.6cm} L{2.1cm} Y Y}
+\toprule
+\hdr{Đang xếp bằng} & \hdr{Lùi về} & \hdr{Lùi khi} & \hdr{Trở lại khi}\\
+\midrule
+Luật SQL & Thứ tự cũ & (a) C7 mất nhịp 15 phút, hoặc không có sự kiện nạp 30 phút trong giờ làm; (b) hiệu số của luật trên đối chứng 8 tuần dưới 5 điểm & (a) C7 chạy đủ 3 nhịp liền và đã kéo bù; (b) bảng mới qua điều kiện nhận, hiệu số của nó trên mọi phiếu 4 tuần (lúc này không hiện gợi ý) từ 10 điểm, S2 và S5 duyệt\\
+LightGBM & Luật SQL & (a) không nạp được mô hình; (b) hiệu số của LightGBM trên đối chứng 8 tuần dưới 5 điểm, hoặc Precision@31\% không cao hơn luật SQL & Đạt lại đủ cổng ở một kỳ xét sau\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Giới hạn của luật lùi} (mô phỏng khi cả 8 tuần đều hỏng, Bảng~\ref{tab:sim}). Một là, xếp hạng hỏng gần hết thì luật bắt được ở 93,9\% số lần xét, còn hỏng một nửa thì phần lớn các lần xét không bắt được (chỉ 14,5\%). Hai là, hỏng đột ngột thì cửa sổ còn lẫn tuần tốt; phải đợi tới khi cả 8 tuần trong cửa sổ đều hỏng mới chắc bắt được ca hỏng gần hết, tức có thể chậm khoảng 8 tuần. Ba là, tôi chấp nhận điều đó: ngưỡng thấp gần như không lùi nhầm một hệ thống tốt, và xếp hạng hỏng một nửa vẫn hơn chọn ngẫu nhiên (hiệu số còn khoảng 8), trong khi thứ tự cũ trên phiếu mới thì không hơn (54,8\% so với 56,9\%, Bảng~\ref{tab:base}). Phần luật lùi bỏ lọt chỉ trông vào các tín hiệu gián tiếp đã có trong thiết kế, chưa mô phỏng: luật chất lượng dữ liệu (DR-02), độ trôi đầu vào (NF-04), ECE đối chứng gộp 6 tháng, phản hồi ``gợi ý vô ích'' (SG3) và buổi rà hằng tuần của S1, S2 (Bảng~\ref{tab:mon}).
+
+\textbf{Triển khai và quay lui}: các dịch vụ đóng gói bằng Docker Compose \cite{compose} trên một máy chạy thật (4 vCPU, 16 GB) và một máy thứ hai (2 vCPU, 8 GB) \cite{azsize}. Máy thứ hai chạy giám sát C9 (nên còn sống khi C7 hay máy chạy thật chết), nhận WAL và làm môi trường thử. CI chạy trước khi phát hành; quay lui một bảng tỉ lệ hoặc mô hình bằng cách trỏ lại bí danh, còn lùi bậc theo Bảng~\ref{tab:lui}.
+
+\Needspace{10\baselineskip}
+\subsection{Component Description -- Thành phần và công nghệ đã cân nhắc}
+{\small
+\begin{longtable}{L{2.3cm} L{3.5cm} L{2.3cm} L{2.5cm} L{4.0cm}}
+\caption{Thành phần và công nghệ đã cân nhắc}\label{tab:comp}\\
+\toprule
+\hdr{Thành phần (yêu cầu)} & \hdr{Mục đích, trách nhiệm} & \hdr{Chọn} & \hdr{Đã loại} & \hdr{Vì sao}\\
+\midrule
+\endfirsthead
+\caption[]{Thành phần và công nghệ đã cân nhắc (tiếp)}\\
+\toprule
+\hdr{Thành phần (yêu cầu)} & \hdr{Mục đích, trách nhiệm} & \hdr{Chọn} & \hdr{Đã loại} & \hdr{Vì sao}\\
+\midrule
+\endhead
+C1 ITSM (FR-03, FR-04) & Nguồn sự thật; nơi người dùng thấy gợi ý & 3 trường mới trên phiếu & Ứng dụng web riêng & Điều phối viên không phải đổi công cụ; quyền truy cập sẵn có\\
+C2 Nạp (FR-03, DR-02) & Nhận, kiểm, khử trùng, khử nhận dạng sự kiện & FastAPI \cite{fastapi} + job kéo bù & CDC bằng Debezium \cite{debezium}; Kafka \cite{kafka} & CDC (bắt thay đổi từ log của CSDL) cần quyền mà ta không có; 7 sự kiện/giây ở phút đỉnh không cần hàng đợi phân tán\\
+C3 Lịch sử (FR-05, DR-04) & Giữ mọi phiên bản phiếu; vai ứng dụng chỉ được INSERT, SELECT \cite{pgpriv} & PostgreSQL, chia theo tháng \cite{pgpart} & Chỉ lưu trạng thái hiện tại; kho dữ liệu, lakehouse (kho gộp dữ liệu thô và bảng) & Trạng thái hiện tại gây rò rỉ; cỡ vài GB không cần kho dữ liệu\\
+C4 Đặc trưng (NF-05) & Một định nghĩa đặc trưng đúng theo thời điểm & Gói Python \code{features} & Feast \cite{feast}; viết hai lần (SQL, Python) & Feast làm đúng việc ghép theo thời điểm nhưng thêm kho và registry phải vận hành cho một mô hình\\
+C5 Huấn luyện (NF-04) & Dựng bảng tỉ lệ và tập dữ liệu, huấn luyện, hiệu chỉnh, đo & Script + cron (lịch của Linux); LightGBM \cite{lgbm} & Airflow \cite{airflow}; Kubeflow (nền tảng ML trên Kubernetes) & Một chuỗi việc mỗi tuần; Airflow cần scheduler, API server, CSDL riêng\\
+C6 Cổng + kho mô hình (NF-05, FR-05) & Phiên bản bảng tỉ lệ và mô hình, nguồn gốc (lineage), bí danh, người duyệt & MLflow Registry \cite{mlflow} & Tệp trong Git; dịch vụ SaaS (thuê ngoài) & Cần truy vết và quay lui; SaaS đưa dữ liệu ra ngoài\\
+C7 Chấm điểm (FR-01, FR-02, NF-01) & Chọn phiếu đến $t_0$, chấm, luật chặn & FastAPI + lịch 5 phút & Lô hằng đêm; xử lý luồng & Đánh đổi 2\\
+C8 Nhật ký (FR-05, DR-03) & Đầu vào, điểm, bản, phản hồi, cờ đối chứng & Schema riêng trong PostgreSQL & Chỉ ghi log tệp & Phải ghép được với nhãn và kiểm toán\\
+C9 Giám sát (NF-03, NF-04) & Số đo, độ trôi, chất lượng sau nhãn, cảnh báo; canh nhịp C7 từ máy thứ hai; lùi bậc theo Bảng~\ref{tab:lui} & Prometheus \cite{prom}, Grafana \cite{grafana}, job Python & ELK (bộ gom và tìm log); APM (giám sát ứng dụng) thương mại & Số đo theo thời gian là đủ; không phải trả phí giấy phép\\
+\bottomrule
+\end{longtable}}
+Ba ô xám còn lại trong Hình~\ref{fig:arch} (người dùng, người duyệt, thư/chat nội bộ) là người và hệ thống sẵn có, không xây mới; chúng phục vụ FR-04, cổng duyệt ở C6 và việc nhận cảnh báo của NF-03.
+
+% =======================================================
+\section{Trade-offs analysis -- Phân tích đánh đổi}
+% =======================================================
+Theo khung 5 bước của Buổi 2 (slide 32 \cite{l2}): liệt kê thuộc tính, xếp ưu tiên, đo bằng số, quyết và ghi lại, xem lại.
+
+\textbf{Bắt buộc}: đúng theo thời điểm (không rò rỉ), bảo vệ dữ liệu cá nhân, có dự phòng. \textbf{Mong muốn}: precision cao, chi phí thấp, điểm tươi.
+
+Năm đánh đổi dưới ứng với năm cặp của đề. Trong các cặp Buổi 2 nêu thêm (slide 31), Precision--Recall đã quyết bằng $K=50$ (mục \ref{sec:goals}); Accuracy--Interpretability nằm ở đánh đổi 3; Accuracy--Fairness được giữ bằng điều kiện NF-05 trong cổng duyệt.
+
+\newenvironment{tradeoff}{\begin{description}[style=sameline,leftmargin=2.5cm,labelwidth=2.3cm,itemsep=0.15em,font=\normalfont\itshape\bfseries]}{\end{description}}
+\subsection{Accuracy vs. Latency: dự đoán sớm hay chờ thêm thông tin}
+\begin{tradeoff}
+\item[Lựa chọn] Chấm ngay khi mở, sau 1, 4 hay 24 giờ. Số đo tháng 4--5\Do{} ở Bảng~\ref{tab:t0}.
+\end{tradeoff}
+\begin{table}[!htbp]
+\caption{Thời điểm chấm điểm, số đo tháng 4--5}\label{tab:t0}
+\small\centering
+\begin{tabular}{lcccc}
+\toprule
+Thời điểm chấm & 0 giờ & 1 giờ & \textbf{4 giờ} & 24 giờ\\
+\midrule
+Phần phiếu còn mở, phải chấm & 94,7\% & 53,8\% & \textbf{45,5\%} & 35,5\%\\
+Trễ trong số còn mở & 26,9\% & 47,0\% & \textbf{55,7\%} & 71,1\%\\
+Giờ còn lại tới mốc 72 giờ & 72 & 71 & \textbf{68} & 48\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{tradeoff}
+\item[Được / mất] Chờ lâu thì biết thêm (nhóm, số lần sửa), bớt phiếu phải chấm mà gần như không sót phiếu trễ (còn mở sau 24 giờ: 3.796 phiếu trễ, sau 4 giờ: 3.809\Do{}), nhưng mất 20 giờ để hành động so với chấm lúc 4 giờ.
+\item[Quyết định] $t_0$ = 4 giờ (FR-01, NF-01): hơn một nửa phiếu đã tự xong, mà còn 68/72 giờ. Độ trễ \emph{tính toán} không phải ràng buộc: ngân sách 300 ms (NF-01) so với cửa sổ 68 giờ; phần chấm và giải thích được cấp 50 ms; tôi giả định cả Logistic lẫn LightGBM (tối đa 400 cây) chấm một phiếu dưới 10 ms\Gd{}, chưa đo, phải xác nhận bằng thử tải. Mạng nơ-ron trên chuỗi sự kiện bị loại vì tốn công vận hành.
+\item[Hệ quả] Phiếu gấp trong 4 giờ đầu không có gợi ý; vẫn xử lý theo quy trình cũ.
+\item[Đổi ý khi] Điểm lúc 24 giờ tăng precision $\ge$ 10 điểm\Gd{} mà tỉ lệ cứu được không giảm, hoặc điều phối viên chỉ hành động từ ngày hôm sau.
+\end{tradeoff}
+
+\subsection{Freshness vs. Cost: luồng, lô 5 phút hay lô ngày}
+\begin{tradeoff}
+\item[Lựa chọn] Ba phương án; giá máy là giá niêm yết \cite{azprice}, cỡ máy là giả định, chưa gồm đĩa và mạng:
+\end{tradeoff}
+\begin{table}[H]
+\caption{Ba phương án về độ tươi và chi phí}\label{tab:cost}
+\small
+\begin{tabularx}{\linewidth}{L{3.3cm} Y L{5.0cm} L{3.4cm}}
+\toprule
+\hdr{Phương án} & \hdr{Độ tươi} & \hdr{Hạ tầng/tháng} & \hdr{Công vận hành}\\
+\midrule
+Lô hằng ngày & chậm tới 24 giờ = 35\% cửa sổ 68 giờ & 231 USD (vẫn cần máy cho nạp bù, CSDL, giám sát) & thấp nhất\\
+\textbf{Lô 5 phút} & 5 phút = 0,12\% cửa sổ & 231 USD (1 B4s\_v2 + 1 B2s\_v2) & thấp\\
+Xử lý luồng (Kafka) & vài giây\Gd{} & 464 USD (thêm 3 máy B2s\_v2 làm broker, máy trung chuyển thông điệp\Gd{}) & cao: thêm một cụm phải vá, giám sát\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{tradeoff}
+\item[Được / mất] Lô ngày không rẻ hơn đáng kể mà mất tới một phần ba cửa sổ; luồng tươi hơn nhưng không ai dùng được vài giây đó, lại tốn thêm khoảng 2.786 USD/năm.
+\item[Quyết định] Lô 5 phút, đủ cho NF-01 (điểm có trong 10 phút) và NF-02; nạp dữ liệu vẫn theo sự kiện (webhook).
+\item[Hệ quả] Tải dồn theo nhịp 5 phút; lô lớn nhất chỉ 12 phiếu\Do{} nên không đáng kể.
+\item[Đổi ý khi] Mở rộng sang mức 1--2 (hạn tính bằng phút) hoặc lượng sự kiện tăng hơn 10 lần.
+\end{tradeoff}
+
+\subsection{Simplicity vs. Performance: luật SQL, Logistic hay LightGBM}
+\begin{tradeoff}
+\item[Lựa chọn] (a) một câu SQL tra tỉ lệ trễ quá khứ theo nhóm và loại con; (b) Logistic Regression; (c) LightGBM (nhiều cây quyết định cộng dồn).
+\item[Được / mất] SQL ai cũng đọc hiểu và không phải huấn luyện, nhưng 91,1\% cặp nhóm--loại con quá thưa để tra chi tiết\Do{}, và bảng tỉ lệ vẫn cũ đi: trên tháng 5 điểm trung bình của luật là 60,6\% so với 54,5\% phiếu trễ thật\Do{}, nên bảng phải được làm mới và theo dõi như một mô hình. Logistic dễ giải thích, khó bắt tương tác giữa nhóm, tải và giờ. LightGBM thêm huấn luyện, hiệu chỉnh, kho mô hình. Netflix từng không triển khai lời giải thắng giải vì độ phức tạp không xứng lợi ích (slide 21 Buổi 1 \cite{l1}).
+\item[Đo được] Precision@50 tháng 5: SQL \V{R2-p}\%, Logistic \V{R3-p}\%, LightGBM \V{R4-p}\%. PR-AUC trên cả tập kiểm: \V{R2-prauc} (SQL) và \V{R4-prauc} (LightGBM), tức LightGBM xếp toàn bộ hàng tốt hơn, nhưng phần đó không chuyển thành thêm phiếu đúng đáng kể trong 50 phiếu đầu\Do{}.
+\item[Quyết định] Thang bậc, chọn bậc \textbf{thấp nhất} qua cổng; LightGBM chỉ được chọn khi hơn luật SQL $\ge$ 5 điểm và Logistic $\ge$ 2 điểm Precision@50\Gd{}, vì đội chỉ có 2 người bán thời gian\Gd{} để nuôi (NF-04). Cả hai điều chưa đạt trên tháng 5, nên bản đầu là luật SQL.
+\item[Hệ quả] Dự án có thể dừng ở một câu SQL; đó là kết quả chấp nhận được, mọi thành phần từ C2 tới C9 vẫn dùng cho bảng tỉ lệ.
+\item[Đổi ý khi] LightGBM qua đủ cổng trên đối chứng gộp 6 tháng (mục \ref{sec:lui}), ví dụ khi có thêm nội dung chữ của phiếu làm đầu vào. Ngược lại, hai kỳ liền không qua thì thôi huấn luyện.
+\end{tradeoff}
+
+\subsection{Automation vs. Control: tự hành động hay chỉ gợi ý}
+\begin{tradeoff}
+\item[Lựa chọn] Trên thang ANNOTATE $\rightarrow$ PROMPT $\rightarrow$ SUGGEST $\rightarrow$ AUTO $\rightarrow$ ENFORCE (slide 27 Buổi 2 \cite{l2}): AUTO tự nâng ưu tiên hoặc chuyển nhóm; SUGGEST xếp danh sách, người quyết.
+\item[Được / mất] AUTO nhanh, không phụ thuộc người, nhưng ở precision 65--75\% thì 25--35\% số hành động là nhầm; chuyển nhóm còn làm tăng con số 45,2\% phiếu đã bị gán lại\Do{}.
+\item[Quyết định] SUGGEST, bỏ qua dễ dàng (FR-01, FR-04). Máy tự lập danh sách ngày (định nghĩa ở FR-01) và ghi ba trường; đổi ưu tiên, chuyển nhóm, gọi người là việc của người, và bảng tỉ lệ hay mô hình mới chỉ chạy khi người duyệt chấp thuận.
+\item[Hệ quả] Lợi ích phụ thuộc người dùng (LI1, LI2), phải đo và nhắc.
+\item[Đổi ý khi] Sau $\ge$ 6 tháng có phân khúc đạt precision $\ge$ 90\% ổn định\Gd{} và đối chứng cho thấy hành động tự động có ích; khi đó cũng chỉ tự làm việc hoàn tác được (gửi nhắc).
+\end{tradeoff}
+
+\subsection{Privacy vs. Personalization: mã cá nhân hay chỉ mức nhóm}
+\begin{tradeoff}
+\item[Lựa chọn] Đưa \code{assigned\_to} (208 người) và \code{caller\_id} (5.152 người)\Do{} vào mô hình, hay chỉ dùng nhóm và địa điểm.
+\item[Được / mất] Mã cá nhân có thể tăng độ đúng (chưa đo; thí nghiệm ở mục \ref{sec:results} không dùng mã cá nhân), nhưng biến mô hình thành công cụ chấm người và kéo theo nghĩa vụ thông báo, cho từ chối \cite{nd356}; \code{assigned\_to} còn thiếu 24,0\% tại $t_0$\Do{}.
+\item[Quyết định] Chỉ mức nhóm và địa điểm (DR-03, NF-05).
+\item[Hệ quả] Không thấy được chuyện một người quá tải; bù một phần bằng đặc trưng số phiếu nhóm đang giữ.
+\item[Đổi ý khi] Thử offline một lần trên mã đã khử nhận dạng (sau đánh giá tác động) cho lợi $\ge$ 5 điểm Precision@50\Gd{}, kỹ sư được báo và đồng ý; khi đó cũng chỉ dùng tải công việc.
+\end{tradeoff}
+
+% =======================================================
+\section{Kết luận, giả định, giới hạn và truy vết}
+% =======================================================
+\textbf{Kết luận.} Bài toán đáng làm ở chỗ cách xếp hàng chờ hiện tại phát hiện muộn; thiết kế chấm mỗi phiếu ở mốc 4 giờ, gợi ý 50 phiếu mỗi ngày và để người quyết. Trên dữ liệu mẫu, một luật SQL cho Precision@50 \V{R2-p}\%, LightGBM \V{R4-p}\%: chưa đủ lý do để đưa một mô hình vào phục vụ. Vì vậy phát hành luật SQL trước; LightGBM chạy ngầm có hạn (hai kỳ xét, 12 tháng) và chỉ thay luật khi qua đủ cổng. Chưa có bằng chứng nào rằng gợi ý làm giảm tỉ lệ trễ; việc đó chỉ trả lời được bằng thử A/B.
+
+\textbf{Phải xác nhận trước khi xây}: sức xem 50 phiếu/ngày; mốc 72 giờ theo lịch; đích 22\% sau 6 tháng; $C_{\text{trễ}}$ và đơn giá giờ; ITSM có webhook, API và cho thêm trường; đội 2 người bán thời gian.
+
+\textbf{Giới hạn}:
+\begin{itemize}
+\item \emph{Dữ liệu}: năm 2016, của một công ty ngoài Việt Nam, chỉ ba tháng dùng được; tháng 3 khác hẳn mà chưa biết vì sao.
+\item \emph{Nhãn}: 6,5\% phiếu thiếu giờ giải quyết, gần như tất cả đã xong ngay lúc mở nên tính là đúng hạn; 1,1\% phiếu mở lại được tính theo lần giải quyết cuối; 72 giờ chưa trừ cuối tuần.
+\item \emph{Phép đo}: Precision@50 chấm lúc chốt danh sách 19:00, trong khi người xem lúc trưa chưa thấy phiếu tới buổi chiều, nên số khi dùng thật có thể thấp hơn (chạy ngầm phải đo lại); danh sách 02/5 thiếu 60 phiếu (mục \ref{sec:baseline}); ngưỡng ``+2 điểm'' cùng cỡ sai số lấy mẫu (khoảng 1,5 điểm với 1.078 lượt chọn) nên phải đọc kèm khoảng tin cậy.
+\item \emph{Chưa có}: số đo độ trễ (p95), kiểm trên một tháng hay một tổ chức khác, NF-05 cho luật SQL, số đo cho lịch làm mới bảng tỉ lệ, bằng chứng can thiệp làm giảm trễ; các ngưỡng lùi bậc mới được thử bằng mô phỏng trên một tháng.
+\item \emph{Luật lùi}: bắt được xếp hạng hỏng gần hết (93,9\% số lần xét) nhưng phần lớn lần xét bỏ lọt ca hỏng một nửa (chỉ bắt 14,5\%); hỏng đột ngột thì phải đợi cửa sổ 8 tuần gồm toàn tuần hỏng mới chắc bắt được. Tôi chấp nhận để không lùi nhầm một hệ thống còn hơn chọn ngẫu nhiên; phần còn lại chỉ có tín hiệu gián tiếp: DR-02, độ trôi đầu vào, ECE 6 tháng, phản hồi SG3, buổi rà hằng tuần (mục \ref{sec:lui}).
+\item \emph{Một rủi ro lớn}: phiếu có xác suất cao nhất có thể là phiếu \emph{không cứu được} (ví dụ chờ nhà cung cấp); nếu LI2 thấp, cần xếp hạng theo khả năng cứu được thay vì chỉ theo nguy cơ.
+\end{itemize}
+
+\textbf{Sợi chỉ từ mối lo tới thiết kế}:
+
+\begin{table}[H]
+\caption{Truy vết từ mối lo tới thiết kế}\label{tab:trace}
+\small
+\begin{tabularx}{\linewidth}{Y L{2.0cm} L{2.0cm} L{2.4cm} L{3.2cm}}
+\toprule
+\hdr{Mối lo} & \hdr{Yêu cầu} & \hdr{Mục tiêu} & \hdr{Thành phần} & \hdr{Đánh đổi}\\
+\midrule
+Báo động giả (S1) & FR-04 & MG1, SG3 & C7, C1 & Simplicity; Automation\\
+Phiếu trễ (S2, S4) & FR-01 & BG1, LI2 & C7, C8 & Accuracy/Latency\\
+Điểm đến muộn (S1) & NF-01 & SG1 & C2, C7 & Freshness/Cost\\
+Hỏng âm thầm (S5) & NF-03, NF-04 & SG2, MG1 & C9, C6 & Simplicity\\
+Bị theo dõi (S3, S6) & DR-03 & NF-05 & C2, C4 & Privacy\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Phụ lục: chi tiết thí nghiệm}
+\phantomsection\addcontentsline{toc}{section}{Phụ lục: chi tiết thí nghiệm}
+\subsection*{A. Chạy lại ba bài}
+Làm theo các lựa chọn bài nêu; phần bài không nêu do tôi chọn trước. Dung sai khoá trước. Fatimah: ``tái lập được'' đòi precision và recall (cây, rừng: F1 và recall) lệch tối đa 0,05, ``gần đúng'' đòi F1 lệch tối đa 0,15; hồi quy logistic được chấm bằng accuracy và recall thay cho F1. Với XGBoost, cả hai mức còn đòi nó có F1 cao nhất trong bốn mô hình, và ``tái lập được'' đòi thêm accuracy lệch tối đa 0,001. Caturkusuma: $R^2$ lệch tối đa 0,01 và MAE, RMSE lệch tối đa 15\% là ``tái lập được''. Mishra: accuracy và AUC lệch tối đa 1 điểm là ``tái lập được''.
+
+\input{res_tab_rep}
+
+\Needspace{6\baselineskip}
+Ba điều phải đọc kèm Bảng~\ref{tab:rep}:
+\begin{itemize}
+\item \emph{Fatimah}: không dùng accuracy làm bằng chứng, vì đoán tất cả là lớp đa số đã đúng \V{f-maj}. Phán quyết dựa trên một hạt chia và 6 luồng tính toán; kiểm thêm sau cho thấy recall của XGBoost đổi theo số luồng và với vài cấu hình luồng thì cùng luật cho ``tái lập được''.
+\item \emph{Caturkusuma}: phán quyết là của hạt chia 42. MAE qua năm hạt nằm trong \V{s-mae-lo}--\V{s-mae-hi} giờ; kiểm thêm sau cho thấy ở một số hạt khác cùng luật chỉ cho ``gần đúng'', vì MAE chạy lại thấp hơn số in quá 15\%.
+\item \emph{Mishra}: chạy lại \emph{từ gói công bố}; gói khác bài viết ở khoảng thời gian, số dự án, tỉ lệ build đạt, cách chia và siêu tham số. Trong CSV của gói, cột \code{tr\_status} là \code{passed} đúng ở các dòng có nhãn 1, trên cả 100.000 dòng, nên thêm cột này thì accuracy bằng \V{m-a3-acc}; bài in 94,67\% và 97,14\% cho hai nhóm cột tương ứng (Bảng 6 của bài), tôi không ra các số đó và chưa biết vì sao.
+\end{itemize}
+
+\textbf{Điểm sau khi đổi cách chia, cột đầu vào và nhãn} ở Bảng~\ref{tab:ladder}.
+
+\input{res_tab_ladder}
+
+\begin{itemize}
+\item Chia theo dòng để \V{f-shared} sự cố nằm ở cả hai phía. Xáo nhãn giữa các sự cố thì AUC của XGBoost vẫn \V{f-c0-perm}: ở cách chia này mô hình nhận ra được sự cố đã thấy.
+\item Đích của bài Caturkusuma là hiệu hai mốc giờ có sẵn trong đầu vào, nên phép trừ cho MAE \V{s-arith} giờ. Với đầu vào và quần thể của bài này, MAE không thấp hơn đoán trung vị.
+\item Các bước cộng dồn như G4 chỉ cho biết điểm còn bao nhiêu sau khi đổi cách chia, cột đầu vào và nhãn; chúng còn trượt phép kiểm L2 và L5 nên không phải điểm dự báo.
+\item Khối Fatimah chỉ có 57 sự cố nhãn 1 (khoảng 11 trong mỗi tập kiểm khi chia theo sự cố), nên số dao động mạnh. AUC của hồi quy logistic khi chia theo sự cố (\V{f-b1lr-lo}--\V{f-b1lr-hi}) nằm trong vùng mà nhãn ngẫu nhiên cũng cho ra: chưa chứng minh được mô hình này học được gì từ nhãn gốc.
+\end{itemize}
+\textbf{Đường học} của bài Caturkusuma (chỉ mô tả): với năm phần không xáo trộn, RMSE kiểm trung bình là \V{s-lc-rmse} giờ ở 19.927 dòng (từng phần từ \V{s-lc-min} đến \V{s-lc-max} giờ), gần mức khoảng 360 giờ đọc bằng mắt từ Hình 5 của bài (tr. 16). Số này lớn hơn nhiều so với RMSE \V{s-rmse} giờ ở cách chia ngẫu nhiên. Toàn bộ các bước sửa trên bài Fatimah ở Bảng~\ref{tab:abl} và Hình~\ref{fig:path}.
+
+\subsection*{B. Mô phỏng các luật giám sát}
+Ngưỡng ở mục \ref{sec:lui} được thử trên 3.232 phiếu tháng 5, không huấn luyện gì (Bảng~\ref{tab:sim}).
+\input{res_tab_sim}
+
+\subsection*{C. Mốc của bài này; bảng và hình chi tiết}
+\textbf{Danh sách ngày 02/5 bị cắt.} Số tháng 5 chỉ tính phiếu mở từ 01/5, nên danh sách 02/5 chỉ chấm 170 phiếu và thiếu 60 phiếu mở ngày 29--30/4 (37 phiếu trễ), vì chúng nằm trong khoảng trống 72 giờ trước tập kiểm. Tính đủ các phiếu đó thì thứ tự hiện tại trên phiếu mới là 608/1.078 = 56,4\% thay vì 54,8\%, và chọn ngẫu nhiên là 57,2\%\Do{}.
+
+\textbf{Định nghĩa danh sách ngày (FR-01) được đổi sau khi đã đếm hai mốc và trước khi huấn luyện mô hình nào}: mốc ngẫu nhiên giữ 56,9\%, mốc thứ tự hiện tại từ 50,8\% lên 54,8\%.
+
+\textbf{Lệch lớp.} Ở mốc của bài này, lớp ``trễ'' là đa số; ba cách xử lý (không xử lý, trọng số lớp, lấy mẫu lại chỉ trong phần học) cho AUC của LightGBM từ \V{imb-auc-lo} tới \V{imb-auc-hi}, và validation chọn ``không xử lý'' cho cả hai mô hình. Ở bài Fatimah, lớp 1 chỉ chiếm \V{f-share1}\% số dòng; không xử lý thì hồi quy logistic có F1 bằng \V{f-b7-lr-f1} ở ngưỡng 0,5. Đây là kết quả trên hai thiết lập này, không phải quy luật chung (Bảng~\ref{tab:imb}). Không cách xử lý nào đưa Precision@50 tới mức cổng đòi so với luật SQL (\V{sql5}\%); cao nhất trong sáu cấu hình là \V{p50max}\% (\V{p50max-name}), và cấu hình này không được validation chọn nên chỉ để mô tả.
+
+\textbf{Kiểm rò rỉ} (Bảng~\ref{tab:checks}). Các lần chạy làm theo bài trượt nhiều phép kiểm, đúng theo cách chia và cột mà bài mô tả; tôi giữ nguyên để so. Lần chạy của bài này và hai lần chạy ``sạch'' không trượt L1, L4--L8, L11. Một phép kiểm trượt mà \emph{chưa giải thích được}: khi chia theo sự cố rồi xáo nhãn, AUC trung bình là \V{f-b1-perm-xgb} (XGBoost) và \V{f-b1-perm-lr} (hồi quy logistic), cao hơn ngưỡng 0,60 đã khoá. Vì vậy chỉ nói được rằng chia theo sự cố bỏ \emph{phần lớn} hiệu ứng nhận ra sự cố.
+
+\input{res_tab_ref}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../03_derived/fig_04_precision_at_50.pdf}
+\caption{Precision@50 tháng 5/2016 của năm cách xếp, khoảng tin cậy 95\%. Cột R1 là thứ tự của luật hiện tại chỉ áp trên phiếu mới tới mốc 4 giờ, không đo quy trình hiện tại. Đường liền: sàn 65\%; đường đứt: mức cổng đòi (luật SQL + 5 điểm); dải xám: đích 75\%. Khoảng tin cậy của LightGBM dừng ở \V{R4-hi}\%, không tới đích 75\% (đầu trên chỉ chạm mép dải xám).}
+\label{fig:p50}
+\end{figure}
+
+\input{res_tab_imb}
+
+\input{res_tab_abl}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../03_derived/fig_02_cumulative_path.pdf}
+\caption{AUC khi cộng dồn các sửa đổi trên bài Fatimah (C0 tới G4), và mô hình của bài này (G5, khác quần thể nên không nối). Khoảng tin cậy không gồm dao động do cách chia: qua năm hạt, G1 của XGBoost nằm trong \V{f-g1-lo}--\V{f-g1-hi}, và hạt 42 (được vẽ) là cao nhất ở G1 và G3. G1--G4 còn trượt phép kiểm L2, L5: không phải điểm dự báo.}
+\label{fig:path}
+\end{figure}
+
+\input{res_tab_checks}
+
+\newpage
+{\small
+\phantomsection\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.1em}\setlength{\parsep}{0.05em}
+\bibitem{l1} \emph{Introduction to ML in Production}, bài giảng DDM501 Buổi 1.
+\bibitem{l2} \emph{Requirements Engineering and Setting Goals for ML Systems}, bài giảng DDM501 Buổi 2 (cây mục tiêu dẫn theo G. Hulten, \emph{Building Intelligent Systems}).
+\bibitem{uci} C. Amaral, M. Fantinato, S. Peres (2018). \emph{Incident management process enriched event log}. UCI ML Repository, \url{https://doi.org/10.24432/C57S4H}. CC BY 4.0.
+\bibitem{law91} Quốc hội. \emph{Luật Bảo vệ dữ liệu cá nhân}, số 91/2025/QH15, ngày 26/6/2025. Công báo số 971+972, 24/7/2025.
+\bibitem{nd356} Chính phủ. \emph{Nghị định 356/2025/NĐ-CP} quy định chi tiết Luật Bảo vệ dữ liệu cá nhân. Công báo số 18, 18/01/2026.
+\bibitem{sculley} D. Sculley và cộng sự (2015). Hidden Technical Debt in Machine Learning Systems. \emph{NeurIPS}.
+\bibitem{kapoor} S. Kapoor, A. Narayanan (2022). Leakage and the Reproducibility Crisis in ML-based Science. arXiv:2207.07048.
+\bibitem{perdomo} J. Perdomo, T. Zrnic, C. Mendler-Dünner, M. Hardt (2020). Performative Prediction. arXiv:2002.06673.
+\bibitem{fatimah} A. Fatimah, K. D. Tania, A. Meiriza (2025). Analisis Komparatif Model Data Mining dalam Prediksi Ketepatan Penyelesaian Service Level Agreement. \emph{JOISIE} 9(1), \url{https://doi.org/10.35145/joisie.v9i1.4943}.
+\bibitem{catur} R. M. Caturkusuma, F. Alzami, A. Nurhindarto và cộng sự (2025). Predicting IT Incident Duration using Machine Learning: A Case Study in IT Service Management. \emph{Sinkron} 9(1), \url{https://doi.org/10.33395/sinkron.v9i1.14310}.
+\bibitem{mishra} L. N. Mishra, A. Rangari, S. Nagrare, S. K. Nayak (2026). A taxonomy for detecting and preventing temporal data leakage in machine learning-based build prediction. \emph{PLoS ONE} 21(5): e0340167.
+\bibitem{saito} T. Saito, M. Rehmsmeier (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. \emph{PLoS ONE} 10(3).
+\bibitem{swain} A. K. Swain, V. R. Garza (2023). Key Factors in Achieving Service Level Agreements (SLA) for Information Technology (IT) Incident Resolution. \emph{Information Systems Frontiers} 25(2):819--834.
+\bibitem{saputra} A. Saputra, H. Soeparno, F. Gaol, B. Soewito, Y. Arifin (2026). Temporal Feature Leakage Inflates Classifier Discrimination in SLA Breach Prediction: A Dual-Protocol Evaluation. \emph{ICACSIS}, \url{https://doi.org/10.1109/icacsis71522.2026.11816954}.
+\bibitem{lgbm} LightGBM, \url{https://lightgbm.readthedocs.io} (Features; Booster.predict).
+\bibitem{sklcal} scikit-learn, \url{https://scikit-learn.org/stable/modules/calibration.html}.
+\bibitem{mlflow} MLflow Model Registry, \url{https://mlflow.org/docs/latest/ml/model-registry/}.
+\bibitem{fastapi} FastAPI, \url{https://fastapi.tiangolo.com/features/}.
+\bibitem{pgpriv} PostgreSQL, Privileges, \url{https://www.postgresql.org/docs/current/ddl-priv.html}.
+\bibitem{pgpart} PostgreSQL, Table Partitioning, \url{https://www.postgresql.org/docs/current/ddl-partitioning.html}.
+\bibitem{pgpitr} PostgreSQL, Continuous Archiving and Point-in-Time Recovery, \url{https://www.postgresql.org/docs/current/continuous-archiving.html}.
+\bibitem{feast} Feast, Point-in-time joins, \url{https://docs.feast.dev/getting-started/concepts/point-in-time-joins}.
+\bibitem{airflow} Apache Airflow, Architecture overview, \url{https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html}.
+\bibitem{kafka} Apache Kafka, Introduction, \url{https://kafka.apache.org/intro}.
+\bibitem{debezium} Debezium, Features, \url{https://debezium.io/documentation/reference/stable/features.html}.
+\bibitem{prom} Prometheus, Overview, \url{https://prometheus.io/docs/introduction/overview/}.
+\bibitem{grafana} Grafana Alerting, \url{https://grafana.com/docs/grafana/latest/alerting/}.
+\bibitem{compose} Docker Compose, \url{https://docs.docker.com/compose/}.
+\bibitem{azprice} Azure Retail Prices API, máy ảo Linux vùng southeastasia: B4s v2 0,211 và B2s v2 0,106 USD/giờ, \url{https://prices.azure.com/api/retail/prices}. Truy cập 28/12/2026; tính 730 giờ/tháng.
+\bibitem{azsize} Microsoft Learn, Bsv2 series, \url{https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/bsv2-series}.
+\end{thebibliography}
+}
+
+\end{document}

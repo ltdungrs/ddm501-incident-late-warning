@@ -1,0 +1,130 @@
+Collecting numpy==2.2.6 (from -r requirements.txt (line 1))
+  Downloading numpy-2.2.6-cp311-cp311-win_amd64.whl.metadata (60 kB)
+     --------------------------------------- 60.8/60.8 kB 75.3 kB/s eta 0:00:00
+Collecting pandas==2.3.3 (from -r requirements.txt (line 2))
+  Downloading pandas-2.3.3-cp311-cp311-win_amd64.whl.metadata (19 kB)
+Collecting scipy==1.16.3 (from -r requirements.txt (line 3))
+  Downloading scipy-1.16.3-cp311-cp311-win_amd64.whl.metadata (60 kB)
+     --------------------------------------- 60.8/60.8 kB 35.6 kB/s eta 0:00:00
+Collecting scikit-learn==1.8.0 (from -r requirements.txt (line 4))
+  Downloading scikit_learn-1.8.0-cp311-cp311-win_amd64.whl.metadata (11 kB)
+Collecting imbalanced-learn==0.14.2 (from -r requirements.txt (line 5))
+  Downloading imbalanced_learn-0.14.2-py3-none-any.whl.metadata (8.9 kB)
+Collecting xgboost==3.2.0 (from -r requirements.txt (line 6))
+  Downloading xgboost-3.2.0-py3-none-win_amd64.whl.metadata (2.1 kB)
+Collecting lightgbm==4.7.0 (from -r requirements.txt (line 7))
+  Downloading lightgbm-4.7.0-py3-none-win_amd64.whl.metadata (18 kB)
+Collecting optuna==5.1.0 (from -r requirements.txt (line 8))
+  Downloading optuna-5.1.0-py3-none-any.whl.metadata (15 kB)
+Collecting matplotlib==3.10.8 (from -r requirements.txt (line 9))
+  Downloading matplotlib-3.10.8-cp311-cp311-win_amd64.whl.metadata (52 kB)
+     --------------------------------------- 52.8/52.8 kB 40.1 kB/s eta 0:00:00
+Collecting joblib==1.5.3 (from -r requirements.txt (line 10))
+  Downloading joblib-1.5.3-py3-none-any.whl.metadata (5.5 kB)
+Collecting threadpoolctl==3.6.0 (from -r requirements.txt (line 11))
+  Downloading threadpoolctl-3.6.0-py3-none-any.whl.metadata (13 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.3.3->-r requirements.txt (line 2))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas==2.3.3->-r requirements.txt (line 2))
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.3.3->-r requirements.txt (line 2))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting sklearn-compat<0.2,>=0.1.6 (from imbalanced-learn==0.14.2->-r requirements.txt (line 5))
+  Downloading sklearn_compat-0.1.7-py3-none-any.whl.metadata (27 kB)
+Collecting narwhals>=1.15 (from lightgbm==4.7.0->-r requirements.txt (line 7))
+  Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting alembic>=1.5.0 (from optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting colorlog (from optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading colorlog-6.12.0-py3-none-any.whl.metadata (11 kB)
+Collecting packaging>=20.0 (from optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting sqlalchemy>=1.4.2 (from optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading sqlalchemy-2.1.10-cp311-cp311-win_amd64.whl.metadata (9.9 kB)
+Collecting tqdm (from optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+     -------------------------------------- 57.2/57.2 kB 602.1 kB/s eta 0:00:00
+Collecting PyYAML (from optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading pyyaml-6.0.5-cp311-cp311-win_amd64.whl.metadata (2.4 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.10.8->-r requirements.txt (line 9))
+  Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.10.8->-r requirements.txt (line 9))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.10.8->-r requirements.txt (line 9))
+  Downloading fonttools-4.69.1-cp311-cp311-win_amd64.whl.metadata (150 kB)
+     -------------------------------------- 150.5/150.5 kB 1.3 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.10.8->-r requirements.txt (line 9))
+  Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl.metadata (5.2 kB)
+Collecting pillow>=8 (from matplotlib==3.10.8->-r requirements.txt (line 9))
+  Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+Collecting pyparsing>=3 (from matplotlib==3.10.8->-r requirements.txt (line 9))
+  Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+Collecting Mako (from alembic>=1.5.0->optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting typing-extensions>=4.12 (from alembic>=1.5.0->optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting colorama (from colorlog->optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting MarkupSafe>=2.0 (from Mako->alembic>=1.5.0->optuna==5.1.0->-r requirements.txt (line 8))
+  Downloading markupsafe-3.0.4-cp311-cp311-win_amd64.whl.metadata (2.8 kB)
+Downloading numpy-2.2.6-cp311-cp311-win_amd64.whl (12.9 MB)
+   ---------------------------------------- 12.9/12.9 MB 11.3 MB/s eta 0:00:00
+Downloading pandas-2.3.3-cp311-cp311-win_amd64.whl (11.3 MB)
+   ---------------------------------------- 11.3/11.3 MB 6.4 MB/s eta 0:00:00
+Downloading scipy-1.16.3-cp311-cp311-win_amd64.whl (38.7 MB)
+   ---------------------------------------- 38.7/38.7 MB 3.8 MB/s eta 0:00:00
+Downloading scikit_learn-1.8.0-cp311-cp311-win_amd64.whl (8.1 MB)
+   ---------------------------------------- 8.1/8.1 MB 3.5 MB/s eta 0:00:00
+Downloading imbalanced_learn-0.14.2-py3-none-any.whl (236 kB)
+   ---------------------------------------- 236.1/236.1 kB 2.9 MB/s eta 0:00:00
+Downloading xgboost-3.2.0-py3-none-win_amd64.whl (101.7 MB)
+   ---------------------------------------- 101.7/101.7 MB 3.3 MB/s eta 0:00:00
+Downloading lightgbm-4.7.0-py3-none-win_amd64.whl (1.4 MB)
+   ---------------------------------------- 1.4/1.4 MB 873.0 kB/s eta 0:00:00
+Downloading optuna-5.1.0-py3-none-any.whl (442 kB)
+   ---------------------------------------- 442.8/442.8 kB 2.5 MB/s eta 0:00:00
+Downloading matplotlib-3.10.8-cp311-cp311-win_amd64.whl (8.1 MB)
+   ---------------------------------------- 8.1/8.1 MB 3.4 MB/s eta 0:00:00
+Downloading joblib-1.5.3-py3-none-any.whl (309 kB)
+   ---------------------------------------- 309.1/309.1 kB 1.7 MB/s eta 0:00:00
+Downloading threadpoolctl-3.6.0-py3-none-any.whl (18 kB)
+Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+   ---------------------------------------- 270.4/270.4 kB 2.8 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl (225 kB)
+   ---------------------------------------- 225.2/225.2 kB 3.4 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-win_amd64.whl (1.9 MB)
+   ---------------------------------------- 1.9/1.9 MB 1.3 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl (70 kB)
+   ---------------------------------------- 70.7/70.7 kB 484.0 kB/s eta 0:00:00
+Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+   ---------------------------------------- 510.6/510.6 kB 3.5 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ---------------------------------------- 140.0/140.0 kB 2.1 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
+   ---------------------------------------- 7.3/7.3 MB 4.7 MB/s eta 0:00:00
+Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+   -------------------------------------- 124.8/124.8 kB 271.5 kB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ---------------------------------------- 92.9/92.9 kB 757.9 kB/s eta 0:00:00
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ---------------------------------------- 506.3/506.3 kB 4.0 MB/s eta 0:00:00
+Downloading sklearn_compat-0.1.7-py3-none-any.whl (25 kB)
+Downloading sqlalchemy-2.1.10-cp311-cp311-win_amd64.whl (2.5 MB)
+   ---------------------------------------- 2.5/2.5 MB 3.4 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ---------------------------------------- 348.2/348.2 kB 2.7 MB/s eta 0:00:00
+Downloading colorlog-6.12.0-py3-none-any.whl (12 kB)
+Downloading pyyaml-6.0.5-cp311-cp311-win_amd64.whl (162 kB)
+   ---------------------------------------- 162.3/162.3 kB 1.9 MB/s eta 0:00:00
+Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+   ---------------------------------------- 80.3/80.3 kB 898.5 kB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ---------------------------------------- 45.6/45.6 kB 453.0 kB/s eta 0:00:00
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+   ---------------------------------------- 80.2/80.2 kB 1.1 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-win_amd64.whl (14 kB)
+Installing collected packages: pytz, tzdata, typing-extensions, threadpoolctl, PyYAML, pyparsing, pillow, packaging, numpy, narwhals, MarkupSafe, kiwisolver, joblib, fonttools, cycler, colorama, tqdm, sqlalchemy, scipy, python-dateutil, Mako, contourpy, colorlog, xgboost, scikit-learn, pandas, matplotlib, lightgbm, alembic, sklearn-compat, optuna, imbalanced-learn
+Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 PyYAML-6.0.5 alembic-1.20.1 colorama-0.4.6 colorlog-6.12.0 contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 imbalanced-learn-0.14.2 joblib-1.5.3 kiwisolver-1.5.1 lightgbm-4.7.0 matplotlib-3.10.8 narwhals-2.31.0 numpy-2.2.6 optuna-5.1.0 packaging-26.4 pandas-2.3.3 pillow-13.0.0 pyparsing-3.3.4 python-dateutil-4.0.0 pytz-2026.6 scikit-learn-1.8.0 scipy-1.16.3 sklearn-compat-0.1.7 sqlalchemy-2.1.10 threadpoolctl-3.6.0 tqdm-4.70.2 typing-extensions-4.16.0 tzdata-2026.6 xgboost-3.2.0
+

@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\caption{Cổng triển khai (ngưỡng khoá trước khi chạy), LightGBM}\label{tab:gate}
+\small\centering
+\begin{tabularx}{\linewidth}{l Y r r l}
+\toprule
+\hdr{Điều} & \hdr{Nội dung} & \hdr{Đo được} & \hdr{Yêu cầu} & \hdr{Kết quả}\\
+\midrule
+1 & Precision@50 $\ge$ 65\% & 70,6\% & 65,0\% & đạt\\
+2 & $\ge$ luật SQL + 5 điểm & 70,6\% & 75,2\% & \textbf{trượt}\\
+3 & $\ge$ hồi quy logistic + 2 điểm & 70,6\% & 72,7\% & \textbf{trượt}\\
+4 & ECE $\le$ 0,08 & 0,061 & 0,080 & đạt\\
+5 & Địa điểm thấp nhất đạt một nửa recall@50 gộp chung & 0,310 & 0,217 & đạt\\
+-- & p95 trong ngân sách & -- & -- & chưa đo\\
+\bottomrule
+\end{tabularx}
+\end{table}

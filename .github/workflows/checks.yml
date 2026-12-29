@@ -1,0 +1,34 @@
+name: checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+          cache: pip
+          cache-dependency-path: 02_experiments/requirements.txt
+      - name: Install pinned packages
+        run: python -m pip install -r 02_experiments/requirements.txt
+      - name: Checksums of saved results
+        run: |
+          (cd 02_experiments && sha256sum -c PROTOCOL_SHA256.txt)
+          (cd 02_experiments/raw && sha256sum -c --quiet SHA256SUMS)
+          (cd 03_derived && sha256sum -c --quiet SHA256SUMS)
+      - name: Unit tests
+        run: python 02_experiments/scripts/test_common.py
+      - name: README tables match metrics.json
+        run: python tools/readme_tables.py --check
+      - name: Rebuild derived tables and figures from saved predictions
+        run: |
+          cp -r 03_derived published_derived
+          python 02_experiments/scripts/50_collect.py
+          python tools/verify_derived.py published_derived 03_derived

@@ -1,0 +1,73 @@
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:09] F_A1-s42: done in 4.92 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:10] F_A2-s42: done in 1.38 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:13] F_A3-s42: done in 2.02 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:14] F_C0-s42: done in 1.26 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:16] F_B1-s42: done in 2.29 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:17] F_B2-s42: done in 1.07 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:18] F_B3-s42: done in 0.46 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:19] F_B4-s42: done in 0.68 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:19] F_B5-s42: done in 0.54 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:20] F_B6-s42: done in 0.5 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:20] F_B7-s42: done in 0.41 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:21] F_B8-s42: done in 0.44 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:22] F_G1-s42: done in 1.33 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:25] F_G2-s42: done in 1.24 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:26] F_G2none-s42: done in 1.15 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:27] F_G2weight-s42: done in 1.29 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:28] F_G3-s42: done in 1.3 s
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+WARNING _logistic.py:1170 UserWarning: Setting penalty=None will ignore the C and l1_ratio parameters
+[00:26:31] F_G4-s42: done in 2.2 s
+[00:26:31] block F finished in 28.81 s

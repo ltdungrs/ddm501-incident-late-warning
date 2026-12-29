@@ -1,0 +1,15 @@
+test_encoder_fit_on_train_only (__main__.T.test_encoder_fit_on_train_only) ... ok
+test_group_load_counts_other_open_tickets_at_t (__main__.T.test_group_load_counts_other_open_tickets_at_t) ... ok
+test_index_resampling_balances (__main__.T.test_index_resampling_balances) ... ok
+test_list_day_rule (__main__.T.test_list_day_rule) ... ok
+test_mcc_threshold_is_the_best_observed (__main__.T.test_mcc_threshold_is_the_best_observed) ... ok
+test_point_metrics_and_bootstrap_confusion (__main__.T.test_point_metrics_and_bootstrap_confusion) ... ok
+test_top50_weights_equal_expanded_list (__main__.T.test_top50_weights_equal_expanded_list) ... ok
+test_unknown_mapping (__main__.T.test_unknown_mapping) ... ok
+test_verdict_rules (__main__.T.test_verdict_rules) ... ok
+test_weighted_auc_ap_match_sklearn_with_expanded_rows (__main__.T.test_weighted_auc_ap_match_sklearn_with_expanded_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.826s
+
+OK

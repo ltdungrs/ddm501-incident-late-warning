@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\caption{Kiểm tự động giữa phần học và phần kiểm (\emph{trượt}: phát hiện vi phạm; \emph{lưu ý}: chỉ cảnh báo)}\label{tab:checks}
+\small\centering
+\begin{tabularx}{\linewidth}{Y c c c c c c c c }
+\toprule
+\hdr{Phép kiểm} & \rotatebox{90}{\hdr{F theo bài}} & \rotatebox{90}{\hdr{F chia sự cố}} & \rotatebox{90}{\hdr{F G4}} & \rotatebox{90}{\hdr{S theo bài}} & \rotatebox{90}{\hdr{S sạch}} & \rotatebox{90}{\hdr{M theo gói}} & \rotatebox{90}{\hdr{M sạch}} & \rotatebox{90}{\hdr{Bài này}}\\
+\midrule
+L1 Cùng sự cố/build ở hai phía & \textbf{trượt} & đạt & đạt & đạt & đạt & \textbf{trượt} & đạt & đạt\\
+L2 Dòng kiểm trùng hệt dòng học & đạt & đạt & \textbf{trượt} & \textbf{trượt} & đạt & \textbf{trượt} & đạt & đạt\\
+L3 Gần trùng giữa hai phía & \textbf{trượt} & lưu ý & lưu ý & lưu ý & lưu ý & \textbf{trượt} & lưu ý & lưu ý\\
+L4 Nhãn học biết sau giờ dự đoán của tập kiểm & \textbf{trượt} & \textbf{trượt} & đạt & \textbf{trượt} & đạt & \textbf{trượt} & đạt & đạt\\
+L5 Đáp án đã biết tại giờ của dòng kiểm & \textbf{trượt} & \textbf{trượt} & \textbf{trượt} & \textbf{trượt} & đạt & -- & -- & đạt\\
+L6 Đặc trưng chỉ có sau giờ dự đoán & \textbf{trượt} & \textbf{trượt} & đạt & \textbf{trượt} & đạt & đạt & đạt & đạt\\
+L7 Tiền xử lý nhìn thấy tập kiểm & \textbf{trượt} & \textbf{trượt} & đạt & \textbf{trượt} & đạt & \textbf{trượt} & đạt & đạt\\
+L8 Lấy mẫu lại ngoài phần học & đạt & đạt & đạt & -- & -- & -- & -- & đạt\\
+L9 Một đặc trưng đơn lẻ đoán quá đúng & lưu ý & đạt & đạt & -- & -- & đạt & đạt & đạt\\
+L10a Xáo nhãn phần học mà AUC vẫn lệch 0,5 & đạt & -- & đạt & -- & -- & -- & -- & đạt\\
+L10b Xáo nhãn giữa sự cố mà AUC vẫn cao & \textbf{trượt} & \textbf{trượt} & -- & -- & -- & \textbf{trượt} & -- & --\\
+L11 Còn giá trị thiếu sau xử lý & đạt & đạt & đạt & đạt & đạt & đạt & đạt & đạt\\
+L12 Giá trị ở tập kiểm chưa có ở phần học & đạt & lưu ý & đạt & lưu ý & đạt & đạt & lưu ý & đạt\\
+L13 Tập kiểm chấm hơn một lần & -- & -- & -- & -- & -- & -- & -- & đạt\\
+L14 Chênh PR-AUC học trừ kiểm quá 0,10 & đạt & lưu ý & lưu ý & -- & -- & đạt & lưu ý & lưu ý\\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\footnotesize\raggedright F, S, M là ba bài; ``--'' là không áp dụng hoặc không chạy. Ba lần chạy buộc phải đạt L1, L4--L8, L11: S sạch, M sạch và lần chạy của bài này. Ở lần chạy của bài này: L3 lưu ý vì 47,0\% dòng kiểm trùng một dòng học của sự cố \emph{khác} sau khi bỏ cột đếm và giờ; L14 lưu ý vì PR-AUC phần học của LightGBM cao hơn phần kiểm 0,107 (hồi quy logistic và luật SQL không vượt ngưỡng).\par}
+\end{table}

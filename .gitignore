@@ -1,0 +1,10 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+raw_original/
+published_derived/
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc

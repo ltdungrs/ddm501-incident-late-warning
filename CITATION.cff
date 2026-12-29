@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it and the data sources below."
+title: "Early warning of IT incidents that will be resolved late: experiments and design report"
+type: software
+authors:
+  - family-names: "Lê"
+    given-names: "Trung Dũng"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/ltdungrs/ddm501-incident-late-warning"
+references:
+  - type: data
+    title: "Incident management process enriched event log"
+    authors:
+      - family-names: "Amaral"
+        given-names: "C."
+      - family-names: "Fantinato"
+        given-names: "M."
+      - family-names: "Peres"
+        given-names: "S."
+    year: 2018
+    doi: 10.24432/C57S4H
+    publisher:
+      name: "UCI Machine Learning Repository"

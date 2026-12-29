@@ -1,0 +1,25 @@
+(141712, 36)
+closed rows 24985 incidents 24918 state never closed 0
+first closed 24918 made_sla {'true': 15803, 'false': 9115} priority {'3 - Moderate': 23466, '4 - Low': 774, '2 - High': 408, '1 - Critical': 270} impact {'2 - Medium': 23746, '3 - Low': 751, '1 - High': 421}
+  mismatch {'opened_by': (714, 417), 'resolved_at': (1556, 99)}
+last closed 24918 made_sla {'true': 15803, 'false': 9115} priority {'3 - Moderate': 23466, '4 - Low': 774, '2 - High': 408, '1 - Critical': 270} impact {'2 - Medium': 23746, '3 - Low': 751, '1 - High': 421}
+  mismatch {'opened_by': (714, 417), 'resolved_at': (1556, 99)}
+last row 24918 made_sla {'true': 15803, 'false': 9115} priority {'3 - Moderate': 23466, '4 - Low': 774, '2 - High': 408, '1 - Critical': 270} impact {'2 - Medium': 23746, '3 - Low': 751, '1 - High': 421}
+  mismatch {'opened_by': (714, 417), 'resolved_at': (1556, 99)}
+first row 24918 made_sla {'true': 24917, 'false': 1} priority {'3 - Moderate': 23681, '4 - Low': 741, '2 - High': 311, '1 - Critical': 185} impact {'2 - Medium': 23906, '3 - Low': 726, '1 - High': 286}
+  mismatch {'opened_by': (714, 417), 'location': (52, 6), 'category': (39, 7), 'subcategory': (69, 8), 'u_symptom': (5735, 5839), 'cmdb_ci': (24867, 24864), 'assignment_group': (906, 2157), 'assigned_to': (7140, 725), 'problem_id': (24677, 24538), 'rfc': (24820, 24742), 'caused_by': (24916, 24915), 'resolved_at': (1556, 99)}
+{'count': 24918.0, 'mean': 315.33, 'std': 533.18, 'min': 0.0, '5%': 120.3, '25%': 120.98, '50%': 145.87, '75%': 319.66, '95%': 867.12, '99%': 2926.66, 'max': 8190.62}
+zero 9 neg 0 <=1h 21 min pos 2.0 max days 341.27569444444447
+        number        opened_at       closed_at
+3   INC0000045  29/2/2016 01:16  5/3/2016 12:00
+12  INC0000047  29/2/2016 04:40  6/3/2016 10:00
+19  INC0000057  29/2/2016 06:10  6/3/2016 03:00
+23  INC0000060  29/2/2016 06:38  7/3/2016 13:00
+31  INC0000062  29/2/2016 06:58  5/3/2016 16:00
+opened month {Period('2016-02', 'M'): 207, Period('2016-03', 'M'): 8995, Period('2016-04', 'M'): 7934, Period('2016-05', 'M'): 7508, Period('2016-06', 'M'): 5, Period('2016-07', 'M'): 14, Period('2016-08', 'M'): 15, Period('2016-09', 'M'): 12, Period('2016-10', 'M'): 16, Period('2016-11', 'M'): 26, Period('2016-12', 'M'): 37, Period('2017-01', 'M'): 94, Period('2017-02', 'M'): 55}
+closed month {Period('2016-02', 'M'): 1, Period('2016-03', 'M'): 5848, Period('2016-04', 'M'): 8326, Period('2016-05', 'M'): 8425, Period('2016-06', 'M'): 1598, Period('2016-07', 'M'): 205, Period('2016-08', 'M'): 71, Period('2016-09', 'M'): 60, Period('2016-10', 'M'): 69, Period('2016-11', 'M'): 63, Period('2016-12', 'M'): 63, Period('2017-01', 'M'): 78, Period('2017-02', 'M'): 111}
+F rows 138571 pos 345 pos incidents 57 all incidents 23362
+y constant within incident True opened_at distinct 18825 incidents sharing opened_at 8284
+pos events per incident {'count': 57.0, 'mean': 6.052631578947368, 'std': 3.3828403779304144, 'min': 3.0, '25%': 4.0, '50%': 5.0, '75%': 7.0, 'max': 23.0}
+pos by opened month {Period('2016-02', 'M'): 1, Period('2016-03', 'M'): 23, Period('2016-04', 'M'): 10, Period('2016-05', 'M'): 18, Period('2017-02', 'M'): 5}
+dup rows on 10 features+y 239

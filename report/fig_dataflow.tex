@@ -1,0 +1,49 @@
+% Data flow: training path (left, periodic) and inference path (right, every 5 minutes), shared history and features.
+\begin{tikzpicture}[
+  font=\footnotesize, y=0.93cm,
+  box/.style={draw=black!70, fill=white, rounded corners=2pt, align=center, text width=3.7cm, minimum height=0.95cm, inner sep=3pt},
+  shared/.style={box, fill=blue!8, draw=blue!60!black},
+  tr/.style={box, fill=violet!7, draw=violet!70!black},
+  inf/.style={box, fill=orange!10, draw=orange!70!black},
+  trn/.style={-{Stealth[length=2.2mm]}, semithick, draw=violet!70!black},
+  infr/.style={-{Stealth[length=2.2mm]}, semithick, draw=orange!75!black},
+  a/.style={-{Stealth[length=2.2mm]}, semithick},
+  fb/.style={-{Stealth[length=2.2mm]}, semithick, dashed, draw=red!70!black},
+  t/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center}
+]
+\node[shared, fill=black!10, draw=black!70] (itsm) at (7,10.3) {\textbf{ITSM}: phiếu và nhật ký cập nhật};
+\node[shared, text width=5.2cm] (ing)  at (7,8.65) {Nạp: kiểm lược đồ, khử trùng,\\khử nhận dạng mã người};
+\node[shared] (hist) at (7,7.0) {Lịch sử sự kiện (chỉ thêm)};
+\node[shared] (feat) at (7,4.6) {Cùng một hàm\\\texttt{features(events, t0)}};
+
+\node[tr] (label) at (1.4,6.0) {Chọn phiếu mở $\ge$ 72 giờ trước mốc cắt; gắn nhãn trễ};
+\node[tr] (train) at (1.4,3.4) {Bảng tỉ lệ; chia theo thời gian, huấn luyện, hiệu chỉnh};
+\node[tr] (gate)  at (1.4,1.65) {Kiểm bảng mới; cổng mô hình so với luật SQL; người duyệt};
+\node[tr] (reg)   at (1.4,-0.1) {Kho bảng và mô hình: bí danh @champion};
+
+\node[inf] (pick) at (12.6,6.0) {Phiếu vừa đủ 4 giờ, còn mở (mỗi 5 phút)};
+\node[inf] (scr)  at (12.6,3.4) {Chấm xác suất + luật chặn};
+\node[inf] (out)  at (12.6,1.8) {Điểm, hạng, 3 lý do ghi vào phiếu};
+\node[inf] (human) at (12.6,0.2) {Điều phối viên quyết: can thiệp, bỏ qua, báo sai};
+
+\draw[a] (itsm) -- node[t]{sự kiện (webhook + kéo bù)} (ing);
+\draw[a] (ing) -- node[t]{sự kiện đã kiểm} (hist);
+\draw[trn] ([yshift=-1.2mm]hist.west) -| node[t, pos=0.25]{toàn bộ lịch sử} (label.north);
+\draw[trn] (label.east) -| node[t, pos=0.25]{mã phiếu, t0} ([xshift=-12mm]feat.north);
+\draw[trn] (label) -- node[t]{nhãn (không qua \texttt{features})} (train);
+\draw[a] (hist) -- node[t, pos=0.62]{sự kiện $\le$ t0} (feat);
+\node[box, fill=green!8, draw=green!50!black, text width=4.6cm] (mon) at (7,-0.85) {Giám sát: nhãn từ 72 giờ, độ trôi, số đo trên nhóm đối chứng, lùi bậc};
+\draw[a] ([yshift=2.8mm]hist.west) -| node[t, pos=0.75, rotate=90]{sự kiện, giờ giải quyết (nhãn)} (-1.15,-0.85) -- (mon.west);
+\draw[a] (human.south) |- node[t, pos=0.75]{điểm đã chấm, phản hồi} (mon.east);
+\draw[a] ([xshift=-22mm]mon.north) |- node[t, pos=0.25, rotate=90]{kích hoạt huấn luyện sớm} (train.east);
+\draw[trn] ([yshift=-3mm]feat.west) -| node[t, pos=0.3]{đặc trưng} ([xshift=15mm]train.north);
+\draw[trn] (train) -- node[t, right=1.5mm]{ứng viên} (gate);
+\draw[trn] (gate) -- node[t, right=1.5mm]{bản đạt} (reg);
+\draw[infr] (hist.east) -| node[t, pos=0.25]{phiếu đang mở} (pick.north);
+\draw[infr] (pick.south) |- node[t, pos=0.25]{mã phiếu, t0} (feat.east);
+\draw[infr] ([yshift=-3mm]feat.east) -| node[t, pos=0.3]{véc-tơ đặc trưng} ([xshift=-12mm]scr.north);
+\draw[infr] (scr) -- node[t]{xác suất} (out);
+\draw[infr] (out) -- node[t]{danh sách xếp hạng} (human);
+\draw[infr] (reg.east) -- ++(2.7,0) |- node[t, pos=0.25]{bảng hoặc\\mô hình} (scr.west);
+\draw[fb] (human.east) -- ++(0.55,0) |- node[t, pos=0.25, rotate=90]{hành động, phản hồi, giờ giải quyết thật} (itsm.east);
+\end{tikzpicture}

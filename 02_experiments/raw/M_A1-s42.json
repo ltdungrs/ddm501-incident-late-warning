@@ -1,0 +1,507 @@
+{
+ "run_id": "M-A1-s42",
+ "block": "M",
+ "positive_class": "build_passed",
+ "config": {
+  "split": "row",
+  "seed": 42,
+  "features": [
+   "git_diff_src_churn",
+   "gh_diff_files_added",
+   "gh_diff_files_deleted",
+   "gh_diff_files_modified",
+   "gh_diff_src_files",
+   "gh_diff_doc_files",
+   "gh_diff_other_files",
+   "gh_sloc",
+   "gh_num_commits_on_files_touched",
+   "code_churn_rate",
+   "files_changed_total",
+   "tr_build_number",
+   "gh_diff_tests_added",
+   "gh_diff_tests_deleted",
+   "gh_test_lines_per_kloc",
+   "gh_test_cases_per_kloc",
+   "gh_asserts_cases_per_kloc",
+   "gh_team_size",
+   "gh_num_commit_comments",
+   "core_team_contribution",
+   "gh_project_name",
+   "gh_lang",
+   "git_branch",
+   "gh_repo_age",
+   "gh_repo_num_commits",
+   "project_maturity_days",
+   "commit_volume",
+   "build_hour",
+   "build_day_of_week",
+   "build_month",
+   "build_is_weekend"
+  ],
+  "preprocessing_fit": "all",
+  "rf_from_paper_page_8": false,
+  "constant_columns_removed": [
+   "commit_frequency",
+   "total_comments",
+   "comment_density"
+  ]
+ },
+ "models": {
+  "RF": {
+   "test": {
+    "n": 20000,
+    "n_class1": 12092,
+    "n_class0": 7908,
+    "minority_class": 0,
+    "threshold": 0.5,
+    "threshold_rule": "p > 0.5",
+    "confusion": {
+     "tp": 11311,
+     "fp": 2642,
+     "fn": 781,
+     "tn": 5266
+    },
+    "majority_class": 1,
+    "majority_baseline_accuracy": 0.6046,
+    "accuracy": 0.82885,
+    "balanced_accuracy": 0.8006598919328815,
+    "mcc": 0.6401534801507658,
+    "class1": {
+     "precision": 0.8106500394180463,
+     "recall": 0.9354118425405227,
+     "f1": 0.8685736225763102
+    },
+    "class0": {
+     "precision": 0.8708450471308087,
+     "recall": 0.6659079413252402,
+     "f1": 0.7547115729129344
+    },
+    "minority": {
+     "precision": 0.8708450471308087,
+     "recall": 0.6659079413252402,
+     "f1": 0.7547115729129344
+    },
+    "auc_hard": 0.8006598919328813,
+    "auc_prob": 0.91411324195332,
+    "pr_auc_class1": 0.9387855842389589,
+    "pr_auc_minority": 0.8901736976714665,
+    "prevalence_minority": 0.3954,
+    "prevalence_class1": 0.6046
+   },
+   "train": {
+    "n": 80000,
+    "n_class1": 48369,
+    "n_class0": 31631,
+    "minority_class": 0,
+    "threshold": 0.5,
+    "threshold_rule": "p > 0.5",
+    "confusion": {
+     "tp": 45549,
+     "fp": 10114,
+     "fn": 2820,
+     "tn": 21517
+    },
+    "majority_class": 1,
+    "majority_baseline_accuracy": 0.6046125,
+    "accuracy": 0.838325,
+    "balanced_accuracy": 0.8109742912016398,
+    "mcc": 0.6609637962681175,
+    "class1": {
+     "precision": 0.818299408943104,
+     "recall": 0.9416981951249768,
+     "f1": 0.8756728698861889
+    },
+    "class0": {
+     "precision": 0.8841270493487283,
+     "recall": 0.6802503872783029,
+     "f1": 0.768903659233848
+    },
+    "minority": {
+     "precision": 0.8841270493487283,
+     "recall": 0.6802503872783029,
+     "f1": 0.768903659233848
+    },
+    "auc_hard": 0.8109742912016399,
+    "auc_prob": 0.9263286302510584,
+    "pr_auc_class1": 0.9485186953097062,
+    "pr_auc_minority": 0.9037619518239195,
+    "prevalence_minority": 0.3953875,
+    "prevalence_class1": 0.6046125
+   },
+   "calibration_before": {
+    "brier": 0.1313988353013719,
+    "ece": 0.11560434638966346,
+    "slope": 2.319864885639375,
+    "intercept": -0.5863733473680499
+   },
+   "seconds": 2.79,
+   "train_minus_test": {
+    "pr_auc_minority": 0.013588254152453016,
+    "balanced_accuracy": 0.010314399268758323
+   }
+  },
+  "LR": {
+   "test": {
+    "n": 20000,
+    "n_class1": 12092,
+    "n_class0": 7908,
+    "minority_class": 0,
+    "threshold": 0.5,
+    "threshold_rule": "p > 0.5",
+    "confusion": {
+     "tp": 10907,
+     "fp": 6505,
+     "fn": 1185,
+     "tn": 1403
+    },
+    "majority_class": 1,
+    "majority_baseline_accuracy": 0.6046,
+    "accuracy": 0.6155,
+    "balanced_accuracy": 0.5397082994295463,
+    "mcc": 0.11568770831405398,
+    "class1": {
+     "precision": 0.6264070755800597,
+     "recall": 0.9020013231888853,
+     "f1": 0.7393573752711496
+    },
+    "class0": {
+     "precision": 0.5421174652241113,
+     "recall": 0.17741527567020737,
+     "f1": 0.26733993902439024
+    },
+    "minority": {
+     "precision": 0.5421174652241113,
+     "recall": 0.17741527567020737,
+     "f1": 0.26733993902439024
+    },
+    "auc_hard": 0.5397082994295463,
+    "auc_prob": 0.6190821682226852,
+    "pr_auc_class1": 0.7060185271207058,
+    "pr_auc_minority": 0.49872408717997363,
+    "prevalence_minority": 0.3954,
+    "prevalence_class1": 0.6046
+   },
+   "train": {
+    "n": 80000,
+    "n_class1": 48369,
+    "n_class0": 31631,
+    "minority_class": 0,
+    "threshold": 0.5,
+    "threshold_rule": "p > 0.5",
+    "confusion": {
+     "tp": 43658,
+     "fp": 25752,
+     "fn": 4711,
+     "tn": 5879
+    },
+    "majority_class": 1,
+    "majority_baseline_accuracy": 0.6046125,
+    "accuracy": 0.6192125,
+    "balanced_accuracy": 0.5442324388359321,
+    "mcc": 0.12762974292950835,
+    "class1": {
+     "precision": 0.6289871776401095,
+     "recall": 0.9026029068204842,
+     "f1": 0.7413545708487931
+    },
+    "class0": {
+     "precision": 0.5551463644948064,
+     "recall": 0.18586197085137998,
+     "f1": 0.27848700883446625
+    },
+    "minority": {
+     "precision": 0.5551463644948064,
+     "recall": 0.18586197085137998,
+     "f1": 0.27848700883446625
+    },
+    "auc_hard": 0.5442324388359321,
+    "auc_prob": 0.6245070606719371,
+    "pr_auc_class1": 0.7076532668318756,
+    "pr_auc_minority": 0.5046187154731809,
+    "prevalence_minority": 0.3953875,
+    "prevalence_class1": 0.6046125
+   },
+   "calibration_before": {
+    "brier": 0.22949221833448114,
+    "ece": 0.021348276298990516,
+    "slope": 0.9470325511970016,
+    "intercept": 0.022557458910077467
+   },
+   "seconds": 0.34,
+   "train_minus_test": {
+    "pr_auc_minority": 0.005894628293207305,
+    "balanced_accuracy": 0.004524139406385741
+   }
+  },
+  "GB": {
+   "test": {
+    "n": 20000,
+    "n_class1": 12092,
+    "n_class0": 7908,
+    "minority_class": 0,
+    "threshold": 0.5,
+    "threshold_rule": "p > 0.5",
+    "confusion": {
+     "tp": 11079,
+     "fp": 2732,
+     "fn": 1013,
+     "tn": 5176
+    },
+    "majority_class": 1,
+    "majority_baseline_accuracy": 0.6046,
+    "accuracy": 0.81275,
+    "balanced_accuracy": 0.7853763324543865,
+    "mcc": 0.6036810504066722,
+    "class1": {
+     "precision": 0.8021866628050105,
+     "recall": 0.9162256037049289,
+     "f1": 0.8554221518743003
+    },
+    "class0": {
+     "precision": 0.8363225076749071,
+     "recall": 0.6545270612038442,
+     "f1": 0.7343406398524509
+    },
+    "minority": {
+     "precision": 0.8363225076749071,
+     "recall": 0.6545270612038442,
+     "f1": 0.7343406398524509
+    },
+    "auc_hard": 0.7853763324543865,
+    "auc_prob": 0.8870357398203722,
+    "pr_auc_class1": 0.9140882986691535,
+    "pr_auc_minority": 0.8580273590498038,
+    "prevalence_minority": 0.3954,
+    "prevalence_class1": 0.6046
+   },
+   "train": {
+    "n": 80000,
+    "n_class1": 48369,
+    "n_class0": 31631,
+    "minority_class": 0,
+    "threshold": 0.5,
+    "threshold_rule": "p > 0.5",
+    "confusion": {
+     "tp": 44654,
+     "fp": 10512,
+     "fn": 3715,
+     "tn": 21119
+    },
+    "majority_class": 1,
+    "majority_baseline_accuracy": 0.6046125,
+    "accuracy": 0.8221625,
+    "balanced_accuracy": 0.7954312011846214,
+    "mcc": 0.6244063131650612,
+    "class1": {
+     "precision": 0.8094478483123663,
+     "recall": 0.923194608116769,
+     "f1": 0.8625875307866905
+    },
+    "class0": {
+     "precision": 0.850406700491262,
+     "recall": 0.6676677942524738,
+     "f1": 0.7480386079872487
+    },
+    "minority": {
+     "precision": 0.850406700491262,
+     "recall": 0.6676677942524738,
+     "f1": 0.7480386079872487
+    },
+    "auc_hard": 0.7954312011846214,
+    "auc_prob": 0.8985736775277536,
+    "pr_auc_class1": 0.9238770387163066,
+    "pr_auc_minority": 0.8722033738055048,
+    "prevalence_minority": 0.3953875,
+    "prevalence_class1": 0.6046125
+   },
+   "calibration_before": {
+    "brier": 0.1417274643005103,
+    "ece": 0.09963553455321733,
+    "slope": 1.9625409853208777,
+    "intercept": -0.3926656133504354
+   },
+   "seconds": 52.57,
+   "train_minus_test": {
+    "pr_auc_minority": 0.014176014755701072,
+    "balanced_accuracy": 0.010054868730234867
+   }
+  }
+ },
+ "counts": {
+  "train": {
+   "n": 80000,
+   "passed_share": 0.6046125,
+   "builds": 17589
+  },
+  "test": {
+   "n": 20000,
+   "passed_share": 0.6046,
+   "builds": 11275
+  }
+ },
+ "checks": [
+  {
+   "run_id": "M-A1-s42/RF",
+   "check_id": "L14",
+   "value": 0.013588254152453016,
+   "threshold": "<= 0.10",
+   "status": "PASS",
+   "detail": "train minus test PR-AUC (minority class)"
+  },
+  {
+   "run_id": "M-A1-s42/LR",
+   "check_id": "L14",
+   "value": 0.005894628293207305,
+   "threshold": "<= 0.10",
+   "status": "PASS",
+   "detail": "train minus test PR-AUC (minority class)"
+  },
+  {
+   "run_id": "M-A1-s42/GB",
+   "check_id": "L14",
+   "value": 0.014176014755701072,
+   "threshold": "<= 0.10",
+   "status": "PASS",
+   "detail": "train minus test PR-AUC (minority class)"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L1",
+   "value": 10769,
+   "threshold": "0",
+   "status": "FAIL",
+   "detail": "incidents present on both sides"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L2",
+   "value": 0.96875,
+   "threshold": "<= 0.01",
+   "status": "FAIL",
+   "detail": "share of test rows identical to a train row on all features; identical including label: 0.968750"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L3",
+   "value": 0.9856,
+   "threshold": "no same-incident pair",
+   "status": "FAIL",
+   "detail": "after dropping count/time columns ['build_day_of_week', 'build_hour', 'build_is_weekend', 'build_month', 'commit_volume', 'files_changed_total', 'gh_diff_doc_files', 'gh_diff_files_added', 'gh_diff_files_deleted', 'gh_diff_files_modified', 'gh_diff_other_files', 'gh_diff_src_files', 'gh_diff_tests_added', 'gh_diff_tests_deleted', 'gh_num_commit_comments', 'gh_num_commits_on_files_touched', 'gh_repo_age', 'gh_repo_num_commits', 'gh_team_size', 'project_maturity_days', 'tr_build_number']: test rows with a same-incident near twin in train: 19373; share of test rows with any near twin: 0.985600"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L4",
+   "value": 1581019,
+   "threshold": "<= 0",
+   "status": "FAIL",
+   "detail": "build id used as the order of time (the file has no full timestamp): latest training build 1584173, earliest test build 3154"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L5",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "no per-row prediction time in this file"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L6",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "features only available after prediction time: none"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L7",
+   "value": 0,
+   "threshold": "1",
+   "status": "FAIL",
+   "detail": "encoder classes, medians, kept columns and encoded training matrix unchanged when all non-training rows are replaced"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L8",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "no resampling"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L9",
+   "value": 0.6223859103055968,
+   "threshold": "<= 0.90 (WARN from 0.80)",
+   "status": "PASS",
+   "detail": "max single-feature AUC on test: gh_repo_age; all: gh_repo_age=0.6224; project_maturity_days=0.6224; gh_test_lines_per_kloc=0.6141; gh_project_name=0.6088; gh_repo_num_commits=0.6083; commit_volume=0.6083; gh_sloc=0.6079; gh_asserts_cases_per_kloc=0.5953; build_month=0.5791; gh_test_cases_per_kloc=0.5730; tr_build_number=0.5574; gh_team_size=0.5571; git_branch=0.5396; gh_diff_files_modified=0.5306; build_hour=0.5306; files_changed_total=0.5256; gh_num_commits_on_files_touched=0.5233; gh_diff_other_files=0.5200; build_day_of_week=0.5182; git_diff_src_churn=0.5174; code_churn_rate=0.5174; gh_diff_src_files=0.5165; core_team_contribution=0.5119; gh_lang=0.5083; gh_diff_files_deleted=0.5070; build_is_weekend=0.5065; gh_diff_files_added=0.5064; gh_num_commit_comments=0.5054; gh_diff_doc_files=0.5006; gh_diff_tests_deleted=0.5001; gh_diff_tests_added=0.5001"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L10a",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "not run for block M by the protocol"
+  },
+  {
+   "run_id": "M-A1-s42/RF",
+   "check_id": "L10b",
+   "value": 0.7975842613036561,
+   "threshold": "<= 0.60",
+   "status": "FAIL",
+   "detail": "labels permuted between builds before the split, seeds [42, 7, 13, 21, 99], AUC: [0.7667599862272035, 0.8083156049917779, 0.7930191340762175, 0.8080670083614707, 0.8117595728616114]"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L11",
+   "value": 0,
+   "threshold": "0",
+   "status": "PASS",
+   "detail": "missing values / '?' left after preprocessing; missing per column before preprocessing: none"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L12",
+   "value": 0.0006,
+   "threshold": "<= 0.05 per column",
+   "status": "PASS",
+   "detail": "share of test rows with a category unseen in train: gh_project_name=0.0000; gh_lang=0.0000; git_branch=0.0006"
+  },
+  {
+   "run_id": "M-A1-s42",
+   "check_id": "L13",
+   "value": null,
+   "threshold": "",
+   "status": "NA",
+   "detail": "single scoring of the test set applies to block R"
+  }
+ ],
+ "env": {
+  "hostname": "Lenovo Legion Y545",
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "logical_cpus": 12,
+  "ram_gb": 31.9,
+  "os": "Windows 10 10.0.26300",
+  "python": "3.11.9",
+  "n_jobs": 6,
+  "libraries": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "scipy": "1.16.3",
+   "scikit-learn": "1.8.0",
+   "imbalanced-learn": "0.14.2",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.7.0",
+   "optuna": "5.1.0",
+   "matplotlib": "3.10.8",
+   "joblib": "1.5.3",
+   "threadpoolctl": "3.6.0"
+  },
+  "mains_power": true,
+  "command": "python scripts/40_mishra.py"
+ },
+ "start_utc": "2026-12-28T17:53:16Z",
+ "end_utc": "2026-12-28T17:54:31Z",
+ "seconds": 75.0
+}

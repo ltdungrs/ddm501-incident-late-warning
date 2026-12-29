@@ -1,0 +1,39 @@
+\begin{table}[!htbp]
+\caption{Bài Fatimah: đổi từng thứ một (B1--B8), rồi cộng dồn (G1--G4). G5 là mô hình của bài này, khác quần thể nên chỉ đặt cạnh. AUC tính trên xác suất; KTC: khoảng tin cậy 95\%; ``5 hạt'': khoảng qua năm cách chia; $\Delta$AUC: B1--B8 và G1 so với C0, G2--G4 so với bước ngay trước; MCC: hệ số tương quan Matthews (1 là đúng hoàn toàn, 0 như đoán ngẫu nhiên); PR-AUC lớp ít: chất lượng xếp hạng lớp hiếm hơn, đọc cùng tỉ lệ ở cột cuối (nhãn lớp: tỉ lệ trong phần kiểm). B5, G3, G4 dùng nhãn trễ 72 giờ nên PR-AUC của chúng không so được với các dòng khác (lớp ít của G3 là lớp 0, của G4 là lớp 1); ba bước này đã loại 1.556 sự cố thiếu \code{resolved\_at}, nên tỉ lệ trễ cao hơn thực tế. G1--G4 còn trượt phép kiểm rò rỉ: không phải điểm dự báo.}\label{tab:abl}
+\scriptsize\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{l l L{4.1cm} l l l r L{1.0cm} l}
+\toprule
+\hdr{Mã} & \hdr{Mô hình} & \hdr{Đổi gì} & \hdr{AUC [KTC]} & \hdr{5 hạt} & \hdr{$\Delta$AUC [KTC]} & \hdr{MCC} & \hdr{PR-AUC lớp ít} & \hdr{Lớp ít}\\
+\midrule
+C0 & XGBoost & gốc: làm theo bài (hạt 42) & 1,000 [0,999; 1,000] & -- & -- & 0,904 & 0,952 & 1: 0,25\%\\
+C0 & Logistic & gốc: làm theo bài (hạt 42) & 0,659 [0,534; 0,753] & -- & -- & 0,036 & 0,007 & 1: 0,25\%\\
+B1 & XGBoost & chia theo sự cố & 0,924 [0,808; 0,995] & 0,767--0,940 & -0,075 [-0,192; -0,005] & 0,369 & 0,338 & 1: 0,22\%\\
+B1 & Logistic & chia theo sự cố & 0,635 [0,465; 0,786] & 0,602--0,653 & -0,024 [-0,228; 0,169] & 0,032 & 0,003 & 1: 0,22\%\\
+B2 & XGBoost & chia theo thời gian & 0,841 [0,758; 0,914] & -- & -0,158 [-0,241; -0,086] & 0,089 & 0,049 & 1: 0,28\%\\
+B2 & Logistic & chia theo thời gian & 0,624 [0,480; 0,753] & -- & -0,035 [-0,204; 0,146] & 0,022 & 0,005 & 1: 0,28\%\\
+B3 & XGBoost & bỏ cột \code{closed\_code} (mã đóng) & 0,999 [0,998; 1,000] & -- & -0,001 [-0,002; 0,000] & 0,855 & 0,944 & 1: 0,25\%\\
+B3 & Logistic & bỏ cột \code{closed\_code} (mã đóng) & 0,635 [0,501; 0,738] & -- & -0,024 [-0,087; 0,018] & 0,027 & 0,005 & 1: 0,25\%\\
+B4 & XGBoost & bỏ cột \code{opened\_at} (giờ mở) & 0,997 [0,993; 0,999] & -- & -0,003 [-0,007; 0,000] & 0,736 & 0,707 & 1: 0,25\%\\
+B4 & Logistic & bỏ cột \code{opened\_at} (giờ mở) & 0,656 [0,538; 0,751] & -- & -0,003 [-0,017; 0,012] & 0,032 & 0,008 & 1: 0,25\%\\
+B5 & XGBoost & nhãn trễ 72 giờ & 0,929 [0,925; 0,932] & -- & -0,071 [-0,075; -0,067] & 0,689 & 0,926 & 0: 49,42\%\\
+B5 & Logistic & nhãn trễ 72 giờ & 0,771 [0,765; 0,778] & -- & 0,112 [0,020; 0,224] & 0,420 & 0,712 & 0: 49,42\%\\
+B6 & XGBoost & mã hoá biến chữ chỉ học trên phần học & 1,000 [0,999; 1,000] & -- & 0,000 [0,000; 0,000] & 0,926 & 0,954 & 1: 0,25\%\\
+B6 & Logistic & mã hoá biến chữ chỉ học trên phần học & 0,659 [0,533; 0,753] & -- & -0,001 [-0,001; 0,000] & 0,036 & 0,007 & 1: 0,25\%\\
+B7 & XGBoost & không xử lý lệch lớp & 1,000 [1,000; 1,000] & -- & 0,000 [0,000; 0,001] & 0,926 & 0,979 & 1: 0,25\%\\
+B7 & Logistic & không xử lý lệch lớp & 0,657 [0,520; 0,758] & -- & -0,002 [-0,022; 0,016] & 0,000 & 0,007 & 1: 0,25\%\\
+B8 & XGBoost & trọng số lớp & 1,000 [1,000; 1,000] & -- & 0,000 [0,000; 0,001] & 0,894 & 0,986 & 1: 0,25\%\\
+B8 & Logistic & trọng số lớp & 0,659 [0,531; 0,755] & -- & 0,000 [-0,006; 0,007] & 0,031 & 0,006 & 1: 0,25\%\\
+G1 & XGBoost & gộp B1, B4, B6; ngưỡng chọn trên validation & 0,914 [0,836; 0,978] & 0,718--0,914 & -0,086 [-0,164; -0,021] & 0,341 & 0,189 & 1: 0,22\%\\
+G1 & Logistic & gộp B1, B4, B6; ngưỡng chọn trên validation & 0,625 [0,444; 0,775] & 0,563--0,752 & -0,034 [-0,245; 0,157] & 0,001 & 0,003 & 1: 0,22\%\\
+G2 & XGBoost & G1, thêm bỏ \code{closed\_code} & 0,872 [0,770; 0,959] & 0,677--0,880 & -0,041 [-0,091; 0,004] & 0,228 & 0,146 & 1: 0,22\%\\
+G2 & Logistic & G1, thêm bỏ \code{closed\_code} & 0,641 [0,456; 0,795] & 0,528--0,804 & 0,016 [-0,012; 0,050] & 0,005 & 0,004 & 1: 0,22\%\\
+G3 & XGBoost & G2, thêm nhãn 72 giờ & 0,848 [0,839; 0,858] & 0,840--0,848 & -0,024 [-0,113; 0,082] & 0,506 & 0,847 & 0: 49,11\%\\
+G3 & Logistic & G2, thêm nhãn 72 giờ & 0,775 [0,767; 0,783] & 0,768--0,775 & 0,134 [-0,016; 0,330] & 0,437 & 0,709 & 0: 49,11\%\\
+G4 & XGBoost & G3, thêm chia theo thời gian & 0,829 [0,819; 0,838] & -- & -0,019 [-0,034; -0,003] & 0,489 & 0,770 & 1: 40,20\%\\
+G4 & Logistic & G3, thêm chia theo thời gian & 0,768 [0,759; 0,776] & -- & -0,007 [-0,019; 0,005] & 0,444 & 0,733 & 1: 40,20\%\\
+G5 & LightGBM & bài này: mỗi sự cố một dòng, chấm ở giờ mở + 4 & 0,695 [0,677; 0,713] & -- & -- & 0,229 & -- & --\\
+G5 & Logistic & bài này: mỗi sự cố một dòng, chấm ở giờ mở + 4 & 0,678 [0,659; 0,695] & -- & -- & 0,224 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}

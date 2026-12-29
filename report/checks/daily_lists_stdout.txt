@@ -1,0 +1,34 @@
+population 12915 late 7761 | no log row at t 7 | no resolved_at 2
+FIT 7997 62.1% late
+VAL 1038 57.4% late
+TEST 3232 54.5% late
+protocol list, TEST tickets only: days 22 tickets 3190 late 1753 picks 1078 (days under 50: 2) | random 56.9% | priority-then-oldest 591/1078 = 54.8% | recall mean 37.4 pooled 33.7 | ceiling mean 64.6 pooled 60.8 | best 1065 = 98.8%
+  TEST tickets on the 1 June list 42
+  first three lists [('Mon 02/05', 170, 68), ('Tue 03/05', 161, 82), ('Wed 04/05', 136, 72)]
+
+-- edge of the first list: tickets opened before 1 May whose t falls in the window of 2 May (window opens Fri 29/4 19:00)
+  window day Mon 02/05/2016 | in the list by definition 230 | scored by the protocol 170 | left out 60 late 37 | opened 2016-04-29 15:10:00 to 2016-04-30 22:39:00
+  same metric with the full 2 May list: days 22 tickets 3250 late 1790 picks 1078 (days under 50: 2) | random 57.2% | priority-then-oldest 608/1078 = 56.4% | recall mean 37.8 pooled 34.0 | ceiling mean 63.4 pooled 59.5 | best 1065 = 98.8%
+  2 May only, protocol: days 1 tickets 170 late 68 picks 50 (days under 50: 0) | random 40.0% | priority-then-oldest 14/50 = 28.0% | recall mean 20.6 pooled 20.6 | ceiling mean 73.5 pooled 73.5 | best 50 = 100.0%
+  2 May only, full: days 1 tickets 230 late 105 picks 50 (days under 50: 0) | random 45.7% | priority-then-oldest 31/50 = 62.0% | recall mean 29.5 pooled 29.5 | ceiling mean 47.6 pooled 47.6 | best 50 = 100.0%
+
+-- NF-05 locations
+   Location 204 TEST 766 | in lists 762 late 477
+   Location 161 TEST 594 | in lists 585 late 268
+   Location 143 TEST 463 | in lists 458 late 254
+   Location 108 TEST 252 | in lists 249 late 132
+   Location 93 TEST 212 | in lists 208 late 117
+   Location 51 TEST 177 | in lists 175 late 98
+
+-- R2 fallbacks
+   pairs in FIT 963 under 20: 881 (91.5%) | TEST tickets on the group rate or lower 1338 (41.4%), of which on the overall rate 105
+
+-- ties at the opening minute
+   TEST tickets sharing an opening minute 581 of 3232
+   same, inside the same daily list 573 of 3190
+
+-- overall late rate, last priority 3-4, all tickets opened in the month
+   month 3: 3962/8767 = 45.2% | without resolved_at 774 | old denominator 7993 -> 49.6%
+   month 4: 2032/7706 = 26.4% | without resolved_at 447 | old denominator 7259 -> 28.0%
+   month 5: 1792/7308 = 24.5% | without resolved_at 316 | old denominator 6992 -> 25.6%
+   all priorities without resolved_at 1556 | Resolved/Closed at the opening minute 1552 | not Resolved/Closed within 72 h 0
